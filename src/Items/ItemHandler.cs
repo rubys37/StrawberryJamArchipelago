@@ -48,10 +48,9 @@ public static class ItemHandler
         // introduced in beginner
         DreamDashCrystals,
         CerealBlocks,
-        DashTrafficBlocks,
+        DashToggleBlocks,
         BlueSprings,
         BlueBubbles,
-        CassetteZippers,
         SingleJumpCrystals,
         TripleJumpCrystals,
         GravityTriggers,
@@ -63,7 +62,7 @@ public static class ItemHandler
         TeleportFields,
         // introduced in intermediate
         Ziplines,
-        DashToggleBlocks,
+        PurpleBubbles,
         CrystalBombs,
         DashSprings,
         // introduced in advanced
@@ -72,7 +71,6 @@ public static class ItemHandler
         PlatformJellyfish,
         Skateboard,
         MomentumSprings,
-        PurpleBubbles,
         Umbrella,
         PowerSwitchCrates,
         WormholeBubbles,
@@ -96,6 +94,7 @@ public static class ItemHandler
         GreenStopwatches,
         FloatingBubbles,
         DashBoostFields,
+        AutoJumpCrystals,
         FlowerSprings,
         FlowerHyperBoosts,
         // introduced in gm
@@ -120,11 +119,18 @@ public static class ItemHandler
         var apWorldID = (long)item;
         
         // DreamDashCrystals are the first modded entity in the list, and modded entities start with ID 100.
-        if (item >= Item.DreamDashCrystals)
+        if (item is < Item.ProgressiveDifficulty and >= Item.DreamDashCrystals)
         {
             apWorldID += (IDOffsetModdedItems - (long)Item.DreamDashCrystals);
         }
-
+        else if (item is < Item.Meow and >= Item.ProgressiveDifficulty)
+        {
+            apWorldID += IDOffsetNonInteractables - (long)Item.ProgressiveDifficulty;
+        }
+        else if (item >= Item.Meow)
+        {
+            apWorldID += IDOffsetNonInteractables - (long)Item.Meow;
+        }
         return apWorldID;
     }
 
@@ -132,6 +138,7 @@ public static class ItemHandler
     {
         // this method should be called specifically for interactables (id<1000). we can return false otherwise.
         var apWorldID = GetAPWorldIDFromEnum(item);
+        
         if (apWorldID >= IDOffsetNonInteractables)
         {
             return false;

@@ -98,12 +98,10 @@ internal class EntityBehavior
             Item.PowerBoxes => receiveItems.ReceivePowerBoxes,
             Item.Birds => receiveItems.ReceiveBirds,
 
-            Item.DashTrafficBlocks => receiveItems.ReceiveDashTrafficBlocks,
             Item.CerealBlocks => receiveItems.ReceiveCerealBlocks,
             Item.DreamDashCrystals => receiveItems.ReceiveDreamDashCrystals,
             Item.BlueSprings => receiveItems.ReceiveBlueSprings,
             Item.BlueBubbles => receiveItems.ReceiveBlueBubbles,
-            Item.CassetteZippers => receiveItems.ReceiveCassetteZippers,
             Item.SingleJumpCrystals => receiveItems.ReceiveSingleJumpCrystals,
             Item.TripleJumpCrystals => receiveItems.ReceiveTripleJumpCrystals,
             Item.GravityTriggers => receiveItems.ReceiveGravityTriggers,
@@ -329,6 +327,9 @@ internal class EntityBehavior
 
                 case DashBoostField:
                     return HaveInteractable(Item.DashBoostFields);
+                
+                case ForceJumpCrystal:
+                    return HaveInteractable(Item.AutoJumpCrystals);
 
                 case CoreBooster:
                     return HaveInteractable(Item.CoreBubbles);
@@ -378,6 +379,9 @@ internal class EntityBehavior
                     }
 
                     return HaveInteractable(Item.GreenBubbles);
+                
+                case MonumentFlipSwitch:
+                    return HaveInteractable(Item.CoreSwitches);
 
                 case CloudRefill:
                     return HaveInteractable(Item.CloudCrystals);
@@ -408,103 +412,102 @@ internal class EntityBehavior
 
                 // these classes are internal and i cannot reference them directly, which means a string comparison must be used
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Entities.TripleBoostFlower":
-                return HaveInteractable(Item.Roses);
+                    return HaveInteractable(Item.Roses);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Triggers.PocketUmbrellaTrigger":
-                if (HaveInteractable(Item.Umbrella)) return true;
-                field = obj.GetType().GetField("Enable", BindingFlags.Instance | BindingFlags.NonPublic);
-                field.SetValue(obj, false);
-                return false;
+                    if (HaveInteractable(Item.Umbrella)) return true;
+                    field = obj.GetType().GetField("Enable", BindingFlags.Instance | BindingFlags.NonPublic);
+                    field.SetValue(obj, false);
+                    return false;
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Entities.WormholeBooster":
-                return HaveInteractable(Item.WormholeBubbles);
+                    return HaveInteractable(Item.WormholeBubbles);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.PandorasBox.PropellerBox":
-                return HaveInteractable(Item.PropellerBoxes);
+                    return HaveInteractable(Item.PropellerBoxes);
                 
                 case Object obj when obj.GetType().FullName == "FrostHelper.PlusOneRefill":
-                return HaveInteractable(Item.DashCrystals);
+                    return HaveInteractable(Item.DashCrystals);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Entities.SkyLantern":
-                return HaveInteractable(Item.SkyLanterns);
+                    return HaveInteractable(Item.SkyLanterns);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.Spirialis.Stopwatch":
-                // TODO: this does not work. you need to disable the actual grab to toggle time functionality.
-                field = obj.GetType().GetField("stopType", BindingFlags.Instance | BindingFlags.NonPublic);
-                stopType = (int)field.GetValue(obj);
-                switch (stopType)
-                {
-                    case 0:
-                        return HaveInteractable(Item.GrayStopwatches);
-                    case 1:
-                        return HaveInteractable(Item.BlueStopwatches);
-                    case 2:
-                        return HaveInteractable(Item.GreenStopwatches);
-                }
-                return true;
-                
+                    field = obj.GetType().GetField("stopType", BindingFlags.Instance | BindingFlags.NonPublic);
+                    stopType = (int)field.GetValue(obj);
+                    switch (stopType)
+                    {
+                        case 0:
+                            return HaveInteractable(Item.GrayStopwatches);
+                        case 1:
+                            return HaveInteractable(Item.BlueStopwatches);
+                        case 2:
+                            return HaveInteractable(Item.GreenStopwatches);
+                    }
+                    return true;
+                    
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.Spirialis.TimeGrabTrigger":
-                field = obj.GetType().GetField("stopType", BindingFlags.Instance | BindingFlags.NonPublic);
-                stopType = (int)field.GetValue(obj);
-                switch (stopType)
-                {
-                    case 0:
-                        return HaveInteractable(Item.GrayStopwatches);
-                    case 1:
-                        return HaveInteractable(Item.BlueStopwatches);
-                    case 2:
-                        return HaveInteractable(Item.GreenStopwatches);
-                }
-                return true;
+                    field = obj.GetType().GetField("stopType", BindingFlags.Instance | BindingFlags.NonPublic);
+                    stopType = (int)field.GetValue(obj);
+                    switch (stopType)
+                    {
+                        case 0:
+                            return HaveInteractable(Item.GrayStopwatches);
+                        case 1:
+                            return HaveInteractable(Item.BlueStopwatches);
+                        case 2:
+                            return HaveInteractable(Item.GreenStopwatches);
+                    }
+                    return true;
             
                 //vanilla
                 case Spring:
-                return HaveInteractable(Item.Springs);
+                    return HaveInteractable(Item.Springs);
                 
                 case Refill { twoDashes: false }:
-                return HaveInteractable(Item.DashCrystals);
+                    return HaveInteractable(Item.DashCrystals);
                 
                 case Refill { twoDashes: true }:
-                return HaveInteractable(Item.DoubleDashCrystals);
+                    return HaveInteractable(Item.DoubleDashCrystals);
                 
                 case StrawberrySeed:
-                return HaveInteractable(Item.StrawberrySeeds);
+                    return HaveInteractable(Item.StrawberrySeeds);
                 
                 case TouchSwitch:
-                return HaveInteractable(Item.Coins);
+                    return HaveInteractable(Item.Coins);
                 
                 case Booster { red: false }:
-                return HaveInteractable(Item.GreenBubbles);
+                    return HaveInteractable(Item.GreenBubbles);
                 
                 case Booster { red: true }:
-                return HaveInteractable(Item.RedBubbles);
+                    return HaveInteractable(Item.RedBubbles);
                 
                 case TheoCrystal:
-                return HaveInteractable(Item.TheoCrystals);
+                    return HaveInteractable(Item.TheoCrystals);
                 
                 case FlyFeather:
-                return HaveInteractable(Item.Feathers);
+                    return HaveInteractable(Item.Feathers);
                 
                 case Bumper:
-                return HaveInteractable(Item.Bumpers);
+                    return HaveInteractable(Item.Bumpers);
                 
                 case BadelineBoost:
-                return HaveInteractable(Item.BadelineOrbs);
+                    return HaveInteractable(Item.BadelineOrbs);
                 
                 case CoreModeToggle:
-                return HaveInteractable(Item.CoreSwitches);
+                    return HaveInteractable(Item.CoreSwitches);
                 
                 case Puffer:
-                return HaveInteractable(Item.Pufferfish);
+                    return HaveInteractable(Item.Pufferfish);
                 
                 case Glider:
-                return HaveInteractable(Item.Jellyfish);
+                    return HaveInteractable(Item.Jellyfish);
                 
                 case FlingBird:
-                return HaveInteractable(Item.Birds);
+                    return HaveInteractable(Item.Birds);
                 
                 default:
-                return true;
+                    return true;
             }
         }
         
@@ -872,7 +875,7 @@ internal class EntityBehavior
         {
             internal static IEnumerator Sequence(Func<DashZipMover, IEnumerator> orig, DashZipMover self)
             {
-                if (HaveInteractable(Item.DashTrafficBlocks))
+                if (HaveInteractable(Item.DashToggleBlocks))
                 {
                     yield return new SwapImmediately(orig(self));
                 }

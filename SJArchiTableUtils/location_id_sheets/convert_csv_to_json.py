@@ -13,12 +13,13 @@ def main():
     hrn_to_dict = {i["Human Readable Name"]: i for i in data}
 
     SID_to_APworldIDjson = current_path / "SJArchipelago_Tables - SID_to_APworldID.json"
-    HRN_to_dictpickle = current_path / "SJArchipelago_Tables - Locations.pickle"
+    HRN_to_dictpickle = current_path / "SJArchipelago_Tables - LocationIDs.pickle"
 
-
+    # to the client
     with open(SID_to_APworldIDjson, 'w') as file:
         json.dump(sid_to_apworldid, file, indent=3)
-
+    
+    # to the apworld
     with open(HRN_to_dictpickle, 'wb') as file:
         pickle.dump(hrn_to_dict, file)
     

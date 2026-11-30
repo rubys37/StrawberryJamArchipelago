@@ -8,10 +8,14 @@ using Celeste.Mod.SJArchipelago.Archipelago;
 namespace Celeste.Mod.SJArchipelago.Locations;
 
 internal class LocationHandler
-{ 
-    public static readonly Dictionary<string, long> LocationToAPWorldID = 
-        JsonConvert.DeserializeObject<Dictionary<string, long>>(File.ReadAllText("Mods/SJArchipelago/src/Locations/SJArchipelago_Tables - SID_to_APworldID.json"));
-
+{
+    private static Dictionary<string, long> LocationToAPWorldID;
+    public static void Load()
+    {
+        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - SID_to_APworldID.json", out var file);
+        var jsonData = new StreamReader(file.Stream).ReadToEnd();
+        LocationToAPWorldID = JsonConvert.DeserializeObject<Dictionary<string, long>>(jsonData);
+    }
 
     public static bool TrySendLocation(string entitySid)
     {

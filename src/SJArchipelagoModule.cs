@@ -34,17 +34,15 @@ public class SJArchipelagoModule : EverestModule
 
     public override void Load()
     {
-        // TODO: apply any hooks that should always be active
         foreach (LoadableItemMod item in EntityBehavior.LoadedItemBehaviorMods) item.Load();
         LocationBehavior.Load();
+        LocationHandler.Load();
         ArchipelagoChat.Load();
         MapEntranceMod.Load();
-        
     }
 
     public override void Unload()
     {
-        // TODO: unapply any hooks applied in Load()
         foreach (LoadableItemMod item in EntityBehavior.LoadedItemBehaviorMods)
         {
             item.Unload();
@@ -52,6 +50,5 @@ public class SJArchipelagoModule : EverestModule
         MapEntranceMod.Unload();
         LocationBehavior.Unload();
         ArchipelagoChat.Unload();
-
     }
 }

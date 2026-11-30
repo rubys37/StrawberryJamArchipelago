@@ -42,9 +42,9 @@ public class MapEntranceMod
 
     public static void Load()
     {
-        MapData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>
-            (File.ReadAllText("Mods/SJArchipelago/src/MapMods/SJArchipelago_Tables - MapIDs.json"));
-            
+        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - MapIDs.json", out var file);
+        var jsonData = new StreamReader(file.Stream).ReadToEnd();
+        MapData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(jsonData);
         using (new DetourConfigContext(new DetourConfig("SJAP_MapRando")).Use())
         {
             On.Celeste.Trigger.ctor += ModTriggerCtor;

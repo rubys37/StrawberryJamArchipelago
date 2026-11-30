@@ -669,6 +669,7 @@ internal class EntityBehavior
         private static class ModDreamBlock
         {
             // this does NOT work btw, it locks all checkpoints and transitions back to the hub rooms for gyms.
+            // right now, ill disable it and label it as a bug.
             // TODO: fix this.
             private static List<string> gymRooms = new List<string>()
             {
@@ -685,11 +686,11 @@ internal class EntityBehavior
                     return false;
                 }
 
-                var sid = SaveData.Instance.CurrentSession_Safe.Area.SID;
-                var level = self.SourceData.Level.Name;
-                var fullId = sid + "=^.^=" + level;
+                // var sid = SaveData.Instance.CurrentSession_Safe.Area.SID;
+                // var level = self.SourceData.Level.Name;
+                // var fullId = sid + "=^.^=" + level;
 
-                return gymRooms.Contains(fullId) || HaveInteractable(Item.DreamBlocks);
+                return HaveInteractable(Item.DreamBlocks);
             }
         }
 

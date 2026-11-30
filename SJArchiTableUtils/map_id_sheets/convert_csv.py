@@ -11,9 +11,6 @@ def main():
         data = [i for i in reader]
     for i in data:
         i["Difficulty"] = int(i["Difficulty"])
-        i.pop("Mod")
-        i.pop("Prefix")
-        i.pop("Map File Name")
     mapsid_dict = {i["Map SID"]: i for i in data}
     mapname_dict = {i["Stylized Map Name"]: i for i in data}
 

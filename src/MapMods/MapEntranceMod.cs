@@ -80,7 +80,7 @@ public class MapEntranceMod
         var mapSid = data.Attr("orig_map");
         
         // elif chain my goat
-        if (SJArchipelagoModule.SaveData.DisallowedMapSIDs.Contains(mapSid))
+        if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapSid))
         {
             data.Values["map"] = "SJArchipelago/disabled";
         }
@@ -162,7 +162,7 @@ public class MapEntranceMod
             
             // Reach: SJ Lobbies
             var heartsideSID = IntIDtoHeartsideSID[lobbyNumber];
-            var disabled = SJArchipelagoModule.SaveData.DisallowedMapSIDs.Contains(heartsideSID);
+            var disabled = SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(heartsideSID);
             if (disabled)
             {
                 return 0;

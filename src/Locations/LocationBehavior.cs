@@ -35,7 +35,7 @@ public class LocationBehavior
         internal static void OnPetting(Action<PettableCat, Player> orig, PettableCat self, Player player)
         {
             orig(self, player);
-            if (!SJArchipelagoModule.SaveData.Catsanity)
+            if (SJArchipelagoModule.SaveData.Catsanity < 1)
             {
                 return;
             }
@@ -74,7 +74,7 @@ public class LocationBehavior
         internal static void OnTeleport(Action<InstantTeleportTrigger, Player> orig, InstantTeleportTrigger self, Player player)
         {
             orig(self, player);
-            if (!SJArchipelagoModule.SaveData.Gymsanity)
+            if (SJArchipelagoModule.SaveData.Gymsanity < 1)
             {
                 return;
             }

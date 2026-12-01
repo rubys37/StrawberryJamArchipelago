@@ -16,19 +16,19 @@ public class SJArchipelagoModuleSaveData : EverestModuleSaveData
     public int AdvancedHearts { get; set; } = 0;
     public int ExpertHearts { get; set; } = 0;
     public int GrandmasterHearts { get; set; } = 0;
-    public bool Catsanity { get; set; } = true;
-    public int Silversanity { get; set; } = 0;
-    public bool Gymsanity { get; set; } = true;
+    public long Catsanity { get; set; } = 0;
+    public long Silversanity { get; set; } = 0;
+    public long Gymsanity { get; set; } = 0;
     
-    public Dictionary<int, int> RequiredHearts { get; set; } = new();
+    public Dictionary<long, long> RequiredHearts { get; set; } = new();
     public HashSet<string> UnlockedMapSIDs { get; set; } = new();
-    public HashSet<string> DisallowedMapSIDs { get; set; } = new();
+    public HashSet<string> AllowedMapSIDs { get; set; } = new();
     public Dictionary<string, string> MapSwapMappings { get; set; } = new();
     public int ProgressiveDifficulties { get; set; } = 0;
-    public List<int> EnabledDifficulties { get; set; } = Enumerable.Range(1, 17).ToList();
+    public List<long> EnabledDifficulties { get; set; } = new();
 
     [YamlIgnore]
-    public int UnlockedDifficulty
+    public long UnlockedDifficulty
     {
         get
         {
@@ -43,6 +43,8 @@ public class SJArchipelagoModuleSaveData : EverestModuleSaveData
     }
 
     public HashSet<long> UnlockedInteractables { get; set; } = new();
+    public HashSet<long> RandomizedInteractables { get; set; } = new();
     public HashSet<long> CheckedLocations { get; set; } = new();
+    public HashSet<string> GoalMaps { get; set; } = new();
 }
 

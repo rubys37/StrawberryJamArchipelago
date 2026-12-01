@@ -144,6 +144,14 @@ public static class ItemHandler
         {
             return false;
         }
+
+        if (apWorldID < IDOffsetModdedItems)
+        {
+            if (!SJArchipelagoModule.SaveData.RandomizedInteractables.Contains(apWorldID))
+            {
+                return true;
+            }
+        }
         
         return SJArchipelagoModule.SaveData.UnlockedInteractables.Contains(apWorldID);
     }

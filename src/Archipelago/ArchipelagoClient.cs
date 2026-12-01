@@ -10,13 +10,14 @@ using Celeste.Mod.SJArchipelago.Items;
 using Newtonsoft.Json;
 
 using Celeste.Mod.SJArchipelago.MapMods;
+using Newtonsoft.Json.Linq;
 
 
 namespace Celeste.Mod.SJArchipelago.Archipelago;
 
 public class APConnData
 {
-    public const string Game = "Slay the Spire II";
+    public const string Game = "Strawberry Jam";
     public string Uri;
     public string SlotName;
     public string Password;
@@ -35,7 +36,7 @@ public class APConnData
     public APConnData()
     {
         Uri = "localhost:38281";
-        SlotName = "ruby_spire";
+        SlotName = "ruby_sj";
         Password = "";
     }
     
@@ -87,14 +88,26 @@ public static class APClient
 
     private static void SetupSession(LoginSuccessful loginResult, string roomId)
     {
-        connData.SetupSessionData(loginResult.SlotData, roomId);
-        SJArchipelagoModule.SaveData.ConnectionData = connData.ToString();
+        var slotData = loginResult.SlotData;
+        connData.SetupSessionData(slotData, roomId);
         
+        SJArchipelagoModule.SaveData.ConnectionData = connData.ToString();
+        SJArchipelagoModule.SaveData.Gymsanity = (long) slotData["gym_sanity"];
+        SJArchipelagoModule.SaveData.Catsanity = (long) slotData["cat_sanity"];
+        SJArchipelagoModule.SaveData.Silversanity = (long) slotData["silver_sanity"];
+        SJArchipelagoModule.SaveData.RandomizedInteractables = ((JArray)slotData["randomized_interactables"]).ToObject<HashSet<long>>();
+        SJArchipelagoModule.SaveData.MapSwapMappings = ((JObject)slotData["placement_state"]).ToObject<Dictionary<string, string>>();
+        SJArchipelagoModule.SaveData.GoalMaps = ((JArray)slotData["goal_maps"]).ToObject<HashSet<string>>();
+        SJArchipelagoModule.SaveData.AllowedMapSIDs = ((JArray)slotData["allowed_maps"]).ToObject<HashSet<string>>();
+        SJArchipelagoModule.SaveData.RequiredHearts = ((JObject)slotData["heartside_heart_requirements"]).ToObject<Dictionary<long, long>>();
+        SJArchipelagoModule.SaveData.EnabledDifficulties = ((JArray)slotData["enabled_difficulties"]).ToObject<List<long>>();
         ResyncItems();
         ResyncLocations();
+        MapEntranceMod.MapUnlockHandler();
         
         APSession.Items.ItemReceived += OnItemReceivedFromAP;
         APSession.MessageLog.OnMessageReceived += OnMessageReceivedFromAP;
+        
     }
 
     public static void Disconnect()

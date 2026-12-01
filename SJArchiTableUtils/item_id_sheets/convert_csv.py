@@ -10,8 +10,13 @@ def main():
     with open(csv_path) as file:
         reader = csv.DictReader(file)
         items = [i for i in reader if i["Item Name"]]
-       
 
+    # adjusting type
+    for i in items:
+        i["Vanilla"] = bool(i["Vanilla"])
+
+
+    # split caps
     new_list = []
     for i in items:
         name = i["Item Name"]
@@ -21,11 +26,10 @@ def main():
         i["Item Name"] = new_name
         new_list.append(i)
 
+    
+    # write
     map_name_to_dict = {i["Item Name"]: i for i in new_list}
     json_path = folder / 'SJArchipelago_Tables - ItemIDs.json'
-
-    for i in map_name_to_dict.values():
-        i.pop("Item Enum Name CopyPaste")
 
     with open(json_path, 'w') as file:
         file.write(json.dumps(map_name_to_dict, indent=3))

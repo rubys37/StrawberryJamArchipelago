@@ -11,6 +11,11 @@ def main():
         data = [i for i in reader]
     for i in data:
         i["Difficulty"] = int(i["Difficulty"])
+        i["Lobby"] = bool(i["Lobby"])
+        i["Heartside"] = bool(i["Heartside"])
+        i["Gym"] = bool(i["Gym"])
+        i["Main Map"] = bool(i["Main Map"])
+    
     mapsid_dict = {i["Map SID"]: i for i in data}
     mapname_dict = {i["Stylized Map Name"]: i for i in data}
 

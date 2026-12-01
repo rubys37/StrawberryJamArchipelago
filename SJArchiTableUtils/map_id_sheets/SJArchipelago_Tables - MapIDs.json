@@ -2,12 +2,12 @@
    "StrawberryJam2021/0-Lobbies/0-Prologue": {
       "Map SID": "StrawberryJam2021/0-Lobbies/0-Prologue",
       "Stylized Map Name": "Prologue",
-      "Difficulty": 1,
-      "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Difficulty": 0,
+      "Difficulty Color": "Prologue",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": ""
    },
    "StrawberryJam2021/0-Lobbies/1-Beginner": {
@@ -15,10 +15,10 @@
       "Stylized Map Name": "Beginner Lobby",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "TRUE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": true,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": ""
    },
    "StrawberryJam2021/0-Gyms/1-Beginner": {
@@ -26,10 +26,10 @@
       "Stylized Map Name": "Beginner Gym",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "TRUE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": true,
+      "Main Map": false,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/asteriskblue": {
@@ -37,10 +37,10 @@
       "Stylized Map Name": "Forest Path",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Bing_Over_Google": {
@@ -48,10 +48,10 @@
       "Stylized Map Name": "If my 'driveway' almost did you in...",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/cellularAutomaton": {
@@ -59,10 +59,10 @@
       "Stylized Map Name": "Azure Caverns",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Ceph": {
@@ -70,10 +70,10 @@
       "Stylized Map Name": "Cassette Cliffs",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Circumplex": {
@@ -81,10 +81,10 @@
       "Stylized Map Name": "Soap",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/coffe": {
@@ -92,10 +92,10 @@
       "Stylized Map Name": "Loopy Lagoon",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/CoupCritik": {
@@ -103,10 +103,10 @@
       "Stylized Map Name": "Over the City",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Eclipse": {
@@ -114,10 +114,10 @@
       "Stylized Map Name": "Troposphere",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Flagpole1up": {
@@ -125,10 +125,10 @@
       "Stylized Map Name": "Switchtube Vista",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/frozenflygone": {
@@ -136,10 +136,10 @@
       "Stylized Map Name": "Potential for Anything",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/HankyMueller": {
@@ -147,10 +147,10 @@
       "Stylized Map Name": "A Gift From the Stars",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/hyperlife": {
@@ -158,10 +158,10 @@
       "Stylized Map Name": "Collapsing Skyline",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Jadeturtle": {
@@ -169,10 +169,10 @@
       "Stylized Map Name": "Strawberry Orchard",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/joltik": {
@@ -180,10 +180,10 @@
       "Stylized Map Name": "Midnight Spire",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/mosscairn": {
@@ -191,10 +191,10 @@
       "Stylized Map Name": "paint",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/NotYourBadeline": {
@@ -202,10 +202,10 @@
       "Stylized Map Name": "Seeing is Believing",
       "Difficulty": 1,
       "Difficulty Color": "Beginner Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Owen-Shirrell": {
@@ -213,10 +213,10 @@
       "Stylized Map Name": "Dropzle",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/Quinnigan": {
@@ -224,10 +224,10 @@
       "Stylized Map Name": "Rose Garden",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/skeleton": {
@@ -235,10 +235,10 @@
       "Stylized Map Name": "Treehive",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/snas": {
@@ -246,10 +246,10 @@
       "Stylized Map Name": "The Squeeze",
       "Difficulty": 2,
       "Difficulty Color": "Beginner Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/voliver9": {
@@ -257,10 +257,10 @@
       "Stylized Map Name": "Coresaken City",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/1-Beginner/ZZ-HeartSide": {
@@ -268,10 +268,10 @@
       "Stylized Map Name": "Blueberry Bay",
       "Difficulty": 3,
       "Difficulty Color": "Beginner Red",
-      "Heartside": "TRUE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": true,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": "Beginner Lobby"
    },
    "StrawberryJam2021/0-Lobbies/2-Intermediate": {
@@ -279,10 +279,10 @@
       "Stylized Map Name": "Intermediate Lobby",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "TRUE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": true,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": ""
    },
    "StrawberryJam2021/0-Gyms/2-Intermediate": {
@@ -290,10 +290,10 @@
       "Stylized Map Name": "Intermediate Gym",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "TRUE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": true,
+      "Main Map": false,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Arphimigon": {
@@ -301,10 +301,10 @@
       "Stylized Map Name": "Sleeping Under Stars",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/bryse0n": {
@@ -312,10 +312,10 @@
       "Stylized Map Name": "Square the Circle",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Dooshii": {
@@ -323,10 +323,10 @@
       "Stylized Map Name": "Frosted Fragments",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Emik": {
@@ -334,10 +334,10 @@
       "Stylized Map Name": "Deep Blue",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Evilleafy": {
@@ -345,10 +345,10 @@
       "Stylized Map Name": "Vertigo",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Ezel": {
@@ -356,10 +356,10 @@
       "Stylized Map Name": "EAT GIRL",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/GlowWoomii": {
@@ -367,10 +367,10 @@
       "Stylized Map Name": "Honeyzip Inc.",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Ice": {
@@ -378,10 +378,10 @@
       "Stylized Map Name": "Temple of a thousand skies",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Jems": {
@@ -389,10 +389,10 @@
       "Stylized Map Name": "In Filtration",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/LegS": {
@@ -400,10 +400,10 @@
       "Stylized Map Name": "Supernautica",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Liero": {
@@ -411,10 +411,10 @@
       "Stylized Map Name": "Fifth Demension",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Luma": {
@@ -422,10 +422,10 @@
       "Stylized Map Name": "Midnight Monsoon",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/marlin": {
@@ -433,10 +433,10 @@
       "Stylized Map Name": "Low-G Botany",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/pixelator": {
@@ -444,10 +444,10 @@
       "Stylized Map Name": "The Tower",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/Rocketguy2": {
@@ -455,10 +455,10 @@
       "Stylized Map Name": "Pufferfish Transportation Co.",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/SpoopySoup": {
@@ -466,10 +466,10 @@
       "Stylized Map Name": "Sea of Soup",
       "Difficulty": 4,
       "Difficulty Color": "Intermediate Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/thebreadstick1": {
@@ -477,10 +477,10 @@
       "Stylized Map Name": "Construction Conundrum",
       "Difficulty": 5,
       "Difficulty Color": "Intermediate Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/vitellary": {
@@ -488,10 +488,10 @@
       "Stylized Map Name": "Pointless Machines",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/2-Intermediate/ZZ-HeartSide": {
@@ -499,10 +499,10 @@
       "Stylized Map Name": "Raspberry Roots",
       "Difficulty": 6,
       "Difficulty Color": "Intermediate Red",
-      "Heartside": "TRUE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": true,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": "Intermediate Lobby"
    },
    "StrawberryJam2021/0-Lobbies/3-Advanced": {
@@ -510,10 +510,10 @@
       "Stylized Map Name": "Advanced Lobby",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "TRUE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": true,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": ""
    },
    "StrawberryJam2021/0-Gyms/3-Advanced": {
@@ -521,10 +521,10 @@
       "Stylized Map Name": "Advanced Gym",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "TRUE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": true,
+      "Main Map": false,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/astraxel": {
@@ -532,10 +532,10 @@
       "Stylized Map Name": "Sands of Time",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/BlueXans": {
@@ -543,10 +543,10 @@
       "Stylized Map Name": "Jellyfish Sanctum",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Citrea": {
@@ -554,10 +554,10 @@
       "Stylized Map Name": "Toggle Theory",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/galaksyz": {
@@ -565,10 +565,10 @@
       "Stylized Map Name": "Slime Time",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Goldian": {
@@ -576,10 +576,10 @@
       "Stylized Map Name": "Superstructure",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/hennyburgr": {
@@ -587,10 +587,10 @@
       "Stylized Map Name": "Lethal Laser Laboratory",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Indecx": {
@@ -598,10 +598,10 @@
       "Stylized Map Name": "Starry Ruins",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/JANisEXIST": {
@@ -609,10 +609,10 @@
       "Stylized Map Name": "The Tower (XVI)",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Jolly": {
@@ -620,10 +620,10 @@
       "Stylized Map Name": "Starlight Station",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Julia": {
@@ -631,10 +631,10 @@
       "Stylized Map Name": "Tectonic Trenches",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Maladroit": {
@@ -642,10 +642,10 @@
       "Stylized Map Name": "Golden Dawn",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Meario": {
@@ -653,10 +653,10 @@
       "Stylized Map Name": "Dusk City",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/mmm": {
@@ -664,10 +664,10 @@
       "Stylized Map Name": "Forest Rush",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/MousseMoose": {
@@ -675,10 +675,10 @@
       "Stylized Map Name": "Synapse",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Nic": {
@@ -686,10 +686,10 @@
       "Stylized Map Name": "Undergrowth",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Oppen": {
@@ -697,10 +697,10 @@
       "Stylized Map Name": "Lost Woods",
       "Difficulty": 7,
       "Difficulty Color": "Advanced Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/pugroy": {
@@ -708,10 +708,10 @@
       "Stylized Map Name": "Attack of the Clone",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/RadleyMcTuneston": {
@@ -719,10 +719,10 @@
       "Stylized Map Name": "The Lab",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Roborb": {
@@ -730,10 +730,10 @@
       "Stylized Map Name": "Belated Valentine's Day",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/sp1029": {
@@ -741,10 +741,10 @@
       "Stylized Map Name": "Thinking With Portals",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/TiltTheStars": {
@@ -752,10 +752,10 @@
       "Stylized Map Name": "Bee Berserk",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Tortoise": {
@@ -763,10 +763,10 @@
       "Stylized Map Name": "Java's Crypt",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Vamp": {
@@ -774,10 +774,10 @@
       "Stylized Map Name": "Rightside-Down Cavern",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Viv": {
@@ -785,10 +785,10 @@
       "Stylized Map Name": "Call of the Void",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/Worldwaker2": {
@@ -796,10 +796,10 @@
       "Stylized Map Name": "Raindrops on Roses",
       "Difficulty": 8,
       "Difficulty Color": "Advanced Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/3-Advanced/ZZ-HeartSide": {
@@ -807,10 +807,10 @@
       "Stylized Map Name": "Mango Mesa",
       "Difficulty": 9,
       "Difficulty Color": "Advanced Red",
-      "Heartside": "TRUE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": true,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": "Advanced Lobby"
    },
    "StrawberryJam2021/0-Lobbies/4-Expert": {
@@ -818,10 +818,10 @@
       "Stylized Map Name": "Expert Lobby",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "TRUE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": true,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": ""
    },
    "StrawberryJam2021/0-Gyms/4-Expert": {
@@ -829,10 +829,10 @@
       "Stylized Map Name": "Expert Gym",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "TRUE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": true,
+      "Main Map": false,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Agent": {
@@ -840,10 +840,10 @@
       "Stylized Map Name": "A Change in Direction",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/alicequasar": {
@@ -851,10 +851,10 @@
       "Stylized Map Name": "Flying Battery",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Appels": {
@@ -862,10 +862,10 @@
       "Stylized Map Name": "Skyline Usurper",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Archire": {
@@ -873,10 +873,10 @@
       "Stylized Map Name": "Chromatic Complex",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Aspar": {
@@ -884,10 +884,10 @@
       "Stylized Map Name": "Fortress Fall",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Banana23": {
@@ -895,10 +895,10 @@
       "Stylized Map Name": "The Core Problem",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Cabob": {
@@ -906,10 +906,10 @@
       "Stylized Map Name": "Psychokinetic",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/DanTKO": {
@@ -917,10 +917,10 @@
       "Stylized Map Name": "Garden of Khu'tara",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Flamecrafter113": {
@@ -928,10 +928,10 @@
       "Stylized Map Name": "Overgrown Linn",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/fonda1515": {
@@ -939,10 +939,10 @@
       "Stylized Map Name": "Clockwork",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/hivemindsrule": {
@@ -950,10 +950,10 @@
       "Stylized Map Name": "Plasma Reactor",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/itsabrody": {
@@ -961,10 +961,10 @@
       "Stylized Map Name": "Narrow Hollow",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Jackal": {
@@ -972,10 +972,10 @@
       "Stylized Map Name": "Hydroshock",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/KAERRA": {
@@ -983,10 +983,10 @@
       "Stylized Map Name": "FLOATING POINT",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/LethargicDoggo": {
@@ -994,10 +994,10 @@
       "Stylized Map Name": "Storm Runner",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Linj": {
@@ -1005,10 +1005,10 @@
       "Stylized Map Name": "Summit Down-Side",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Moladan": {
@@ -1016,10 +1016,10 @@
       "Stylized Map Name": "Time Trouble",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/nyan": {
@@ -1027,10 +1027,10 @@
       "Stylized Map Name": "Subway Neon",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/pansear": {
@@ -1038,10 +1038,10 @@
       "Stylized Map Name": "Hypnagogia",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/powerav": {
@@ -1049,10 +1049,10 @@
       "Stylized Map Name": "Meaningless Contraptions",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/QuantumSpaceman": {
@@ -1060,10 +1060,10 @@
       "Stylized Map Name": "Ethereal Ascension",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/rdoggo8": {
@@ -1071,10 +1071,10 @@
       "Stylized Map Name": "Vinculum",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/RedBoule": {
@@ -1082,10 +1082,10 @@
       "Stylized Map Name": "Golden Alleyway",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Scroogle": {
@@ -1093,10 +1093,10 @@
       "Stylized Map Name": "Mosaic Garden",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Skunkynator": {
@@ -1104,10 +1104,10 @@
       "Stylized Map Name": "System.InvalidMapException",
       "Difficulty": 10,
       "Difficulty Color": "Expert Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/spirialis": {
@@ -1115,10 +1115,10 @@
       "Stylized Map Name": "Lunar Pagoda",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Stotch": {
@@ -1126,10 +1126,10 @@
       "Stylized Map Name": "Caper Cavortion",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Vina": {
@@ -1137,10 +1137,10 @@
       "Stylized Map Name": "Madeline: The Bubble",
       "Difficulty": 11,
       "Difficulty Color": "Expert Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/Yoshachobi7": {
@@ -1148,10 +1148,10 @@
       "Stylized Map Name": "Polaris",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/4-Expert/ZZ-HeartSide": {
@@ -1159,10 +1159,10 @@
       "Stylized Map Name": "Starfruit Supernova",
       "Difficulty": 12,
       "Difficulty Color": "Expert Red",
-      "Heartside": "TRUE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": true,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": "Expert Lobby"
    },
    "StrawberryJam2021/0-Lobbies/5-Grandmaster": {
@@ -1170,10 +1170,10 @@
       "Stylized Map Name": "Grandmaster Lobby",
       "Difficulty": 13,
       "Difficulty Color": "Grandmaster Green",
-      "Heartside": "FALSE",
-      "Lobby": "TRUE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": true,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": ""
    },
    "StrawberryJam2021/0-Gyms/5-Grandmaster": {
@@ -1181,10 +1181,10 @@
       "Stylized Map Name": "Grandmaster Gym",
       "Difficulty": 13,
       "Difficulty Color": "Grandmaster Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "TRUE",
-      "Main Map": "FALSE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": true,
+      "Main Map": false,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/alisticious": {
@@ -1192,10 +1192,10 @@
       "Stylized Map Name": "Superluminary",
       "Difficulty": 14,
       "Difficulty Color": "Grandmaster Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/CaptainCarpensir": {
@@ -1203,10 +1203,10 @@
       "Stylized Map Name": "Belly of the Beast",
       "Difficulty": 14,
       "Difficulty Color": "Grandmaster Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/Dav": {
@@ -1214,10 +1214,10 @@
       "Stylized Map Name": "World Abyss",
       "Difficulty": 15,
       "Difficulty Color": "Grandmaster Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/DeathKontrol": {
@@ -1225,10 +1225,10 @@
       "Stylized Map Name": "Cycle Madness B-Side",
       "Difficulty": 14,
       "Difficulty Color": "Grandmaster Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/Ecl1psed": {
@@ -1236,10 +1236,10 @@
       "Stylized Map Name": "Stellar Odyssey",
       "Difficulty": 15,
       "Difficulty Color": "Grandmaster Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/fishtank": {
@@ -1247,10 +1247,10 @@
       "Stylized Map Name": "74",
       "Difficulty": 15,
       "Difficulty Color": "Grandmaster Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/Hydro": {
@@ -1258,10 +1258,10 @@
       "Stylized Map Name": "Shattersong",
       "Difficulty": 15,
       "Difficulty Color": "Grandmaster Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/Linj": {
@@ -1269,10 +1269,10 @@
       "Stylized Map Name": "Ivory",
       "Difficulty": 16,
       "Difficulty Color": "Grandmaster Cracked Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/math": {
@@ -1280,10 +1280,10 @@
       "Stylized Map Name": "summit",
       "Difficulty": 15,
       "Difficulty Color": "Grandmaster Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/maya": {
@@ -1291,10 +1291,10 @@
       "Stylized Map Name": "Pinball Purgatory",
       "Difficulty": 16,
       "Difficulty Color": "Grandmaster Cracked Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/RedBatNick": {
@@ -1302,10 +1302,10 @@
       "Stylized Map Name": "Cave of the Crimson Sky",
       "Difficulty": 14,
       "Difficulty Color": "Grandmaster Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/Soloiini": {
@@ -1313,10 +1313,10 @@
       "Stylized Map Name": "The Solar Express",
       "Difficulty": 16,
       "Difficulty Color": "Grandmaster Cracked Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/tcookiem": {
@@ -1324,10 +1324,10 @@
       "Stylized Map Name": "Flipside Cliffside",
       "Difficulty": 13,
       "Difficulty Color": "Grandmaster Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/tobyaaa": {
@@ -1335,10 +1335,10 @@
       "Stylized Map Name": "Lava Layer",
       "Difficulty": 13,
       "Difficulty Color": "Grandmaster Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/Todd": {
@@ -1346,10 +1346,10 @@
       "Stylized Map Name": "kevintechspam.bin",
       "Difficulty": 13,
       "Difficulty Color": "Grandmaster Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/tofu": {
@@ -1357,10 +1357,10 @@
       "Stylized Map Name": "Nelumbo",
       "Difficulty": 16,
       "Difficulty Color": "Grandmaster Cracked Red",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/xlibiza": {
@@ -1368,10 +1368,10 @@
       "Stylized Map Name": "Drifting Deep",
       "Difficulty": 14,
       "Difficulty Color": "Grandmaster Yellow",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/xplosives": {
@@ -1379,10 +1379,10 @@
       "Stylized Map Name": "Fractured Iridescence",
       "Difficulty": 13,
       "Difficulty Color": "Grandmaster Green",
-      "Heartside": "FALSE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "TRUE",
+      "Heartside": false,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": true,
       "Connecting Lobby": "Grandmaster Lobby"
    },
    "StrawberryJam2021/5-Grandmaster/ZZ-HeartSide": {
@@ -1390,10 +1390,10 @@
       "Stylized Map Name": "Passionfruit Pantheon",
       "Difficulty": 16,
       "Difficulty Color": "Grandmaster Cracked Red",
-      "Heartside": "TRUE",
-      "Lobby": "FALSE",
-      "Gym": "FALSE",
-      "Main Map": "FALSE",
+      "Heartside": true,
+      "Lobby": false,
+      "Gym": false,
+      "Main Map": false,
       "Connecting Lobby": "Grandmaster Lobby"
    }
 }

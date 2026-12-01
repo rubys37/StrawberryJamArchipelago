@@ -10,8 +10,6 @@ def main():
         reader = csv.DictReader(file)
         location_logic = [i for i in reader if i["Location Name"]]
 
-    print(location_logic)
-
     required_items_dict = location_logic.copy()
     location_logic_dict = {}
     for location in required_items_dict:

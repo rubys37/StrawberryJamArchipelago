@@ -9,7 +9,15 @@ def main():
     with open(csv_file) as file:
         reader = csv.DictReader(file)
         data = [i for i in reader]
-    sid_to_apworldid = {i["Location ID"]: int(i["APWorld Location ID"]) for i in data}
+    for i in data:
+        i["APWorld Location ID"] = int(i["APWorld Location ID"])
+        i["Berry"] = bool(i["Berry"])
+        i["Clear"] = bool(i["Clear"])
+        i["Silver"] = bool(i["Silver"])
+        i["Cat"] = bool(i["Cat"])
+        i["Gym"] = bool(i["Gym"])
+    
+    sid_to_apworldid = {i["Location ID"]: i["APWorld Location ID"] for i in data}
     hrn_to_dict = {i["Human Readable Name"]: i for i in data}
 
     SID_to_APworldIDjson = current_path / "SJArchipelago_Tables - SID_to_APworldID.json"

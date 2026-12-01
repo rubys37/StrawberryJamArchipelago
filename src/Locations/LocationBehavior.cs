@@ -20,14 +20,12 @@ public class LocationBehavior
         On.Celeste.Level.RegisterAreaComplete += ModLevel.OnComplete;
         cathook = new Hook(typeof(PettableCat).GetMethod("OnPetting", BindingFlags.Instance | BindingFlags.NonPublic), ModCat.OnPetting);
         gymhook = new Hook(typeof(InstantTeleportTrigger).GetMethod("Teleport", BindingFlags.Instance | BindingFlags.NonPublic), ModInstantTeleportTrigger.OnTeleport);
-
     }
     
     public static void Unload()
     {
         On.Celeste.Strawberry.OnCollect -= ModStrawberry.OnCollect;
         On.Celeste.Level.RegisterAreaComplete -= ModLevel.OnComplete;
-
         cathook.Dispose();
         gymhook.Dispose();
     }
@@ -37,6 +35,10 @@ public class LocationBehavior
         internal static void OnPetting(Action<PettableCat, Player> orig, PettableCat self, Player player)
         {
             orig(self, player);
+            if (!SJArchipelagoModule.SaveData.Catsanity)
+            {
+                return;
+            }
             var areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
             var levelId = self.SourceId.Level;
             var entityId = self.SourceData.ID;
@@ -72,7 +74,15 @@ public class LocationBehavior
         internal static void OnTeleport(Action<InstantTeleportTrigger, Player> orig, InstantTeleportTrigger self, Player player)
         {
             orig(self, player);
+            if (!SJArchipelagoModule.SaveData.Gymsanity)
+            {
+                return;
+            }
             var areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
+            if (!areaSid.StartsWith("StrawberryJam2021/0-Gyms"))
+            {
+                return;
+            }
             var levelId = self.SourceId.Level;
             var entityId = self.SourceData.ID;
             var fullId = areaSid + Separator + levelId + ":" + entityId;

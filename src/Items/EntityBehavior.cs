@@ -91,7 +91,7 @@ internal class EntityBehavior
             Item.Bumpers => receiveItems.ReceiveBumpers,
             Item.BadelineOrbs => receiveItems.ReceiveBadelineOrbs,
             Item.CoreBlocks => receiveItems.ReceiveCoreBlocks,
-            Item.Iceballs => receiveItems.ReceiveIceballs,
+            Item.IceBalls => receiveItems.ReceiveIceballs,
             Item.CoreSwitches => receiveItems.ReceiveCoreSwitches,
             Item.Pufferfish => receiveItems.ReceivePufferfish,
             Item.Jellyfish => receiveItems.ReceiveJellyfish,
@@ -519,7 +519,8 @@ internal class EntityBehavior
             typeof(ConnectedZipMover),
             typeof(CassetteZipMover),
             typeof(LinkedZipMover),
-            typeof(LinkedZipMoverNoReturn)
+            typeof(LinkedZipMoverNoReturn),
+            typeof(DreamZipMover)
         ];
         
         private static Player modSolid_GetPlayerRider(On.Celeste.Solid.orig_GetPlayerRider orig, Solid self)
@@ -548,32 +549,30 @@ internal class EntityBehavior
         public override void Load()
         {
             On.Celeste.IntroCrusher.Sequence += ModIntroCrusher.Sequence;
-            using (new DetourConfigContext(new DetourConfig("SJAP/CassetteBlockUpdateNonCollidable").WithPriority(1))
-                       .Use())
+            using (new DetourConfigContext(new DetourConfig("SJAP/CassetteBlockUpdateNonCollidable").WithPriority(1)).Use())
             {
                 On.Celeste.CassetteBlock.Update += ModCassetteBlock.Update;
             }
 
-            using (new DetourConfigContext(new DetourConfig("SJAP/DisableCassetteBlockShiftSize").WithPriority(1))
-                       .Use())
+            using (new DetourConfigContext(new DetourConfig("SJAP/DisableCassetteBlockShiftSize").WithPriority(1)).Use())
             {
                 On.Celeste.CassetteBlock.ShiftSize += ModCassetteBlock.ShiftSize;
             }
-
+            // doing this allows us to disable big dash switches in paint as well
+            using (new DetourConfigContext(new DetourConfig("SJAP/DisableDashSwitches").WithPriority(1)).Use())
+            {
+                On.Celeste.DashSwitch.OnDashed += ModDashSwitch.OnDashed;
+            }
             On.Celeste.Player.DreamDashCheck += ModDreamBlock.Update;
             On.Celeste.SinkingPlatform.Update += ModSinkingPlatform.Update;
             On.Celeste.MovingPlatform.Update += ModMovingPlatform.Update;
             On.Celeste.Cloud.Update += ModCloud.Update;
             On.Celeste.MoveBlock.MoveCheck += ModMoveBlock.MoveCheck;
             On.Celeste.SwapBlock.OnDash += ModSwapBlock.OnDash;
-            using (new DetourConfigContext(new DetourConfig("SJAP/DisableDashSwitches").WithPriority(1)).Use())
-            {
-                On.Celeste.DashSwitch.OnDashed += ModDashSwitch.OnDashed;
-            }
-
             On.Celeste.Seeker.Awake += ModSeeker.Awake;
             On.Celeste.CrushBlock.CanActivate += ModCrushBlock.CanActivate;
             On.Celeste.BounceBlock.Update += ModCoreBlock.Update;
+            On.Celeste.WallBooster.OnChangeMode += ModWallBooster.OnChangeMode;
             On.Celeste.FireBall.Update += ModFireball.Update;
             On.Celeste.Puffer.Explode += ModPuffer.Explode;
             On.Celeste.LightningBreakerBox.Break += ModPowerBox.Break;
@@ -619,6 +618,7 @@ internal class EntityBehavior
             On.Celeste.Seeker.Awake -= ModSeeker.Awake;
             On.Celeste.CrushBlock.CanActivate -= ModCrushBlock.CanActivate;
             On.Celeste.BounceBlock.Update -= ModCoreBlock.Update;
+            On.Celeste.WallBooster.OnChangeMode -= ModWallBooster.OnChangeMode;
             On.Celeste.FireBall.Update -= ModFireball.Update;
             On.Celeste.Puffer.Explode -= ModPuffer.Explode;
             On.Celeste.LightningBreakerBox.Break -= ModPowerBox.Break;
@@ -803,6 +803,24 @@ internal class EntityBehavior
             }
         }
 
+        private static class ModWallBooster
+        {
+            internal static void OnChangeMode(On.Celeste.WallBooster.orig_OnChangeMode orig, WallBooster self, Session.CoreModes mode)
+            {
+                if (HaveInteractable(Item.CoreConveyers))
+                {
+                    orig(self, mode);
+                    return;
+                }
+                self.climbBlocker.Blocking = true;
+                self.tiles.ForEach(t =>
+                {
+                    t.Play("ice");
+                });
+                self.idleSfx.Stop();
+            }
+        }
+
         private static class ModCoreBlock
         {
             internal static void Update(On.Celeste.BounceBlock.orig_Update orig, BounceBlock self)
@@ -823,7 +841,7 @@ internal class EntityBehavior
         {
             internal static void Update(On.Celeste.FireBall.orig_Update orig, FireBall self)
             {
-                if (self.iceMode && !HaveInteractable(Item.Iceballs))
+                if (self.iceMode && !HaveInteractable(Item.IceBalls))
                 {
                     self.sprite.Visible = false;
                     self.broken = true;

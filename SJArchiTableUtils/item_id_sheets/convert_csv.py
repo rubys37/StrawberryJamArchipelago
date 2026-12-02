@@ -14,6 +14,7 @@ def main():
     # adjusting type
     for i in items:
         i["Vanilla"] = bool(i["Vanilla"])
+        i["APWorld ID"] = int(i["APWorld ID"])
 
 
     # split caps

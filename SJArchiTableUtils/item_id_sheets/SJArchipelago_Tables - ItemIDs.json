@@ -1,571 +1,571 @@
 {
    "Intro Crushers": {
       "Item Name": "Intro Crushers",
-      "APWorld ID": "1",
+      "APWorld ID": 1,
       "classification": "Progression",
       "Vanilla": true
    },
    "Springs": {
       "Item Name": "Springs",
-      "APWorld ID": "2",
+      "APWorld ID": 2,
       "classification": "Progression",
       "Vanilla": true
    },
    "Traffic Blocks": {
       "Item Name": "Traffic Blocks",
-      "APWorld ID": "3",
+      "APWorld ID": 3,
       "classification": "Progression",
       "Vanilla": true
    },
    "Dash Crystals": {
       "Item Name": "Dash Crystals",
-      "APWorld ID": "4",
+      "APWorld ID": 4,
       "classification": "Progression",
       "Vanilla": true
    },
    "Double Dash Crystals": {
       "Item Name": "Double Dash Crystals",
-      "APWorld ID": "5",
+      "APWorld ID": 5,
       "classification": "Progression",
       "Vanilla": true
    },
    "Cassette Blocks": {
       "Item Name": "Cassette Blocks",
-      "APWorld ID": "6",
+      "APWorld ID": 6,
       "classification": "Progression",
       "Vanilla": true
    },
    "Dream Blocks": {
       "Item Name": "Dream Blocks",
-      "APWorld ID": "7",
+      "APWorld ID": 7,
       "classification": "Progression",
       "Vanilla": true
    },
    "Strawberry Seeds": {
       "Item Name": "Strawberry Seeds",
-      "APWorld ID": "8",
+      "APWorld ID": 8,
       "classification": "Progression",
       "Vanilla": true
    },
    "Coins": {
       "Item Name": "Coins",
-      "APWorld ID": "9",
+      "APWorld ID": 9,
       "classification": "Progression",
       "Vanilla": true
    },
    "Sinking Platforms": {
       "Item Name": "Sinking Platforms",
-      "APWorld ID": "10",
+      "APWorld ID": 10,
       "classification": "Progression",
       "Vanilla": true
    },
    "Moving Platforms": {
       "Item Name": "Moving Platforms",
-      "APWorld ID": "11",
+      "APWorld ID": 11,
       "classification": "Progression",
       "Vanilla": true
    },
    "Blue Clouds": {
       "Item Name": "Blue Clouds",
-      "APWorld ID": "12",
+      "APWorld ID": 12,
       "classification": "Progression",
       "Vanilla": true
    },
    "Pink Clouds": {
       "Item Name": "Pink Clouds",
-      "APWorld ID": "13",
+      "APWorld ID": 13,
       "classification": "Progression",
       "Vanilla": true
    },
    "Green Bubbles": {
       "Item Name": "Green Bubbles",
-      "APWorld ID": "14",
+      "APWorld ID": 14,
       "classification": "Progression",
       "Vanilla": true
    },
    "Red Bubbles": {
       "Item Name": "Red Bubbles",
-      "APWorld ID": "15",
+      "APWorld ID": 15,
       "classification": "Progression",
       "Vanilla": true
    },
    "Move Blocks": {
       "Item Name": "Move Blocks",
-      "APWorld ID": "16",
+      "APWorld ID": 16,
       "classification": "Progression",
       "Vanilla": true
    },
    "Swap Blocks": {
       "Item Name": "Swap Blocks",
-      "APWorld ID": "17",
+      "APWorld ID": 17,
       "classification": "Progression",
       "Vanilla": true
    },
    "Dash Switches": {
       "Item Name": "Dash Switches",
-      "APWorld ID": "18",
+      "APWorld ID": 18,
       "classification": "Progression",
       "Vanilla": true
    },
    "Seekers": {
       "Item Name": "Seekers",
-      "APWorld ID": "19",
+      "APWorld ID": 19,
       "classification": "Progression",
       "Vanilla": true
    },
    "Theo Crystals": {
       "Item Name": "Theo Crystals",
-      "APWorld ID": "20",
+      "APWorld ID": 20,
       "classification": "Progression",
       "Vanilla": true
    },
    "Feathers": {
       "Item Name": "Feathers",
-      "APWorld ID": "21",
+      "APWorld ID": 21,
       "classification": "Progression",
       "Vanilla": true
    },
    "Kevins": {
       "Item Name": "Kevins",
-      "APWorld ID": "22",
+      "APWorld ID": 22,
       "classification": "Progression",
       "Vanilla": true
    },
    "Bumpers": {
       "Item Name": "Bumpers",
-      "APWorld ID": "23",
+      "APWorld ID": 23,
       "classification": "Progression",
       "Vanilla": true
    },
    "Badeline Orbs": {
       "Item Name": "Badeline Orbs",
-      "APWorld ID": "24",
+      "APWorld ID": 24,
       "classification": "Progression",
       "Vanilla": true
    },
    "Core Conveyors": {
       "Item Name": "Core Conveyors",
-      "APWorld ID": "25",
+      "APWorld ID": 25,
       "classification": "Progression",
       "Vanilla": true
    },
    "Core Blocks": {
       "Item Name": "Core Blocks",
-      "APWorld ID": "26",
+      "APWorld ID": 26,
       "classification": "Progression",
       "Vanilla": true
    },
    "Ice Balls": {
       "Item Name": "Ice Balls",
-      "APWorld ID": "27",
+      "APWorld ID": 27,
       "classification": "Progression",
       "Vanilla": true
    },
    "Core Switches": {
       "Item Name": "Core Switches",
-      "APWorld ID": "28",
+      "APWorld ID": 28,
       "classification": "Progression",
       "Vanilla": true
    },
    "Pufferfish": {
       "Item Name": "Pufferfish",
-      "APWorld ID": "29",
+      "APWorld ID": 29,
       "classification": "Progression",
       "Vanilla": true
    },
    "Jellyfish": {
       "Item Name": "Jellyfish",
-      "APWorld ID": "30",
+      "APWorld ID": 30,
       "classification": "Progression",
       "Vanilla": true
    },
    "Power Boxes": {
       "Item Name": "Power Boxes",
-      "APWorld ID": "31",
+      "APWorld ID": 31,
       "classification": "Progression",
       "Vanilla": true
    },
    "Birds": {
       "Item Name": "Birds",
-      "APWorld ID": "32",
+      "APWorld ID": 32,
       "classification": "Progression",
       "Vanilla": true
    },
    "Dream Dash Crystals": {
       "Item Name": "Dream Dash Crystals",
-      "APWorld ID": "100",
+      "APWorld ID": 100,
       "classification": "Progression",
       "Vanilla": false
    },
    "Cereal Blocks": {
       "Item Name": "Cereal Blocks",
-      "APWorld ID": "101",
+      "APWorld ID": 101,
       "classification": "Progression",
       "Vanilla": false
    },
    "Dash Toggle Blocks": {
       "Item Name": "Dash Toggle Blocks",
-      "APWorld ID": "102",
+      "APWorld ID": 102,
       "classification": "Progression",
       "Vanilla": false
    },
    "Blue Springs": {
       "Item Name": "Blue Springs",
-      "APWorld ID": "103",
+      "APWorld ID": 103,
       "classification": "Progression",
       "Vanilla": false
    },
    "Blue Bubbles": {
       "Item Name": "Blue Bubbles",
-      "APWorld ID": "104",
+      "APWorld ID": 104,
       "classification": "Progression",
       "Vanilla": false
    },
    "Single Jump Crystals": {
       "Item Name": "Single Jump Crystals",
-      "APWorld ID": "105",
+      "APWorld ID": 105,
       "classification": "Progression",
       "Vanilla": false
    },
    "Triple Jump Crystals": {
       "Item Name": "Triple Jump Crystals",
-      "APWorld ID": "106",
+      "APWorld ID": 106,
       "classification": "Progression",
       "Vanilla": false
    },
    "Gravity Triggers": {
       "Item Name": "Gravity Triggers",
-      "APWorld ID": "107",
+      "APWorld ID": 107,
       "classification": "Progression",
       "Vanilla": false
    },
    "Blue Time Crystals": {
       "Item Name": "Blue Time Crystals",
-      "APWorld ID": "108",
+      "APWorld ID": 108,
       "classification": "Progression",
       "Vanilla": false
    },
    "Dash Crystal Shards": {
       "Item Name": "Dash Crystal Shards",
-      "APWorld ID": "109",
+      "APWorld ID": 109,
       "classification": "Progression",
       "Vanilla": false
    },
    "Tiny Strawberries": {
       "Item Name": "Tiny Strawberries",
-      "APWorld ID": "110",
+      "APWorld ID": 110,
       "classification": "Progression",
       "Vanilla": false
    },
    "Roses": {
       "Item Name": "Roses",
-      "APWorld ID": "111",
+      "APWorld ID": 111,
       "classification": "Progression",
       "Vanilla": false
    },
    "Pipes": {
       "Item Name": "Pipes",
-      "APWorld ID": "112",
+      "APWorld ID": 112,
       "classification": "Progression",
       "Vanilla": false
    },
    "Teleport Fields": {
       "Item Name": "Teleport Fields",
-      "APWorld ID": "113",
+      "APWorld ID": 113,
       "classification": "Progression",
       "Vanilla": false
    },
    "Ziplines": {
       "Item Name": "Ziplines",
-      "APWorld ID": "114",
+      "APWorld ID": 114,
       "classification": "Progression",
       "Vanilla": false
    },
    "Purple Bubbles": {
       "Item Name": "Purple Bubbles",
-      "APWorld ID": "115",
+      "APWorld ID": 115,
       "classification": "Progression",
       "Vanilla": false
    },
    "Crystal Bombs": {
       "Item Name": "Crystal Bombs",
-      "APWorld ID": "116",
+      "APWorld ID": 116,
       "classification": "Progression",
       "Vanilla": false
    },
    "Dash Springs": {
       "Item Name": "Dash Springs",
-      "APWorld ID": "117",
+      "APWorld ID": 117,
       "classification": "Progression",
       "Vanilla": false
    },
    "Gray Time Crystals": {
       "Item Name": "Gray Time Crystals",
-      "APWorld ID": "118",
+      "APWorld ID": 118,
       "classification": "Progression",
       "Vanilla": false
    },
    "Gray Bubbles": {
       "Item Name": "Gray Bubbles",
-      "APWorld ID": "119",
+      "APWorld ID": 119,
       "classification": "Progression",
       "Vanilla": false
    },
    "Platform Jellyfish": {
       "Item Name": "Platform Jellyfish",
-      "APWorld ID": "120",
+      "APWorld ID": 120,
       "classification": "Progression",
       "Vanilla": false
    },
    "Skateboard": {
       "Item Name": "Skateboard",
-      "APWorld ID": "121",
+      "APWorld ID": 121,
       "classification": "Progression",
       "Vanilla": false
    },
    "Momentum Springs": {
       "Item Name": "Momentum Springs",
-      "APWorld ID": "122",
+      "APWorld ID": 122,
       "classification": "Progression",
       "Vanilla": false
    },
    "Umbrella": {
       "Item Name": "Umbrella",
-      "APWorld ID": "123",
+      "APWorld ID": 123,
       "classification": "Progression",
       "Vanilla": false
    },
    "Power Switch Crates": {
       "Item Name": "Power Switch Crates",
-      "APWorld ID": "124",
+      "APWorld ID": 124,
       "classification": "Progression",
       "Vanilla": false
    },
    "Wormhole Bubbles": {
       "Item Name": "Wormhole Bubbles",
-      "APWorld ID": "125",
+      "APWorld ID": 125,
       "classification": "Progression",
       "Vanilla": false
    },
    "Fake Hearts": {
       "Item Name": "Fake Hearts",
-      "APWorld ID": "126",
+      "APWorld ID": 126,
       "classification": "Progression",
       "Vanilla": false
    },
    "Portals": {
       "Item Name": "Portals",
-      "APWorld ID": "127",
+      "APWorld ID": 127,
       "classification": "Progression",
       "Vanilla": false
    },
    "Pink Bubbles": {
       "Item Name": "Pink Bubbles",
-      "APWorld ID": "128",
+      "APWorld ID": 128,
       "classification": "Progression",
       "Vanilla": false
    },
    "Gravity Springs": {
       "Item Name": "Gravity Springs",
-      "APWorld ID": "129",
+      "APWorld ID": 129,
       "classification": "Progression",
       "Vanilla": false
    },
    "Batteries": {
       "Item Name": "Batteries",
-      "APWorld ID": "130",
+      "APWorld ID": 130,
       "classification": "Progression",
       "Vanilla": false
    },
    "Core Bubbles": {
       "Item Name": "Core Bubbles",
-      "APWorld ID": "131",
+      "APWorld ID": 131,
       "classification": "Progression",
       "Vanilla": false
    },
    "Bowl Puffers": {
       "Item Name": "Bowl Puffers",
-      "APWorld ID": "132",
+      "APWorld ID": 132,
       "classification": "Progression",
       "Vanilla": false
    },
    "Grab Toggle Gates": {
       "Item Name": "Grab Toggle Gates",
-      "APWorld ID": "133",
+      "APWorld ID": 133,
       "classification": "Progression",
       "Vanilla": false
    },
    "Glitch Walls": {
       "Item Name": "Glitch Walls",
-      "APWorld ID": "134",
+      "APWorld ID": 134,
       "classification": "Progression",
       "Vanilla": false
    },
    "Propeller Boxes": {
       "Item Name": "Propeller Boxes",
-      "APWorld ID": "135",
+      "APWorld ID": 135,
       "classification": "Progression",
       "Vanilla": false
    },
    "Jelly Crystals": {
       "Item Name": "Jelly Crystals",
-      "APWorld ID": "136",
+      "APWorld ID": 136,
       "classification": "Progression",
       "Vanilla": false
    },
    "Cloud Crystals": {
       "Item Name": "Cloud Crystals",
-      "APWorld ID": "137",
+      "APWorld ID": 137,
       "classification": "Progression",
       "Vanilla": false
    },
    "Rewind Crystals": {
       "Item Name": "Rewind Crystals",
-      "APWorld ID": "138",
+      "APWorld ID": 138,
       "classification": "Progression",
       "Vanilla": false
    },
    "Sky Lanterns": {
       "Item Name": "Sky Lanterns",
-      "APWorld ID": "139",
+      "APWorld ID": 139,
       "classification": "Progression",
       "Vanilla": false
    },
    "Blue Stopwatches": {
       "Item Name": "Blue Stopwatches",
-      "APWorld ID": "140",
+      "APWorld ID": 140,
       "classification": "Progression",
       "Vanilla": false
    },
    "Gray Stopwatches": {
       "Item Name": "Gray Stopwatches",
-      "APWorld ID": "141",
+      "APWorld ID": 141,
       "classification": "Progression",
       "Vanilla": false
    },
    "Green Stopwatches": {
       "Item Name": "Green Stopwatches",
-      "APWorld ID": "142",
+      "APWorld ID": 142,
       "classification": "Progression",
       "Vanilla": false
    },
    "Floating Bubbles": {
       "Item Name": "Floating Bubbles",
-      "APWorld ID": "143",
+      "APWorld ID": 143,
       "classification": "Progression",
       "Vanilla": false
    },
    "Dash Boost Fields": {
       "Item Name": "Dash Boost Fields",
-      "APWorld ID": "144",
+      "APWorld ID": 144,
       "classification": "Progression",
       "Vanilla": false
    },
    "Auto Jump Crystals": {
       "Item Name": "Auto Jump Crystals",
-      "APWorld ID": "145",
+      "APWorld ID": 145,
       "classification": "Progression",
       "Vanilla": false
    },
    "Flower Springs": {
       "Item Name": "Flower Springs",
-      "APWorld ID": "146",
+      "APWorld ID": 146,
       "classification": "Progression",
       "Vanilla": false
    },
    "Flower Hyper Boosts": {
       "Item Name": "Flower Hyper Boosts",
-      "APWorld ID": "147",
+      "APWorld ID": 147,
       "classification": "Progression",
       "Vanilla": false
    },
    "Background Toggle Switches": {
       "Item Name": "Background Toggle Switches",
-      "APWorld ID": "148",
+      "APWorld ID": 148,
       "classification": "Progression",
       "Vanilla": false
    },
    "Progressive Difficulty": {
       "Item Name": "Progressive Difficulty",
-      "APWorld ID": "1000",
+      "APWorld ID": 1000,
       "classification": "Progression",
       "Vanilla": false
    },
    "Beginner Heart": {
       "Item Name": "Beginner Heart",
-      "APWorld ID": "1001",
+      "APWorld ID": 1001,
       "classification": "Progression",
       "Vanilla": false
    },
    "Intermediate Heart": {
       "Item Name": "Intermediate Heart",
-      "APWorld ID": "1002",
+      "APWorld ID": 1002,
       "classification": "Progression",
       "Vanilla": false
    },
    "Advanced Heart": {
       "Item Name": "Advanced Heart",
-      "APWorld ID": "1003",
+      "APWorld ID": 1003,
       "classification": "Progression",
       "Vanilla": false
    },
    "Expert Heart": {
       "Item Name": "Expert Heart",
-      "APWorld ID": "1004",
+      "APWorld ID": 1004,
       "classification": "Progression",
       "Vanilla": false
    },
    "Grandmaster Heart": {
       "Item Name": "Grandmaster Heart",
-      "APWorld ID": "1005",
+      "APWorld ID": 1005,
       "classification": "Progression",
       "Vanilla": false
    },
    "Strawberry": {
       "Item Name": "Strawberry",
-      "APWorld ID": "1006",
+      "APWorld ID": 1006,
       "classification": "Progression",
       "Vanilla": false
    },
    "Meow": {
       "Item Name": "Meow",
-      "APWorld ID": "2000",
+      "APWorld ID": 2000,
       "classification": "Filler",
       "Vanilla": false
    },
    "Mrrrp": {
       "Item Name": "Mrrrp",
-      "APWorld ID": "2001",
+      "APWorld ID": 2001,
       "classification": "Filler",
       "Vanilla": false
    },
    "Blueberry": {
       "Item Name": "Blueberry",
-      "APWorld ID": "2002",
+      "APWorld ID": 2002,
       "classification": "Filler",
       "Vanilla": false
    },
    "Raspberry": {
       "Item Name": "Raspberry",
-      "APWorld ID": "2003",
+      "APWorld ID": 2003,
       "classification": "Filler",
       "Vanilla": false
    },
    "Mango": {
       "Item Name": "Mango",
-      "APWorld ID": "2004",
+      "APWorld ID": 2004,
       "classification": "Filler",
       "Vanilla": false
    },
    "Starfruit": {
       "Item Name": "Starfruit",
-      "APWorld ID": "2005",
+      "APWorld ID": 2005,
       "classification": "Filler",
       "Vanilla": false
    },
    "Passionfruit": {
       "Item Name": "Passionfruit",
-      "APWorld ID": "2006",
+      "APWorld ID": 2006,
       "classification": "Filler",
       "Vanilla": false
    }

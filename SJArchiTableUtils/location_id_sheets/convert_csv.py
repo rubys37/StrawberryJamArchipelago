@@ -14,7 +14,7 @@ def main():
         i["Berry"] = bool(i["Berry"])
         i["Clear"] = bool(i["Clear"])
         i["Silver"] = bool(i["Silver"])
-        i["Cat"] = bool(i["Cat"])
+        i["Cat"] = int(i["Cat"]) if i["Cat"] else 0
         i["Gym"] = bool(i["Gym"])
     
     sid_to_apworldid = {i["Location ID"]: i["APWorld Location ID"] for i in data}

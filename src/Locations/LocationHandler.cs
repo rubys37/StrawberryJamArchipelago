@@ -27,7 +27,6 @@ internal class LocationHandler
         if (!TryAddLocationToSaveData(apWorldID))
         {
             Logger.Log(LogLevel.Debug, "SJAP", $"Location {entitySid}: {apWorldID} already completed!");
-            return false;
         }
         
         Logger.Log(LogLevel.Debug, "SJAP", $"Attempting to complete location {entitySid}: {apWorldID}");

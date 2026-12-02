@@ -63,6 +63,7 @@ public class LocationBehavior
     {
         internal static void OnComplete(On.Celeste.Level.orig_RegisterAreaComplete orig, Level self)
         {
+            orig(self);
             var sid = self.Session.Area.SID;
             var fullId = sid + Separator + "complete";
             LocationHandler.TrySendLocation(fullId);

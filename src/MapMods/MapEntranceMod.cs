@@ -107,6 +107,17 @@ public class MapEntranceMod
         }
         return sid;
     }
+
+    public static long GetUnlockedDifficult()
+    {
+        var effectiveDifficulty = SJArchipelagoModule.SaveData.ProgressiveDifficulties;
+        var enabledDifficultiesLength = SJArchipelagoModule.SaveData.EnabledDifficulties.Count;
+        if (SJArchipelagoModule.SaveData.ProgressiveDifficulties >= enabledDifficultiesLength)
+        {
+            effectiveDifficulty = enabledDifficultiesLength - 1;
+        }
+        return SJArchipelagoModule.SaveData.EnabledDifficulties[effectiveDifficulty];
+    }
     
     public static void MapUnlockHandler()
     {
@@ -119,7 +130,7 @@ public class MapEntranceMod
             }
             
             // Reach: SJ maps that are not heartsides
-            if ((long)item.Value["Difficulty"] > SJArchipelagoModule.SaveData.UnlockedDifficulty)
+            if ((long)item.Value["Difficulty"] > GetUnlockedDifficult())
             {
                 continue;
             }
@@ -141,7 +152,9 @@ public class MapEntranceMod
         };
         foreach (var item in acquiredHeartsDict)
         {
-            if (item.Value >= SJArchipelagoModule.SaveData.RequiredHearts[item.Key])
+            if (!SJArchipelagoModule.SaveData.RequiredHearts.TryGetValue(item.Key, out var requiredHearts))
+                continue;
+            if (item.Value >= requiredHearts)
             {
                 SJArchipelagoModule.SaveData.UnlockedMapSIDs.Add(IntIDtoHeartsideSID[item.Key]);
             }
@@ -162,7 +175,7 @@ public class MapEntranceMod
             
             // Reach: SJ Lobbies
             var heartsideSID = IntIDtoHeartsideSID[lobbyNumber];
-            var disabled = SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(heartsideSID);
+            var disabled = !SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(heartsideSID);
             if (disabled)
             {
                 return 0;

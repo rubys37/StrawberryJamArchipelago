@@ -152,6 +152,9 @@ internal class EntityBehavior
 
                 case GravityTrigger:
                     return HaveInteractable(Item.GravityTriggers);
+                
+                case ZeroGBarrier:
+                    return HaveInteractable(Item.GravityTriggers);
 
                 case TimeCrystal timeCrystal:
                     field = typeof(TimeCrystal).GetField("untilDash", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);

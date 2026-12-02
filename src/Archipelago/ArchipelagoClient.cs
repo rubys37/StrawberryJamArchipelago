@@ -5,6 +5,7 @@ using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 
 using System.Collections.Generic;
+using System.IO.Compression;
 using System.Threading.Tasks;
 using Celeste.Mod.SJArchipelago.Items;
 using Newtonsoft.Json;
@@ -119,6 +120,7 @@ public static class APClient
     private static void OnDisconnect(string reason)
     {
         Connected = false;
+        ArchipelagoChat.Chat($"SJAP Client: Disconnect from Archipelago Server. {reason}");
         Logger.Log(LogLevel.Info, "SJAP", $"Disconnected from Archipelago Server with reason {reason}.");
     }
 
@@ -153,9 +155,8 @@ public static class APClient
             $"{e.StackTrace}");
     }
     
-    
 
-    private static void ResyncLocations()
+    public static void ResyncLocations()
     {
         // the server will always have less completed locations than the save data
         // probably
@@ -174,7 +175,7 @@ public static class APClient
         }
     }
 
-    private static void ResyncItems()
+    public static void ResyncItems()
     {
         var items = APSession.Items.AllItemsReceived;
         

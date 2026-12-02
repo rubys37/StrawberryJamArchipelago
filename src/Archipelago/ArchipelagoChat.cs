@@ -258,20 +258,27 @@ public class ArchipelagoChat {
                         break;
                     }
 
-                    if (args.Length != 4 && args.Length != 3)
+                    if (args.Length != 4 && args.Length != 3 && args.Length != 1)
                     {
                         Chat("APClient: Connection Failed. The command syntax is /connect [url:port] [slot name] [password(optional)]");
                         break;
                     }
 
-                    var uri = args[1];
-                    var slotName = args[2];
-                    var password = "";
-                    if (args.Length == 4)
+                    if (args.Length == 1)
                     {
-                        password = args[3];
-                    } 
-                    conn = new APConnData(uri, slotName, password);
+                        conn = APConnData.FromJson(SJArchipelagoModule.SaveData.ConnectionData);
+                    }
+                    else
+                    {
+                        var uri = args[1];
+                        var slotName = args[2];
+                        var password = "";
+                        if (args.Length == 4)
+                        {
+                            password = args[3];
+                        } 
+                        conn = new APConnData(uri, slotName, password);
+                    }
                     if (!APClient.ConnectToAPServer(conn).Successful)
                     {
                         Chat("APClient: Bad Connect. Parameters are invalid, try again.");
@@ -302,6 +309,8 @@ public class ArchipelagoChat {
                 
                 case "/resync":
                     // testing command
+                    APClient.ResyncItems();
+                    APClient.ResyncLocations();
                     MapEntranceMod.MapUnlockHandler();
                     break;
 

@@ -13,7 +13,7 @@ def main():
         i["APWorld Location ID"] = int(i["APWorld Location ID"])
         i["Berry"] = bool(i["Berry"])
         i["Clear"] = bool(i["Clear"])
-        i["Silver"] = bool(i["Silver"])
+        i["Silver"] = int(i["Silver"]) if i["Silver"] else 0
         i["Cat"] = int(i["Cat"]) if i["Cat"] else 0
         i["Gym"] = bool(i["Gym"])
     

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.MapMods;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -250,6 +251,7 @@ public class ArchipelagoChat {
                     if (APClient.Connected)
                     {
                         Chat("APClient: You're already connected! Use /disconnect to redo the connection.");
+                        break;
                     }
                     
                     if (SJArchipelagoModule.SaveData == null)
@@ -266,6 +268,12 @@ public class ArchipelagoChat {
 
                     if (args.Length == 1)
                     {
+                        var connData = SJArchipelagoModule.SaveData.ConnectionData;
+                        if (connData.Length <= 0)
+                        {
+                            Chat("APClient: Connection Failed. Please connect after selecting a save file.");
+                            break;
+                        }
                         conn = APConnData.FromJson(SJArchipelagoModule.SaveData.ConnectionData);
                     }
                     else
@@ -313,6 +321,22 @@ public class ArchipelagoChat {
                     APClient.ResyncLocations();
                     MapEntranceMod.MapUnlockHandler();
                     break;
+
+#if DEBUG                
+                case "/enable":
+                    // debug command
+                    var enableItem = args[1];
+                    var enableAPWorldID = ItemHandler.GetAPWorldIDFromString(enableItem);
+                    SJArchipelagoModule.SaveData.UnlockedInteractables.Add(enableAPWorldID);
+                    break;
+                    
+                case "/disable":
+                    // debug command
+                    var disableItem = args[1];
+                    var disableAPWorldID = ItemHandler.GetAPWorldIDFromString(disableItem);
+                    SJArchipelagoModule.SaveData.UnlockedInteractables.Remove(disableAPWorldID);
+                    break;
+#endif
 
                 default:
                     Chat("APClient: Bad command. Valid commands are: /connect, /reconnect, /disconnect");

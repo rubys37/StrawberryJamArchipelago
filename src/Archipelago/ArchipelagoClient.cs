@@ -96,12 +96,13 @@ public static class APClient
         SJArchipelagoModule.SaveData.Gymsanity = (long) slotData["gym_sanity"];
         SJArchipelagoModule.SaveData.Catsanity = (long) slotData["cat_sanity"];
         SJArchipelagoModule.SaveData.Silversanity = (long) slotData["silver_sanity"];
-        SJArchipelagoModule.SaveData.RandomizedInteractables = ((JArray)slotData["randomized_interactables"]).ToObject<HashSet<long>>();
+        SJArchipelagoModule.SaveData.UnrandomizedInteractables = ((JArray)slotData["unrandomized_interactables"]).ToObject<HashSet<long>>();
         SJArchipelagoModule.SaveData.MapSwapMappings = ((JObject)slotData["placement_state"]).ToObject<Dictionary<string, string>>();
         SJArchipelagoModule.SaveData.GoalMaps = ((JArray)slotData["goal_maps"]).ToObject<HashSet<string>>();
         SJArchipelagoModule.SaveData.AllowedMapSIDs = ((JArray)slotData["allowed_maps"]).ToObject<HashSet<string>>();
         SJArchipelagoModule.SaveData.RequiredHearts = ((JObject)slotData["heartside_heart_requirements"]).ToObject<Dictionary<long, long>>();
         SJArchipelagoModule.SaveData.EnabledDifficulties = ((JArray)slotData["enabled_difficulties"]).ToObject<List<long>>();
+        
         ResyncItems();
         ResyncLocations();
         MapEntranceMod.MapUnlockHandler();
@@ -189,11 +190,27 @@ public static class APClient
             ApplyItem(itemId);
         }
     }
+
+    public static bool CheckLocationsComplete(long[] apWorldIDs)
+    {
+        // this specifically checks if ALL locations passed are complete. if one of them isnt, it returns false.
+        var allComplete = true;
+        foreach (var apWorldID in apWorldIDs)
+        {
+            if (!APSession.Locations.AllLocationsChecked.Contains(apWorldID))
+            {
+                allComplete = false;
+                break;
+            }
+        }
+
+        return allComplete;
+    }
     
     public static void CompleteLocation(long[] apWorldID)
     {
         APSession.Locations.CompleteLocationChecks(apWorldID);
-    } 
+    }
 
     private static void ApplyItem(long itemID)
     {
@@ -234,5 +251,10 @@ public static class APClient
         }
 
         SJArchipelagoModule.SaveData.UnlockedInteractables.Add(itemID);
+    }
+
+    public static void CompleteGoal()
+    {
+        APSession.SetGoalAchieved();
     }
 }

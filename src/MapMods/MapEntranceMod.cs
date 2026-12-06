@@ -12,7 +12,7 @@ namespace Celeste.Mod.SJArchipelago.MapMods;
 
 public class MapEntranceMod
 {
-    private static Dictionary<string, Dictionary<string, object>> MapData;
+    public static Dictionary<string, Dictionary<string, object>> MapData;
     private static Hook getHeartGemHook;
     private static Dictionary<string, int> LobbySIDtoIntID = new()
     {

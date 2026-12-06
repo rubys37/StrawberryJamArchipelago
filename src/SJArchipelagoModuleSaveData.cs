@@ -19,6 +19,8 @@ public class SJArchipelagoModuleSaveData : EverestModuleSaveData
     public long Catsanity { get; set; } = 0;
     public long Silversanity { get; set; } = 0;
     public long Gymsanity { get; set; } = 0;
+
+    public long CollectOnHeartsideComplete { get; set; } = 0;
     
     public Dictionary<long, long> RequiredHearts { get; set; } = new();
     public HashSet<string> UnlockedMapSIDs { get; set; } = new();

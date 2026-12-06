@@ -1,55 +1,93 @@
 # Strawberry Jam Archipelago
 
-an archipelago implementation for the popular celeste mod strawberry jam!
+An archipelago implementation for the popular celeste mod strawberry jam, featuring (optionally) all 5 lobbies!
 
-## Features
-done:  
-selective entity disabling up to grandmaster lobby  
-strawberry checks  
-cat checks  
-gym checks  
-silver checks  
-archipelago connection  
-chat client
+## Randomization
+Location checks include:
+* Strawberries, including silvers
+* Map Clears
+* Gym Clears
+* Cats!!!!!!
 
-todo:  
-apworld  
-item disabling rendering  
+Items that are randomized include:
+* All Vanilla Entities, such as dash crystals, coins, etc.
+* All Modded Entities in SJ, such as dream dash crystals, jump crystals, blue bubbles/springs, etc.
+* Progressive Difficulties to unlock more maps
+* All Hearts
+
+Progression works like so: The player begins with the lowest difficulty you have enabled (beginner greens in most instances). The player receives progressive difficulties items which unlock more maps!
+
+Map Entrances can ALSO be randomized. This makes it such that the entrance to one map may lead to another map instead!\
+For example: The entrance to Forest Path may lead to Pinball Purgatory (if both maps are enabled). This means that Pinball Purgatory would be a part of the initial unlocked difficulty.
 
 
 ## Installation
-for now, this archipelago remains a manual implementation with a manual enabling and disabling of entities. you can use any manual clients that include entity items. i have attahced one made by maybeGVST that will work with this mod while it develops into a full archipelago client.
+Please keep in mind that this archipelago is in beta. You may encounter various bugs/crashes.
+1. Download the latest zip file in releases 
+2. Put the zip file directly into your mods folder (no unzipping the zip :3).
+Your mods folder is in your steam install. by default, it is located at:\
+"C:\Program Files (x86)\Steam\steamapps\common\Celeste\Mods"
+3. Enable the mod using everest, turn on strawberry jam!
 
-anyone that wants to playtest this initial client and suggest changes/improvements:
-1. download the latest zip file in releases 
-2. put the zip file directly into your mods folder (no unzipping the zip :3)
-your mods folder is in your steam install. by default, it is located at "C:\Program Files (x86)\Steam\steamapps\common\Celeste\Mods"
-3. enable the mod using everest, turn on strawberry jam!
 
-## About the APWorld
-the apworld attached to releases is made by maybeGVST. it relies on bingosync progression for sj. there are also more items implemented than what he has done in the apworld. the following items are connected:
-* Pufferfish -> Crystal bombs
-* Theo crystals -> Switch crates (theyre separate items in the code, these may be combnined in the future)
-* Loop blocks -> Cereal block clouds/Cereal block bumps
-* Toggle Blocks -> Dash Traffic Blocks/Dash Toggle Blocks (this may be changed soon)
+## Connection
+To start a new game: open a new save file in celeste and select the campaign "Strawberry Jam Collab"
+After starting, run /connect in the text client as shown below.
+**Do not select the campaign "Strawberry Jam Archipelago", it does not do anything.**
+I'm trying to find ways to hide the campaign, but it looks hard enough such that i am not willing to for the current release.
 
-some items have been renamed:
-* Loop blocks -> Cereal blocks (also i just realized i never tested these uh oh) 
-* Grey Spring -> Dash Springs
+This archipelago features a text client. commands include:
+* /connect \[uri:port] \[slot_name]
+  * This command should be run after selecting a save slot
+  * Note that this command can be run without the uri and slot_name if you've connected to the APServer before on the save file that you're playing on.
+* /disconnect
+* /resync
 
-additionally, the folloing items are enabled by default since they are not used in the apworld attached:
-* Gravity triggers
-* Teleport Fields
+
+## APWorld
+The APWorld is incredibly customizable to suit exactly the way you want to play. It also supports Universal Tracker, even with map randomization.
+
+### Options
+Most options are explained in detail in the options creator, but I will explain some notable ones here.
+* "Lobbies" lets you select any set of lobbies to play with.
+* "Exclude Maps" lets you exclude maps that you don't want to play from having location checks.
+* "Vanilla Items Starting Percentage" lets you select a certain percentage of vanilla entities that you would like to start with. 100% starts you with all vanilla items unlocked. This setting was added to make sphere 1 more open if the player wishes.
+* "Collect On Heartside Complete" collects all items in the lobby when completing that lobby's heartside.
+* "Randomize Required Hearts" being set to off sets the lobby's hearts at the lobby's map clears.
+* "Catsanity" and "Silversanity" let you specify which difficulty of cats/silvers you want to include.
+
+
+## Known Issues
+* Pressing "escape" from the text client to close it also opens the pause menu.
+* The text client does not always say when the client disconnects.
+* The text client does not have any of the builtin AP commands.
+* Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you to know where a map was placed).
+
+
+## Planned Features
+* Interactable entities rendering differently if currently disabled.
+* Improving the text client.
+* Adding in more logic difficulties.
+
+
+## A Note on Licensing
+This mod was made in accordance with Strawberry Jam's Licensing.\
+Strawberry Jam features copyrighted content. As such, I cannot distribute this mod or the APWorld on any official Archipelago Mediums. I am in contact with Strawberry Jam's team to get a version of the mod made without copyrighted materials. Once that is done, I will be free to distribute this more broadly, but until then, please don't distribute this APWorld in official Archipelago spaces.
+
 
 ## Acknowledgements
 
-the apworld attached in releases belongs to maybeGVST, who gave me permission to post it :3
+I would like to acknoledge the many resources out there that helped me on this journey to developing this archipelago implementation. 
+* the archipelago for outer wilds, developed by ixrecs, helped me tremendously with the networking and universal tracker integration. 
+* the celeste discord helped me with interactable disabling, and the resources they shared made this possible. the base mod template that they maintain is the base of this mod.
+* the everest team made both strawberry jam and this mod possible in the first place.
 
-i would like to acknoledge the many resources out there that helped me on this journey to developing this archipelago implementation. 
-the archipelago for outer wilds, developed by ixrecs, helped me tremendously with the networking. 
-the celeste discord helped me with interactable disabling, and the resources they shared made this possible. the base mod template that they develop is the base of this mod.
-also, shoutouts to my friends who helped me with some of the more boring tasks. in particular, thanks to julie, jog, and isaac for various parts of this. and thank you to gvst for inspiring this idea.
+also, shoutouts to my friends who helped me with some of the more boring tasks. in particular, 
+* thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.
+* thanks to julie for doing map IDs and gm logic.
+* thanks to jog for doing berry ID labeling.
+* thanks to isaac for c# help and for letting me bounce the wonders of my mind off of him.
 
 
 ## Disclosure Statement
-no LLM assistence, AI assistence, or anything of the like was used in the making of this implementation. humans made this from start to finish.
+no LLM assistence, AI assistence, or anything of the like was used in the making of this implementation. this AP will not accept any PRs made with AI assistence.

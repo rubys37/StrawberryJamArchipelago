@@ -91,13 +91,15 @@ public static class APClient
     {
         var slotData = loginResult.SlotData;
         connData.SetupSessionData(slotData, roomId);
-        
         SJArchipelagoModule.SaveData.ConnectionData = connData.ToString();
-        SJArchipelagoModule.SaveData.Gymsanity = (long) slotData["gym_sanity"];
-        SJArchipelagoModule.SaveData.Catsanity = (long) slotData["cat_sanity"];
-        SJArchipelagoModule.SaveData.Silversanity = (long) slotData["silver_sanity"];
+        
+        var options = ((JObject)slotData["options"]).ToObject<Dictionary<string, object>>();
+        SJArchipelagoModule.SaveData.Gymsanity = (long) options["gym_sanity"];
+        SJArchipelagoModule.SaveData.Catsanity = (long) options["cat_sanity"];
+        SJArchipelagoModule.SaveData.Silversanity = (long) options["silver_sanity"];
+        SJArchipelagoModule.SaveData.CollectOnHeartsideComplete = (long) options["collect_on_heartside_complete"];
         SJArchipelagoModule.SaveData.UnrandomizedInteractables = ((JArray)slotData["unrandomized_interactables"]).ToObject<HashSet<long>>();
-        SJArchipelagoModule.SaveData.MapSwapMappings = ((JObject)slotData["placement_state"]).ToObject<Dictionary<string, string>>();
+        SJArchipelagoModule.SaveData.MapSwapMappings = ((JObject)slotData["SID_placement_dict"]).ToObject<Dictionary<string, string>>();
         SJArchipelagoModule.SaveData.GoalMaps = ((JArray)slotData["goal_maps"]).ToObject<HashSet<string>>();
         SJArchipelagoModule.SaveData.AllowedMapSIDs = ((JArray)slotData["allowed_maps"]).ToObject<HashSet<string>>();
         SJArchipelagoModule.SaveData.RequiredHearts = ((JObject)slotData["heartside_heart_requirements"]).ToObject<Dictionary<long, long>>();

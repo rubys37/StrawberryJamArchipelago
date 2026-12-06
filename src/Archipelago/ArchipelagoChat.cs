@@ -260,6 +260,12 @@ public class ArchipelagoChat {
                         break;
                     }
 
+                    if (SJArchipelagoModule.SaveData.ConnectionData == null && args.Length is not (3 or 4))
+                    {
+                        Chat("APClient: Connection Failed. The saved connection data does not exist. Please type in a full connection.");
+                        Chat("APClient: The command syntax is /connect [url:port] [slot name] [password(optional)]");
+                    }
+
                     if (args.Length != 4 && args.Length != 3 && args.Length != 1)
                     {
                         Chat("APClient: Connection Failed. The command syntax is /connect [url:port] [slot name] [password(optional)]");
@@ -293,6 +299,7 @@ public class ArchipelagoChat {
                         break;
                     }
                     Chat($"APClient: Connected Successfully to {conn.Uri} with slot {conn.SlotName}");
+                    Chat("If you disconnect, select this save file and run /connect without the url/slot name and it will run successfully.");
                     break;
 
                 case "/reconnect":
@@ -316,7 +323,7 @@ public class ArchipelagoChat {
                     break;
                 
                 case "/resync":
-                    // testing command
+                    // i hope we dont need this but we do command
                     APClient.ResyncItems();
                     APClient.ResyncLocations();
                     MapEntranceMod.MapUnlockHandler();
@@ -339,7 +346,7 @@ public class ArchipelagoChat {
 #endif
 
                 default:
-                    Chat("APClient: Bad command. Valid commands are: /connect, /reconnect, /disconnect");
+                    Chat("APClient: Bad command. Valid commands are: /connect, /reconnect, /disconnect, /resync");
                     break;
             }
         } else {

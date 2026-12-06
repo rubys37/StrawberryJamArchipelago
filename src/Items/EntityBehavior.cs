@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -91,7 +90,7 @@ internal class EntityBehavior
             // this makes debugging easier i promise (its also probably better for performance)
             if (b.GetType() == typeof(SolidTiles)) return true;
             FieldInfo field;
-            string areaSid;
+            string areaSID;
             string stopType;
             // player is usually param a (if not then its theo, or jellyfish, or pufferfish or allat). ill sort out exceptions as they come along
             switch (b)
@@ -163,11 +162,24 @@ internal class EntityBehavior
                     return HaveInteractable(Item.GrayBubbles);
 
                 case TriggerTrigger trigger:
-                    if (HaveInteractable(Item.Skateboard)) return true;
-                    areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
-                    if (areaSid != "StrawberryJam2021/3-Advanced/mmm") return true;
+                    if (HaveInteractable(Item.Skateboard))
+                    {
+                        return true;
+                    }
+                    areaSID = SaveData.Instance.CurrentSession_Safe.Area.SID;
+                    if (areaSID != "StrawberryJam2021/3-Advanced/mmm" && 
+                        areaSID != "StrawberryJam2021/3-Advanced/ZZ-HeartSide")
+                    {
+                        return true;
+                    }
                     var level = trigger.SceneAs<Level>().Session.Level;
-                    return level is not ("a00" or "a01");
+                    if (areaSID == "StrawberryJam2021/3-Advanced/mmm")
+                    {
+                        return level is not ("a00" or "a01");
+                    }
+                    var flag = trigger.SourceData.String("flag");
+                    return (level is not "heartside_mmm" && flag is "bgbright");
+                    
 
                 case CustomFakeHeart:
                     return HaveInteractable(Item.FakeHearts);
@@ -216,8 +228,8 @@ internal class EntityBehavior
                     return HaveInteractable(Item.DashCrystals);
 
                 case ExtendedVariantTrigger trigger:
-                    areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
-                    if (areaSid == "StrawberryJam2021/4-Expert/DanTKO")
+                    areaSID = SaveData.Instance.CurrentSession_Safe.Area.SID;
+                    if (areaSID == "StrawberryJam2021/4-Expert/DanTKO" || areaSID == "StrawberryJam2021/4-Expert/ZZ-HeartSide")
                     {
                         ExtendedVariantsModule.Variant variant = trigger.SourceData.Enum("variantChange", ExtendedVariantsModule.Variant.Gravity);
                         if (variant == ExtendedVariantsModule.Variant.BounceEverywhere)
@@ -232,7 +244,7 @@ internal class EntityBehavior
                         }
                     }
 
-                    if (areaSid == "StrawberryJam2021/4-Expert/KAERRA")
+                    if (areaSID == "StrawberryJam2021/4-Expert/KAERRA" || areaSID == "StrawberryJam2021/4-Expert/ZZ-HeartSide")
                     {
                         ExtendedVariantsModule.Variant variant = trigger.SourceData.Enum("variantChange", ExtendedVariantsModule.Variant.Gravity);
 
@@ -248,13 +260,8 @@ internal class EntityBehavior
                     return HaveInteractable(Item.Bumpers);
 
                 case MonumentBooster monumentBooster:
-                    if (monumentBooster.SourceData.Bool("red", false))
-                    {
-                        return HaveInteractable(Item.RedBubbles);
-                    }
+                    return HaveInteractable(monumentBooster.SourceData.Bool("red") ? Item.RedBubbles : Item.GreenBubbles);
 
-                    return HaveInteractable(Item.GreenBubbles);
-                
                 case MonumentFlipSwitch:
                     return HaveInteractable(Item.CoreSwitches);
 
@@ -290,6 +297,8 @@ internal class EntityBehavior
                     return HaveInteractable(Item.Roses);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Triggers.PocketUmbrellaTrigger":
+                    // probably one of the last framely reflections in this mod.
+                    // i will try to remove it later.
                     if (HaveInteractable(Item.Umbrella))
                     {
                         return true;
@@ -549,6 +558,7 @@ internal class EntityBehavior
         {
             // this does NOT work btw, it locks all checkpoints and transitions back to the hub rooms for gyms.
             // right now, ill disable it and label it as a bug.
+            // or actually its just a fucking feature now. gyms require dreamblocks and theres nothing you can do about it fucker.
             // TODO: fix this.
             private static List<string> gymRooms = new List<string>()
             {
@@ -564,11 +574,7 @@ internal class EntityBehavior
                 {
                     return false;
                 }
-
-                // var sid = SaveData.Instance.CurrentSession_Safe.Area.SID;
-                // var level = self.SourceData.Level.Name;
-                // var fullId = sid + "=^.^=" + level;
-
+                
                 return HaveInteractable(Item.DreamBlocks);
             }
         }
@@ -620,12 +626,6 @@ internal class EntityBehavior
         {
             internal static bool MoveCheck(On.Celeste.MoveBlock.orig_MoveCheck orig, MoveBlock self, Vector2 v)
             {
-                // we cant destroy the one in prologue because otherwise there will be zero sphere 1 checks, so we check for that first.
-                var sid = SaveData.Instance.CurrentSession.Area.SID;
-                if (sid == "StrawberryJam2021/0-Lobbies/0-Prologue")
-                {
-                    return false;
-                }
                 return !HaveInteractable(Item.MoveBlocks) || orig(self, v);
             }
         }

@@ -4,7 +4,7 @@ using MonoMod.RuntimeDetour;
 using Celeste.Mod.HonlyHelper;
 using Celeste.Mod.VivHelper;
 using VivHelper.Triggers;
-
+using Celeste.Mod.SJArchipelago.MapMods;
 namespace Celeste.Mod.SJArchipelago.Locations;
 
 public class LocationBehavior
@@ -43,7 +43,7 @@ public class LocationBehavior
             var levelId = self.SourceId.Level;
             var entityId = self.SourceData.ID;
             var fullId = areaSid + Separator + levelId + ":" + entityId;
-            LocationHandler.TrySendLocation(fullId);
+            LocationHandler.TrySendLocation([fullId]);
         }
     }
 
@@ -55,7 +55,7 @@ public class LocationBehavior
             var areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
             var entityId = self.ID.Key;
             var fullId = areaSid + Separator + entityId;
-            LocationHandler.TrySendLocation(fullId);
+            LocationHandler.TrySendLocation([fullId]);
         }
     }
 
@@ -70,7 +70,21 @@ public class LocationBehavior
                 return;
             }
             var fullId = sid + Separator + "complete";
-            LocationHandler.TrySendLocation(fullId);
+            LocationHandler.TrySendLocation([fullId]);
+            if (!MapEntranceMod.MapData.TryGetValue(sid, out var mapData))
+            {
+                return;
+            }
+
+            if (!(bool)mapData["Heartside"])
+            {
+                return;
+            }
+
+            if (SJArchipelagoModule.SaveData.CollectOnHeartsideComplete > 0)
+            {
+                LocationHandler.SendConnectingLobbyLocations(sid);
+            }
             LocationHandler.CheckGoalConditionComplete();
         }
     }
@@ -92,7 +106,7 @@ public class LocationBehavior
             var levelId = self.SourceId.Level;
             var entityId = self.SourceData.ID;
             var fullId = areaSid + Separator + levelId + ":" + entityId;
-            LocationHandler.TrySendLocation(fullId);
+            LocationHandler.TrySendLocation([fullId]);
         }
     }
 }

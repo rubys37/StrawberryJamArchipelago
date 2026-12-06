@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Celeste.Mod.SJArchipelago.Items;
 
@@ -134,6 +135,16 @@ public static class ItemHandler
         }
         return apWorldID;
     }
+    
+    public static long GetAPWorldIDFromString(string itemName)
+    {
+        if (!Enum.TryParse(itemName, out Item item))
+        {
+            return -1;
+        }
+
+        return GetAPWorldIDFromEnum(item);
+    }
 
     public static bool HasInteractable(Item item)
     {
@@ -144,13 +155,10 @@ public static class ItemHandler
         {
             return false;
         }
-
-        if (apWorldID < IDOffsetModdedItems)
+        
+        if (SJArchipelagoModule.SaveData.UnrandomizedInteractables.Contains(apWorldID))
         {
-            if (!SJArchipelagoModule.SaveData.RandomizedInteractables.Contains(apWorldID))
-            {
-                return true;
-            }
+            return true;
         }
         
         return SJArchipelagoModule.SaveData.UnlockedInteractables.Contains(apWorldID);

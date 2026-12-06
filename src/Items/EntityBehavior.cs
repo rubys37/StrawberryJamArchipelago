@@ -91,9 +91,8 @@ internal class EntityBehavior
             // this makes debugging easier i promise (its also probably better for performance)
             if (b.GetType() == typeof(SolidTiles)) return true;
             FieldInfo field;
-            Type t;
             string areaSid;
-            int stopType;
+            string stopType;
             // player is usually param a (if not then its theo, or jellyfish, or pufferfish or allat). ill sort out exceptions as they come along
             switch (b)
             {
@@ -105,17 +104,7 @@ internal class EntityBehavior
                     return HaveInteractable(Item.BlueSprings);
 
                 case BlueBooster blueBooster:
-                    // Blue boosters inherit generic custom booster which is where the field we are looking for is stored.
-                    t = typeof(BlueBooster);
-                    field = null;
-                    while (field == null && t != null)
-                    {
-                        field = t.GetField("Red",
-                            BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-                        t = t.BaseType;
-                    }
-
-                    bool red = (bool)field.GetValue(blueBooster);
+                    var red = blueBooster.SourceData.Bool("red", false);
                     return red switch
                     {
                         false => HaveInteractable(Item.BlueBubbles),
@@ -123,32 +112,9 @@ internal class EntityBehavior
                     };
 
                 case JumpRefill jumpRefill:
-                    // i shamelessly copypasted this reflection from stackoverflow
-                    t = jumpRefill.GetType();
-                    field = null;
-                    while (field == null && t != null)
-                    {
-                        field = t.GetField("extraJumps",
-                            BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-                        t = t.BaseType;
-                    }
+                    var extraJumps = jumpRefill.SourceData.Int("extraJumps");
 
-                    int extraJumps;
-                    if (field == null)
-                    {
-                        extraJumps = 1;
-                    }
-                    else
-                    {
-                        extraJumps = (int)field.GetValue(jumpRefill);
-                    }
-
-                    if (extraJumps == 1)
-                    {
-                        return HaveInteractable(Item.SingleJumpCrystals);
-                    }
-
-                    return HaveInteractable(Item.TripleJumpCrystals);
+                    return HaveInteractable(extraJumps == 1 ? Item.SingleJumpCrystals : Item.TripleJumpCrystals);
 
                 case GravityTrigger:
                     return HaveInteractable(Item.GravityTriggers);
@@ -157,10 +123,8 @@ internal class EntityBehavior
                     return HaveInteractable(Item.GravityTriggers);
 
                 case TimeCrystal timeCrystal:
-                    field = typeof(TimeCrystal).GetField("untilDash", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-                    bool untilDash = (bool)field.GetValue(timeCrystal);
-                    if (untilDash) return HaveInteractable(Item.BlueTimeCrystals);
-                    return HaveInteractable(Item.GrayTimeCrystals);
+                    var untilDash = timeCrystal.SourceData.Bool("untilDash");
+                    return HaveInteractable(untilDash ? Item.BlueTimeCrystals : Item.GrayTimeCrystals);
 
                 case RefillShard:
                     return HaveInteractable(Item.DashCrystalShards);
@@ -175,10 +139,8 @@ internal class EntityBehavior
                     return HaveInteractable(Item.Ziplines);
 
                 case ResettingRefill resettingRefill:
-                    field = typeof(ResettingRefill).GetField("extraJump", BindingFlags.Instance | BindingFlags.NonPublic);
-                    bool extraJump = (bool)field.GetValue(resettingRefill);
-                    field = typeof(ResettingRefill).GetField("dashes", BindingFlags.Instance | BindingFlags.NonPublic);
-                    int dashes = (int)field.GetValue(resettingRefill);
+                    var extraJump = resettingRefill.SourceData.Bool("extraJump");
+                    var dashes = resettingRefill.SourceData.Int("dashes");
                     if (extraJump) return HaveInteractable(Item.SingleJumpCrystals);
                     if (dashes == 1) return HaveInteractable(Item.DashCrystals);
                     if (dashes == 2) return HaveInteractable(Item.DoubleDashCrystals);
@@ -204,9 +166,8 @@ internal class EntityBehavior
                     if (HaveInteractable(Item.Skateboard)) return true;
                     areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
                     if (areaSid != "StrawberryJam2021/3-Advanced/mmm") return true;
-                    string level = trigger.SceneAs<Level>().Session.Level;
-                    if (level is "a00" or "a01") return false;
-                    return true;
+                    var level = trigger.SceneAs<Level>().Session.Level;
+                    return level is not ("a00" or "a01");
 
                 case CustomFakeHeart:
                     return HaveInteractable(Item.FakeHearts);
@@ -230,8 +191,7 @@ internal class EntityBehavior
                     return HaveInteractable(Item.GravitySprings);
 
                 case RefillWall refillWall:
-                    field = typeof(RefillWall).GetField("twoDashes", BindingFlags.Instance | BindingFlags.NonPublic);
-                    bool twoDashes = (bool)field.GetValue(refillWall);
+                    var twoDashes = refillWall.SourceData.Bool("twoDashes");
                     return twoDashes ? HaveInteractable(Item.DoubleDashCrystals) : HaveInteractable(Item.DashCrystals);
 
                 case SwitchCrate:
@@ -259,8 +219,7 @@ internal class EntityBehavior
                     areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
                     if (areaSid == "StrawberryJam2021/4-Expert/DanTKO")
                     {
-                        field = typeof(ExtendedVariantTrigger).GetField("variantChange", BindingFlags.Instance | BindingFlags.NonPublic);
-                        ExtendedVariantsModule.Variant variant = (ExtendedVariantsModule.Variant)field.GetValue(trigger);
+                        ExtendedVariantsModule.Variant variant = trigger.SourceData.Enum("variantChange", ExtendedVariantsModule.Variant.Gravity);
                         if (variant == ExtendedVariantsModule.Variant.BounceEverywhere)
                         {
                             return HaveInteractable(Item.FlowerSprings);
@@ -275,8 +234,7 @@ internal class EntityBehavior
 
                     if (areaSid == "StrawberryJam2021/4-Expert/KAERRA")
                     {
-                        field = typeof(ExtendedVariantTrigger).GetField("variantChange", BindingFlags.Instance | BindingFlags.NonPublic);
-                        ExtendedVariantsModule.Variant variant = (ExtendedVariantsModule.Variant)field.GetValue(trigger);
+                        ExtendedVariantsModule.Variant variant = trigger.SourceData.Enum("variantChange", ExtendedVariantsModule.Variant.Gravity);
 
                         if (variant is ExtendedVariantsModule.Variant.Gravity)
                         {
@@ -290,8 +248,7 @@ internal class EntityBehavior
                     return HaveInteractable(Item.Bumpers);
 
                 case MonumentBooster monumentBooster:
-                    field = typeof(MonumentBooster).GetField("red", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-                    if ((bool)field.GetValue(monumentBooster))
+                    if (monumentBooster.SourceData.Bool("red", false))
                     {
                         return HaveInteractable(Item.RedBubbles);
                     }
@@ -328,12 +285,15 @@ internal class EntityBehavior
                 case CustomGlider:
                     return HaveInteractable(Item.Jellyfish);
 
-                // these classes are internal and i cannot reference them directly, which means a string comparison must be used
+                // these classes are internal and i cannot reference them directly, which means im just using a fucking string comparison i GUESS
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Entities.TripleBoostFlower":
                     return HaveInteractable(Item.Roses);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Triggers.PocketUmbrellaTrigger":
-                    if (HaveInteractable(Item.Umbrella)) return true;
+                    if (HaveInteractable(Item.Umbrella))
+                    {
+                        return true;
+                    }
                     field = obj.GetType().GetField("Enable", BindingFlags.Instance | BindingFlags.NonPublic);
                     field.SetValue(obj, false);
                     return false;
@@ -351,29 +311,29 @@ internal class EntityBehavior
                     return HaveInteractable(Item.SkyLanterns);
                 
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.Spirialis.Stopwatch":
-                    field = obj.GetType().GetField("stopType", BindingFlags.Instance | BindingFlags.NonPublic);
-                    stopType = (int)field.GetValue(obj);
+                    stopType = ((Entity)obj).SourceData.Attr("color");
+                    stopType = stopType.ToLower();
                     switch (stopType)
                     {
-                        case 0:
+                        case "none":
                             return HaveInteractable(Item.GrayStopwatches);
-                        case 1:
+                        case "blue":
                             return HaveInteractable(Item.BlueStopwatches);
-                        case 2:
+                        case "green":
                             return HaveInteractable(Item.GreenStopwatches);
                     }
                     return true;
                     
                 case Object obj when obj.GetType().FullName == "Celeste.Mod.Spirialis.TimeGrabTrigger":
-                    field = obj.GetType().GetField("stopType", BindingFlags.Instance | BindingFlags.NonPublic);
-                    stopType = (int)field.GetValue(obj);
+                    stopType = ((Entity)obj).SourceData.Attr("playerStopType");
+                    stopType = stopType.ToLower();
                     switch (stopType)
                     {
-                        case 0:
+                        case "none":
                             return HaveInteractable(Item.GrayStopwatches);
-                        case 1:
+                        case "blue":
                             return HaveInteractable(Item.BlueStopwatches);
-                        case 2:
+                        case "green":
                             return HaveInteractable(Item.GreenStopwatches);
                     }
                     return true;
@@ -512,6 +472,7 @@ internal class EntityBehavior
             CustomHooks.Add(new Hook( typeof(MarioClearPipeHelper).GetMethod("CanTransportEntity", BindingFlags.Instance | BindingFlags.Public | BindingFlags.Static), ModClearPipeHelper.CanTransportEntity));
             CustomHooks.Add(new Hook( typeof(InstantTeleportTrigger).GetMethod("TeleportMaster", BindingFlags.Instance | BindingFlags.NonPublic), ModInstantTeleport.TeleportMaster));
             CustomHooks.Add(new Hook( typeof(StationBlock).GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.NonPublic), ModDashToggleBlock.OnDashed));
+            CustomHooks.Add(new Hook( typeof(PlatformJelly).GetMethod("Added", BindingFlags.Instance | BindingFlags.Public), ModPlatformJellyfish.OnAdded));
             CustomHooks.Add(new Hook( typeof(PlatformJelly).GetMethod("Update", BindingFlags.Instance | BindingFlags.Public), ModPlatformJellyfish.Update));
             CustomHooks.Add(new Hook(typeof(DreamMoveBlock).GetMethod("MoveCheck", BindingFlags.Instance | BindingFlags.NonPublic), ModDreamMoveBlock.MoveCheck));
             CustomHooks.Add(new Hook(typeof(BounceMoveBlock).GetMethod("MoveVCheck", BindingFlags.Instance | BindingFlags.NonPublic), ModBounceMoveBlock.MoveCheck));
@@ -966,13 +927,26 @@ internal class EntityBehavior
 
         private static class ModPlatformJellyfish
         {
+            internal static void OnAdded(Action<PlatformJelly, Scene> orig, PlatformJelly self, Scene scene)
+            {
+                self.SourceData.Values.Remove("Platform");
+                orig(self, scene);
+            }
+            
             internal static void Update(Action<PlatformJelly> orig, PlatformJelly self)
             {
                 orig(self);
                 if (!HaveInteractable(Item.PlatformJellyfish))
                 {
+                    if (self.SourceData.Values.TryGetValue("Platform", out var platform))
+                    {
+                        var rideablePlatform = (JumpThru)platform;
+                        rideablePlatform.Collidable = false;
+                        return;
+                    }
                     JumpThru ridablePlatform = (JumpThru)(typeof(PlatformJelly).GetField("ridablePlatform", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(self));
                     ridablePlatform.Collidable = false;
+                    self.SourceData.Values.Add("Platform", ridablePlatform);
                 }
             }
         }

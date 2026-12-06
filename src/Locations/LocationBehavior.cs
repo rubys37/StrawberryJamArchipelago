@@ -65,8 +65,13 @@ public class LocationBehavior
         {
             orig(self);
             var sid = self.Session.Area.SID;
+            if (!sid.StartsWith("StrawberryJam2021"))
+            {
+                return;
+            }
             var fullId = sid + Separator + "complete";
             LocationHandler.TrySendLocation(fullId);
+            LocationHandler.CheckGoalConditionComplete();
         }
     }
 

@@ -27,10 +27,10 @@ public class SJArchipelagoModuleSaveData : EverestModuleSaveData
         "StrawberryJam2021/0-Lobbies/0-Prologue"
     };
     public Dictionary<string, string> MapSwapMappings { get; set; } = new();
-    public int ProgressiveDifficulties { get; set; } = 0;
+    public int ProgressiveDifficulties { get; set; }
     public List<long> EnabledDifficulties { get; set; } = new();
     public HashSet<long> UnlockedInteractables { get; set; } = new();
-    public HashSet<long> RandomizedInteractables { get; set; } = new();
+    public HashSet<long> UnrandomizedInteractables { get; set; } = new();
     public HashSet<long> CheckedLocations { get; set; } = new();
     public HashSet<string> GoalMaps { get; set; } = new();
 }

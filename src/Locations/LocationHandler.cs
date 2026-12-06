@@ -46,7 +46,7 @@ internal class LocationHandler
         return true;
     }
     
-    public static void SendLocation(long apWorldID)
+    private static void SendLocation(long apWorldID)
     {
         try
         {
@@ -59,9 +59,32 @@ internal class LocationHandler
         }
     }
 
-    public static bool TryAddLocationToSaveData(long apWorldID)
+    private static bool TryAddLocationToSaveData(long apWorldID)
     {
         var added = SJArchipelagoModule.SaveData.CheckedLocations.Add(apWorldID);
         return added;
+    }
+
+    public static bool CheckGoalConditionComplete()
+    {
+        var goalAreas = SJArchipelagoModule.SaveData.GoalMaps;
+        List<long> goalAreaIDs = new List<long>();
+        foreach (var goalArea in goalAreas)
+        {
+            var clearLocation = goalArea + "=^.^=complete";
+            if (!LocationToAPWorldID.TryGetValue(clearLocation, out var apWorldID))
+            {
+                throw new NullReferenceException("Goal condition not found in locations. Contact ruby ASAP.");
+            }
+            goalAreaIDs.Add(apWorldID);
+        }
+
+        if (APClient.CheckLocationsComplete(goalAreaIDs.ToArray()))
+        {
+            APClient.CompleteGoal();
+            return true;
+        }
+
+        return false;
     }
 }

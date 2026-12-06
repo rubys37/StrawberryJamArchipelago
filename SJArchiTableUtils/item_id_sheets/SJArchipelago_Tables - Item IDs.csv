@@ -1,99 +1,103 @@
 Item Name,APWorld ID,classification,Vanilla
-IntroCrushers,1,Progression,X
+Intro Crushers,1,Progression,X
 Springs,2,Progression,X
-TrafficBlocks,3,Progression,X
-DashCrystals,4,Progression,X
-DoubleDashCrystals,5,Progression,X
-CassetteBlocks,6,Progression,X
-DreamBlocks,7,Progression,X
-StrawberrySeeds,8,Progression,X
+Traffic Blocks,3,Progression,X
+Dash Crystals,4,Progression,X
+Double Dash Crystals,5,Progression,X
+Cassette Blocks,6,Progression,X
+Dream Blocks,7,Progression,X
+Strawberry Seeds,8,Progression,X
 Coins,9,Progression,X
-SinkingPlatforms,10,Progression,X
-MovingPlatforms,11,Progression,X
-BlueClouds,12,Progression,X
-PinkClouds,13,Progression,X
-GreenBubbles,14,Progression,X
-RedBubbles,15,Progression,X
-MoveBlocks,16,Progression,X
-SwapBlocks,17,Progression,X
-DashSwitches,18,Progression,X
+Sinking Platforms,10,Progression,X
+Moving Platforms,11,Progression,X
+Blue Clouds,12,Progression,X
+Pink Clouds,13,Progression,X
+Green Bubbles,14,Progression,X
+Red Bubbles,15,Progression,X
+Move Blocks,16,Progression,X
+Swap Blocks,17,Progression,X
+Dash Switches,18,Progression,X
 Seekers,19,Progression,X
-TheoCrystals,20,Progression,X
+Theo Crystals,20,Progression,X
 Feathers,21,Progression,X
 Kevins,22,Progression,X
 Bumpers,23,Progression,X
-BadelineOrbs,24,Progression,X
-CoreConveyors,25,Progression,X
-CoreBlocks,26,Progression,X
-IceBalls,27,Progression,X
-CoreSwitches,28,Progression,X
+Badeline Orbs,24,Progression,X
+Core Conveyors,25,Progression,X
+Core Blocks,26,Progression,X
+Ice Balls,27,Progression,X
+Core Switches,28,Progression,X
 Pufferfish,29,Progression,X
 Jellyfish,30,Progression,X
-PowerBoxes,31,Progression,X
+Power Boxes,31,Progression,X
 Birds,32,Progression,X
 ,,,
-DreamDashCrystals,100,Progression,
-CerealBlocks,101,Progression,
-DashToggleBlocks,102,Progression,
-BlueSprings,103,Progression,
-BlueBubbles,104,Progression,
-SingleJumpCrystals,105,Progression,
-TripleJumpCrystals,106,Progression,
-GravityTriggers,107,Progression,
-BlueTimeCrystals,108,Progression,
-DashCrystalShards,109,Progression,
-TinyStrawberries,110,Progression,
+Dream Dash Crystals,100,Progression,
+Cereal Blocks,101,Progression,
+Dash Toggle Blocks,102,Progression,
+Blue Springs,103,Progression,
+Blue Bubbles,104,Progression,
+Single Jump Crystals,105,Progression,
+Triple Jump Crystals,106,Progression,
+Gravity Triggers,107,Progression,
+Blue Time Crystals,108,Progression,
+Dash Crystal Shards,109,Progression,
+Tiny Strawberries,110,Progression,
 Roses,111,Progression,
 Pipes,112,Progression,
-TeleportFields,113,Progression,
+Teleport Fields,113,Progression,
 Ziplines,114,Progression,
-PurpleBubbles,115,Progression,
-CrystalBombs,116,Progression,
-DashSprings,117,Progression,
-GrayTimeCrystals,118,Progression,
-GrayBubbles,119,Progression,
-PlatformJellyfish,120,Progression,
+Purple Bubbles,115,Progression,
+Crystal Bombs,116,Progression,
+Dash Springs,117,Progression,
+Gray Time Crystals,118,Progression,
+Gray Bubbles,119,Progression,
+Platform Jellyfish,120,Progression,
 Skateboard,121,Progression,
-MomentumSprings,122,Progression,
+Momentum Springs,122,Progression,
 Umbrella,123,Progression,
-PowerSwitchCrates,124,Progression,
-WormholeBubbles,125,Progression,
-FakeHearts,126,Progression,
+Power Switch Crates,124,Progression,
+Wormhole Bubbles,125,Progression,
+Fake Hearts,126,Progression,
 Portals,127,Progression,
-PinkBubbles,128,Progression,
-GravitySprings,129,Progression,
+Pink Bubbles,128,Progression,
+Gravity Springs,129,Progression,
 Batteries,130,Progression,
-CoreBubbles,131,Progression,
-BowlPuffers,132,Progression,
-GrabToggleGates,133,Progression,
-GlitchWalls,134,Progression,
-PropellerBoxes,135,Progression,
-JellyCrystals,136,Progression,
-CloudCrystals,137,Progression,
-RewindCrystals,138,Progression,
-SkyLanterns,139,Progression,
-BlueStopwatches,140,Progression,
-GrayStopwatches,141,Progression,
-GreenStopwatches,142,Progression,
-FloatingBubbles,143,Progression,
-DashBoostFields,144,Progression,
-AutoJumpCrystals,145,Progression,
-FlowerSprings,146,Progression,
-FlowerHyperBoosts,147,Progression,
-BackgroundToggleSwitches,148,Progression,
+Core Bubbles,131,Progression,
+Bowl Puffers,132,Progression,
+Grab Toggle Gates,133,Progression,
+Glitch Walls,134,Progression,
+Propeller Boxes,135,Progression,
+Jelly Crystals,136,Progression,
+Cloud Crystals,137,Progression,
+Rewind Crystals,138,Progression,
+Sky Lanterns,139,Progression,
+Blue Stopwatches,140,Progression,
+Gray Stopwatches,141,Progression,
+Green Stopwatches,142,Progression,
+Floating Bubbles,143,Progression,
+Dash Boost Fields,144,Progression,
+Auto Jump Crystals,145,Progression,
+Flower Springs,146,Progression,
+Flower Hyper Boosts,147,Progression,
+Background Toggle Switches,148,Progression,
 ,,,
-ProgressiveDifficulty,1000,Progression,
-BeginnerHeart,1001,Progression,
-IntermediateHeart,1002,Progression,
-AdvancedHeart,1003,Progression,
-ExpertHeart,1004,Progression,
-GrandmasterHeart,1005,Progression,
+Progressive Difficulty,1000,Progression,
+Beginner Heart,1001,Progression,
+Intermediate Heart,1002,Progression,
+Advanced Heart,1003,Progression,
+Expert Heart,1004,Progression,
+Grandmaster Heart,1005,Progression,
 Strawberry,1006,Progression,
 ,,,
-Meow,2000,Filler,
-Mrrrp,2001,Filler,
-Blueberry,2002,Filler,
-Raspberry,2003,Filler,
-Mango,2004,Filler,
-Starfruit,2005,Filler,
-Passionfruit,2006,Filler,
+meow,2000,Filler,
+mrrrp!,2001,Filler,
+mauuu :3,2002,Filler,
+mrrrrrrrrrrrr,2003,Filler,
+mrrowww,2004,Filler,
+~purrrrr~,2005,Filler,
+Blueberry,2006,Filler,
+Raspberry,2007,Filler,
+Mango,2008,Filler,
+Starfruit,2009,Filler,
+Passionfruit,2010,Filler,

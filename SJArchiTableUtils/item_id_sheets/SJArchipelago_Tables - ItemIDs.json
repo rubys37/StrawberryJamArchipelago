@@ -527,45 +527,69 @@
       "classification": "Progression",
       "Vanilla": false
    },
-   "Meow": {
-      "Item Name": "Meow",
+   "meow": {
+      "Item Name": "meow",
       "APWorld ID": 2000,
       "classification": "Filler",
       "Vanilla": false
    },
-   "Mrrrp": {
-      "Item Name": "Mrrrp",
+   "mrrrp!": {
+      "Item Name": "mrrrp!",
       "APWorld ID": 2001,
+      "classification": "Filler",
+      "Vanilla": false
+   },
+   "mauuu :3": {
+      "Item Name": "mauuu :3",
+      "APWorld ID": 2002,
+      "classification": "Filler",
+      "Vanilla": false
+   },
+   "mrrrrrrrrrrrr": {
+      "Item Name": "mrrrrrrrrrrrr",
+      "APWorld ID": 2003,
+      "classification": "Filler",
+      "Vanilla": false
+   },
+   "mrrowww": {
+      "Item Name": "mrrowww",
+      "APWorld ID": 2004,
+      "classification": "Filler",
+      "Vanilla": false
+   },
+   "~purrrrr~": {
+      "Item Name": "~purrrrr~",
+      "APWorld ID": 2005,
       "classification": "Filler",
       "Vanilla": false
    },
    "Blueberry": {
       "Item Name": "Blueberry",
-      "APWorld ID": 2002,
+      "APWorld ID": 2006,
       "classification": "Filler",
       "Vanilla": false
    },
    "Raspberry": {
       "Item Name": "Raspberry",
-      "APWorld ID": 2003,
+      "APWorld ID": 2007,
       "classification": "Filler",
       "Vanilla": false
    },
    "Mango": {
       "Item Name": "Mango",
-      "APWorld ID": 2004,
+      "APWorld ID": 2008,
       "classification": "Filler",
       "Vanilla": false
    },
    "Starfruit": {
       "Item Name": "Starfruit",
-      "APWorld ID": 2005,
+      "APWorld ID": 2009,
       "classification": "Filler",
       "Vanilla": false
    },
    "Passionfruit": {
       "Item Name": "Passionfruit",
-      "APWorld ID": 2006,
+      "APWorld ID": 2010,
       "classification": "Filler",
       "Vanilla": false
    }

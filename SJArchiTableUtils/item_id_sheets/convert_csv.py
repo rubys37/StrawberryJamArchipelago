@@ -16,20 +16,9 @@ def main():
         i["Vanilla"] = bool(i["Vanilla"])
         i["APWorld ID"] = int(i["APWorld ID"])
 
-
-    # split caps
-    new_list = []
-    for i in items:
-        name = i["Item Name"]
-        split_caps = re.findall("[A-Z][^A-Z]*", name)
-        if len(split_caps) > 0:
-            new_name = " ".join(split_caps)
-        i["Item Name"] = new_name
-        new_list.append(i)
-
     
     # write
-    map_name_to_dict = {i["Item Name"]: i for i in new_list}
+    map_name_to_dict = {i["Item Name"]: i for i in items}
     json_path = folder / 'SJArchipelago_Tables - ItemIDs.json'
 
     with open(json_path, 'w') as file:

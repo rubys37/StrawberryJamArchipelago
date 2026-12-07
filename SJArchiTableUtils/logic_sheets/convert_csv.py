@@ -15,15 +15,8 @@ def main():
     for location in required_items_dict:
         name = location.pop("Location Name")
         item_list = [i for i in location.values() if i]
-        
-        new_item_list = []
-        for item in item_list:
-            
-            split_caps = re.findall("[A-Z][^A-Z]*", item)
-            if len(split_caps) > 0:
-                new_name = " ".join(split_caps)
-            new_item_list.append(new_name)
-        location_logic_dict[name] = new_item_list
+
+        location_logic_dict[name] = item_list
 
     
     pickle_path = folder / 'SJArchipelago_Tables - LocationLogic.pickle'

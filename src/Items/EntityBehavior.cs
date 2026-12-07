@@ -539,7 +539,10 @@ internal class EntityBehavior
             internal static void Update(On.Celeste.CassetteBlock.orig_Update orig, CassetteBlock self)
             {
                 orig(self);
-                if (HaveInteractable(Item.CassetteBlocks)) return;
+                if (HaveInteractable(Item.CassetteBlocks))
+                {
+                    return;
+                }
                 self.Collidable = false;
                 self.DisableStaticMovers();
                 self.SetActivatedSilently(false);

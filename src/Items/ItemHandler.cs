@@ -121,7 +121,11 @@ public static class ItemHandler
         var apWorldID = (long)item;
         
         // DreamDashCrystals are the first modded entity in the list, and modded entities start with ID 100.
-        if (item is < Item.ProgressiveDifficulty and >= Item.DreamDashCrystals)
+        if (item < Item.DreamDashCrystals)
+        {
+            apWorldID += 1;
+        }
+        else if (item is < Item.ProgressiveDifficulty and >= Item.DreamDashCrystals)
         {
             apWorldID += (IDOffsetModdedItems - (long)Item.DreamDashCrystals);
         }

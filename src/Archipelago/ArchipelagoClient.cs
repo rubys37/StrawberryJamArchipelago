@@ -24,7 +24,6 @@ public class APConnData
     public string Password;
 
     public string RoomId;
-
     public Dictionary<string, object> SlotData;
     
     public APConnData(string uri, string slotName, string password)
@@ -32,13 +31,6 @@ public class APConnData
         Uri = uri;
         SlotName = slotName;
         Password = password;
-    }
-
-    public APConnData()
-    {
-        Uri = "localhost:38281";
-        SlotName = "ruby_sj";
-        Password = "";
     }
     
     public static APConnData FromJson(string json)
@@ -61,10 +53,21 @@ public class APConnData
 
 public static class APClient
 {
-    public static bool Connected { get; set; } = false;
-    
     private static ArchipelagoSession APSession;
     private static APConnData connData;
+    
+    public static bool Connected
+    {
+        get
+        {
+            if (APSession == null)
+            {
+                return false;
+            }
+
+            return APSession.Socket.Connected;
+        }
+    }
 
     public static LoginResult ConnectToAPServer(APConnData cdata)
     {
@@ -80,9 +83,9 @@ public static class APClient
         }
         Logger.Log(LogLevel.Info, "SJAP", $"Connected to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
         
-        Connected = true;
         APSession.Socket.ErrorReceived += APSession_ErrorReceived;
         APSession.Socket.SocketClosed += OnDisconnect;
+        APSession.MessageLog.OnMessageReceived += OnMessageReceivedFromAP;
         SetupSession((LoginSuccessful)loginResult, APSession.RoomState.Seed);
         return loginResult;
     }
@@ -92,6 +95,7 @@ public static class APClient
         var slotData = loginResult.SlotData;
         connData.SetupSessionData(slotData, roomId);
         SJArchipelagoModule.SaveData.ConnectionData = connData.ToString();
+        SJArchipelagoModule.SaveData.SJAPSaveFile = true;
         
         var options = ((JObject)slotData["options"]).ToObject<Dictionary<string, object>>();
         SJArchipelagoModule.SaveData.Gymsanity = (long) options["gym_sanity"];
@@ -110,20 +114,16 @@ public static class APClient
         MapEntranceMod.MapUnlockHandler();
         
         APSession.Items.ItemReceived += OnItemReceivedFromAP;
-        APSession.MessageLog.OnMessageReceived += OnMessageReceivedFromAP;
-        
     }
-
+    
     public static void Disconnect()
     {
         Task.Run(APSession.Socket.DisconnectAsync);
-        Connected = false;
     }
 
     private static void OnDisconnect(string reason)
     {
-        Connected = false;
-        ArchipelagoChat.Chat($"SJAP Client: Disconnect from Archipelago Server. {reason}");
+        APChat.Chat($"SJAP Client: Disconnect from Archipelago Server. {reason}");
         Logger.Log(LogLevel.Info, "SJAP", $"Disconnected from Archipelago Server with reason {reason}.");
     }
 
@@ -139,7 +139,7 @@ public static class APClient
 
     private static void OnMessageReceivedFromAP(LogMessage msg)
     {
-        ArchipelagoChat.Chat(msg.ToString());
+        APChat.Chat(msg.ToString());
     }
 
     private static HashSet<string> SocketWarningsAlreadyShown = new();
@@ -151,6 +151,7 @@ public static class APClient
             return;
         }
         SocketWarningsAlreadyShown.Add(msg);
+        APChat.Chat($"APClient: The APServer encountered an error: {msg}");
         Logger.Log(
             LogLevel.Warn, 
             "SJAP", 
@@ -183,9 +184,15 @@ public static class APClient
         var items = APSession.Items.AllItemsReceived;
         
         // since this is a full resync done on connection, we overwrite the items save data.
+        SJArchipelagoModule.SaveData.BeginnerHearts = 0;
+        SJArchipelagoModule.SaveData.IntermediateHearts = 0;
+        SJArchipelagoModule.SaveData.AdvancedHearts = 0;
+        SJArchipelagoModule.SaveData.ExpertHearts = 0;
+        SJArchipelagoModule.SaveData.GrandmasterHearts = 0;
         SJArchipelagoModule.SaveData.ProgressiveDifficulties = 0;
         SJArchipelagoModule.SaveData.Strawberries = 0;
         SJArchipelagoModule.SaveData.UnlockedInteractables.Clear();
+        SJArchipelagoModule.SaveData.UnlockedMapSIDs.Clear();
         foreach (var item in items)
         {
             var itemId = item.ItemId;
@@ -249,10 +256,16 @@ public static class APClient
                     SJArchipelagoModule.SaveData.GrandmasterHearts++;
                     MapEntranceMod.HeartsideUnlockHandler();
                     return;
+                default:
+                    return;
             }
         }
 
-        SJArchipelagoModule.SaveData.UnlockedInteractables.Add(itemID);
+        if (itemID > 0)
+        {
+            SJArchipelagoModule.SaveData.UnlockedInteractables.Add(itemID);
+            return;
+        }
     }
 
     public static void CompleteGoal()

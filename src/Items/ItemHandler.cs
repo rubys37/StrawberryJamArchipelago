@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Celeste.Mod.SJArchipelago.Items;
 
 
-
 public static class ItemHandler
 {
+    public const int IDOffsetVanillaItems = 1;
     public const int IDOffsetModdedItems = 100;
     public const int IDOffsetNonInteractables = 1000;
     public const int IDOffsetNonProgression = 2000;
@@ -123,7 +122,7 @@ public static class ItemHandler
         // DreamDashCrystals are the first modded entity in the list, and modded entities start with ID 100.
         if (item < Item.DreamDashCrystals)
         {
-            apWorldID += 1;
+            apWorldID += IDOffsetVanillaItems;
         }
         else if (item is < Item.ProgressiveDifficulty and >= Item.DreamDashCrystals)
         {

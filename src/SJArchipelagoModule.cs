@@ -3,6 +3,7 @@ using Celeste.Mod.SJArchipelago.Archipelago;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Locations;
 using Celeste.Mod.SJArchipelago.MapMods;
+using Celeste.Mod.SJArchipelago.Misc;
 
 namespace Celeste.Mod.SJArchipelago;
 
@@ -36,9 +37,11 @@ public class SJArchipelagoModule : EverestModule
     {
         foreach (LoadableItemMod item in EntityBehavior.LoadedItemBehaviorMods) item.Load();
         LocationBehavior.Load();
-        LocationHandler.Load();
-        ArchipelagoChat.Load();
+        LocationHandler.Load(); // no unload since it just loads in json data.
+        APChat.Load();
         MapEntranceMod.Load();
+        SilversAlwaysMod.Load();
+        StrawberryCounterAlwaysMod.Load();
     }
 
     public override void Unload()
@@ -49,6 +52,8 @@ public class SJArchipelagoModule : EverestModule
         }
         MapEntranceMod.Unload();
         LocationBehavior.Unload();
-        ArchipelagoChat.Unload();
+        APChat.Unload();
+        SilversAlwaysMod.Unload();
+        StrawberryCounterAlwaysMod.Unload();
     }
 }

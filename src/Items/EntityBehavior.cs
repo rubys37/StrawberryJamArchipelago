@@ -59,8 +59,12 @@ internal class EntityBehavior
         new ModItemUpdate()
     ];
     
-    public static bool HaveInteractable(Item item)
+    private static bool HaveInteractable(Item item)
     {
+        if (!SJArchipelagoModule.SaveData.SJAPSaveFile)
+        {
+            return true;
+        }
         return ItemHandler.HasInteractable(item);
     }
 

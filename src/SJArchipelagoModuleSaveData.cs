@@ -7,7 +7,7 @@ namespace Celeste.Mod.SJArchipelago;
 
 public class SJArchipelagoModuleSaveData : EverestModuleSaveData
 {
-    
+    public bool SJAPSaveFile { get; set; } = false;
     public string ConnectionData { get; set; }
     
     public int Strawberries { get; set; } = 0;

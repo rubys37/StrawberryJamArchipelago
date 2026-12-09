@@ -14,6 +14,7 @@ def main():
         i["Berry"] = bool(i["Berry"])
         i["Clear"] = bool(i["Clear"])
         i["Silver"] = int(i["Silver"]) if i["Silver"] else 0
+        i["Golden"] = int(i["Golden"]) if i["Golden"] else 0
         i["Cat"] = int(i["Cat"]) if i["Cat"] else 0
         i["Gym"] = bool(i["Gym"])
     

@@ -2,23 +2,29 @@
 using System.Collections.Generic;
 using System.Reflection;
 using Celeste.Mod.CollabUtils2.Entities;
+using Celeste.Mod.Helpers;
 using Microsoft.Xna.Framework;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 
 namespace Celeste.Mod.SJArchipelago.Misc;
 
-public class SilversAlwaysMod
+public class DeathlessBerriesAlwaysMod
 {
     private static Hook silverHook;
+    private static ILHook goldenHook;
     
     public static void Load()
     {
+        goldenHook = new ILHook(typeof(Level).GetMethod("orig_LoadLevel", BindingFlags.Public | BindingFlags.Instance), ModGolden.OnOrigLoadLevel);
         silverHook = new Hook(typeof(SilverBerry).GetConstructor(BindingFlags.Public | BindingFlags.Instance,
             [typeof(EntityData), typeof(Vector2), typeof(EntityID)]), ModSilver.OnSilverCtor);
     }
 
     public static void Unload()
     {
+        goldenHook.Dispose();
         silverHook.Dispose();
     }
 
@@ -40,4 +46,23 @@ public class SilversAlwaysMod
         }
     }
     
+    private static class ModGolden
+    {
+        internal static void OnOrigLoadLevel(ILContext il)
+        {
+            ILCursor cursor = new ILCursor(il);
+            cursor.GotoNextBestFit(MoveType.Before,
+                instr => instr.OpCode == OpCodes.And,
+                instr => instr.OpCode == OpCodes.Brfalse,
+                instr => instr.OpCode == OpCodes.Ldarg_0,
+                instr => instr.OpCode == OpCodes.Ldloc_S,
+                instr => instr.OpCode == OpCodes.Ldloc_S,
+                instr => instr.OpCode == OpCodes.Ldloc_S,
+                instr => instr.MatchNewobj<Strawberry>());
+            
+            cursor.Index += 1;
+            cursor.Emit(OpCodes.Pop);
+            cursor.Emit(OpCodes.Ldc_I4_1);
+        }
+    }
 }

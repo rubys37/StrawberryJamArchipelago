@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.MapMods;
+using Celeste.Mod.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -83,7 +85,8 @@ public class APChat {
             }
         } else {
             if (SJArchipelagoModule.Settings.OpenChat.Pressed &&
-                !Engine.Commands.Open) {
+                !Engine.Commands.Open &&
+                !IsInappropriateTimeForMenu()) {
                 TextInput.OnInput += OnInput;
                 ChatOpen = true;
                 InhibitOne = true;
@@ -152,6 +155,77 @@ public class APChat {
             Buffer += ch;
         }
     }
+    
+    public static bool IsInappropriateTimeForMenu() {
+        return (Engine.Scene is Overworld ow && (ow.Current is OuiModOptions || ow.Current is OuiFileNaming)) ||
+               Engine.Scene.Entities.FindFirst<ButtonConfigUI>() != null ||
+               Engine.Scene.Entities.FindFirst<KeyboardConfigUI>() != null ||
+               ChatOpen;
+    }
+
+    private static List<string> SplitTextToLines(string text)
+    {
+        text = text.Trim();
+        
+        var maxLineWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f;
+        var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
+        var splitText = new List<string>();
+        
+        do
+        {
+            var indexToSplit = SplitSingleLineOffText(text, maxLineWidth, scale);
+            splitText.Add(text.Substring(0, indexToSplit));
+            text = text.Substring(indexToSplit, text.Length - indexToSplit);
+            text = text.Trim();
+        } while (text.Length != 0);
+
+        return splitText;
+    }
+
+    private static int SplitSingleLineOffText(string text, float maxLineWidth, float scale)
+    {
+        if (ActiveFont.Measure(text).X * scale <= maxLineWidth)
+        {
+            return text.Length;
+        }
+        var testSplitText = text.Split(" ").ToList();
+        var testLine = "";
+        foreach (var word in testSplitText)
+        {
+            var previousLength = testLine.Length;
+            if (previousLength == 0)
+            {
+                testLine = word;
+            }
+            else
+            {
+                testLine += (" " + word);
+            }
+            var testLineWidth = ActiveFont.Measure(testLine).X * scale;
+            if (testLineWidth <= maxLineWidth)
+            {
+                continue;
+            }
+
+            if (previousLength != 0)
+            {
+                return previousLength;
+            }
+            // we've got a problem, this entire word is too large for linewidth to handle and there are no spaces to split at.
+            // we will just search for the first index where the line isnt too wide and split there instead.
+            var index = 1;
+            do
+            {
+                testLine = text.Substring(0, index);
+                testLineWidth = ActiveFont.Measure(testLine).X * scale;
+                index += 1;
+            } while (testLineWidth <= maxLineWidth);
+
+            return index - 1;
+        }
+        return -1;
+    }
+    
 
     private static void Render(On.Monocle.Engine.orig_RenderCore orig, Engine self) {
         
@@ -169,14 +243,14 @@ public class APChat {
             null,
             Engine.ScreenMatrix);
 
-        var currentBase = 1080f - 50f;
+        var currentBaseY = 1080f - 50f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
         var maxWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
         var nLines = 0;
         lock (ChatMessages) {
             var chatTexts = ChatOpen ? ChatHistory : ChatMessages;
             var chatTimers = ChatOpen ? null : ChatTimers;
-            for (int i = chatTexts.Count - 1; i >= 0 && currentBase > 0; i--) {
+            for (int i = chatTexts.Count - 1; i >= 0 && currentBaseY > 0; i--) {
                 if (nLines >= 5 && !ChatOpen) {
                     ChatTimers[i] = Math.Max(ChatTimers[i], SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f);
                 }
@@ -187,36 +261,24 @@ public class APChat {
 
                 var textSize = ActiveFont.Measure(text) * scale;
                 var lines = new List<string>();
-                if (textSize.X > maxWidth - 40f) {
-                    while (!string.IsNullOrEmpty(text)) {
-                        var textSplit = new List<string>(text.Split(' '));
-                        textSplit.Reverse();
-                        text = "";
-                        while (textSplit.Count > 0) {
-                            var maybetext = text + ' ' + textSplit[textSplit.Count - 1];
-                            if (ActiveFont.Measure(maybetext).X * scale > maxWidth - 40f) {
-                                break;
-                            }
-                            text = maybetext;
-                            textSplit.RemoveAt(textSplit.Count - 1);
-                        }
-
-                        if (text == "") {
-                            text = textSplit[textSplit.Count - 1];
-                            textSplit.RemoveAt(textSplit.Count - 1);
-                        }
-
-                        lines.Add(text);
-                        textSplit.Reverse();
-                        text = string.Join(" ", textSplit);
-                    }
-                } else {
-                    lines.Add(text);
+                var baseX = 1920f - 20 - maxWidth;
+                
+                lines.AddRange(SplitTextToLines(text));
+                
+                var maxX = 0f;
+                var maxY = 0f;
+                foreach (var line in lines)
+                {
+                    var lineMeasure = ActiveFont.Measure(line) * scale;
+                    maxX = Math.Max(lineMeasure.X, maxX);
+                    maxY += 45f * 0.9f;
                 }
-
-                for (var j = lines.Count - 1; j >= 0; j--) {
-                    ActiveFont.DrawOutline(lines[j], new Vector2(1920f - 20, currentBase), new Vector2(1f, rise), Vector2.One * scale, Color.White * alpha, 2f, Color.Black * alpha);
-                    currentBase -= textSize.Y * (j == 0 ? 1.1f : 0.9f) * rise;
+                
+                MDraw.Rect(baseX - 3f, currentBaseY - maxY - 3f, maxX + 6f, maxY + 6f, Color.Black * 0.8f);
+                for (var lineIndex = lines.Count - 1; lineIndex >= 0; lineIndex--)
+                {
+                    ActiveFont.Draw(lines[lineIndex], new Vector2(baseX, currentBaseY), new Vector2(0f, rise), Vector2.One * scale, Color.White * alpha);
+                    currentBaseY -= 45f * (lineIndex == 0 ? 1.1f : 0.9f) * rise;
                     nLines++;
                 }
             }
@@ -226,13 +288,8 @@ public class APChat {
             var uch = Underscore ? "_" : "";
             var prompt = "> " + Buffer;
             var width = ActiveFont.Measure(prompt).X * scale;
-            if (width > maxWidth - 20f) {
-                ActiveFont.DrawOutline(prompt, new Vector2(1920f - 10f, 1080f - 10f), new Vector2(1f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
-                ActiveFont.DrawOutline(uch, new Vector2(1920f - 10f, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
-            } else {
-                ActiveFont.DrawOutline(prompt, new Vector2(1930 - maxWidth, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
-                ActiveFont.DrawOutline(uch, new Vector2(1930 - maxWidth + width, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
-            }
+            ActiveFont.DrawOutline(prompt, new Vector2(1930 - maxWidth, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
+            ActiveFont.DrawOutline(uch, new Vector2(1930 - maxWidth + width, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
         }
         MDraw.SpriteBatch.End();
     }

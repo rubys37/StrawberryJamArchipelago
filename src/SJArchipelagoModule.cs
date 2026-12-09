@@ -40,7 +40,7 @@ public class SJArchipelagoModule : EverestModule
         LocationHandler.Load(); // no unload since it just loads in json data.
         APChat.Load();
         MapEntranceMod.Load();
-        SilversAlwaysMod.Load();
+        DeathlessBerriesAlwaysMod.Load();
         StrawberryCounterAlwaysMod.Load();
     }
 
@@ -53,7 +53,7 @@ public class SJArchipelagoModule : EverestModule
         MapEntranceMod.Unload();
         LocationBehavior.Unload();
         APChat.Unload();
-        SilversAlwaysMod.Unload();
+        DeathlessBerriesAlwaysMod.Unload();
         StrawberryCounterAlwaysMod.Unload();
     }
 }

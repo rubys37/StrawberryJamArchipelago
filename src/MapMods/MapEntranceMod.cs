@@ -93,6 +93,7 @@ public class MapEntranceMod
         {
             var mapping = GetMapSwapFromSIDLocation(mapSid);
             data.Values["map"] = mapping;
+            data.Values["allowSaving"] = true;
         }
         orig(self, data, offset);
     }

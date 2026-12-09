@@ -40,6 +40,8 @@ This archipelago features a text client. commands include:
 * /connect \[uri:port] \[slot_name]
   * This command should be run after selecting a save slot
   * Note that this command can be run without the uri and slot_name if you've connected to the APServer before on the save file that you're playing on.
+* /port [port]
+  * This command changes the port on an archipelago save file. Running outside of an AP Save File will give an error.
 * /disconnect
 * /resync
 
@@ -58,16 +60,19 @@ Most options are explained in detail in the options creator, but I will explain 
 
 
 ## Known Issues
-* Pressing "escape" from the text client to close it also opens the pause menu.
-* The text client does not always say when the client disconnects.
+* The text client can have rendering bugs involving line wrapping.
 * The text client does not have any of the builtin AP commands.
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you to know where a map was placed).
 
 
 ## Planned Features
+* Builtin AP Commands
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client.
+* Hiding save files that are not SJ AP save files.
 * Adding in more logic difficulties.
+* Journal pages detailing what you have, what's in logic, etc.
+* Proper silly maps for the disabled and locked maps.
 
 
 ## A Note on Licensing
@@ -81,6 +86,7 @@ I would like to acknoledge the many resources out there that helped me on this j
 * the archipelago for outer wilds, developed by ixrecs, helped me tremendously with the networking and universal tracker integration. 
 * the celeste discord helped me with interactable disabling, and the resources they shared made this possible. the base mod template that they maintain is the base of this mod.
 * the everest team made both strawberry jam and this mod possible in the first place.
+* the archipelago team made the very framework that this mod can exist because of, and they host the servers that make running multiworlds easy.
 
 also, shoutouts to my friends who helped me with some of the more boring tasks. in particular, 
 * thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.

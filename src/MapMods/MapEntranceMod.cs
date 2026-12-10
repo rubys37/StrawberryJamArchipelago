@@ -82,12 +82,12 @@ public class MapEntranceMod
         // elif chain my goat
         if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapSid))
         {
-            data.Values["map"] = "SJArchipelago/disabled";
+            data.Values["map"] = "SJArchipelago/Hidden/disabled";
         }
         
         else if (!SJArchipelagoModule.SaveData.UnlockedMapSIDs.Contains(mapSid))
         {
-            data.Values["map"] = "SJArchipelago/locked";
+            data.Values["map"] = "SJArchipelago/Hidden/locked";
         }
         else
         {

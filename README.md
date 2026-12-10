@@ -33,8 +33,6 @@ Your mods folder is in your steam install. by default, it is located at:\
 ## Connection
 To start a new game: open a new save file in celeste and select the campaign "Strawberry Jam Collab"
 After starting, run /connect in the text client as shown below.
-**Do not select the campaign "Strawberry Jam Archipelago", it does not do anything.**
-I'm trying to find ways to hide the campaign, but it looks hard enough such that i am not willing to for the current release.
 
 This archipelago features a text client. commands include:
 * /connect \[uri:port] \[slot_name]
@@ -73,7 +71,7 @@ It even supports generation without a YAML, meaning your YAML does not even need
 
 
 ## Planned Features
-* Builtin AP Commands to the chat
+* Builtin AP Commands to the chat.
 * Only showing silvers/goldens for maps in which you have silvers/goldens enabled.
 * Showing locations of maps in debug mode instead of "locked!"
 * Interactable entities rendering differently if currently disabled.
@@ -84,7 +82,7 @@ It even supports generation without a YAML, meaning your YAML does not even need
 * Changing the rendering of hearts if a different lobby difficulty's heart is placed at a map clear.
 * Adding in more logic difficulties.
 * Journal pages detailing what you have, what's in logic, etc.
-* Lobby bench maps - showing map icons instead of berries to eliminate the need for debug mode?
+* Lobby bench maps - showing map icons instead of jam jars to eliminate the need for debug mode?
 * Poptracker integration?
 * Proper silly maps for the disabled and locked maps.
 * Roomsanity?????? (god please no dont make me)

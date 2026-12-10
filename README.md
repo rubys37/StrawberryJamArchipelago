@@ -68,12 +68,15 @@ Most options are explained in detail in the options creator, but I will explain 
 
 
 ## Planned Features
-* Builtin AP Commands
+* Builtin AP Commands to the chat
 * Only showing silvers/goldens for maps in which you have silvers/goldens enabled.
-* Showing locations of maps in debug mode instead of "locked!""
+* Showing locations of maps in debug mode instead of "locked!"
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
 * Hiding save files that are not SJ AP save files.
+* Adding cat noises for when you receive a cat noise.
+* Adding traps.
+* Changing the rendering of hearts if a different lobby difficulty's heart is placed at a map clear.
 * Adding in more logic difficulties.
 * Journal pages detailing what you have, what's in logic, etc.
 * Lobby bench maps - showing map icons instead of berries to eliminate the need for debug mode?

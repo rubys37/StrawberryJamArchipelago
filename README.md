@@ -61,6 +61,11 @@ Most options are explained in detail in the options creator, but I will explain 
 * "Catsanity" and "Silversanity" let you specify which difficulty of cats/silvers you want to include.
 
 
+## Universal Tracker
+This implementation features universal tracker support!
+It even supports generation without a YAML, meaning your YAML does not even need to be in your players folder for tracker to work!
+
+
 ## Known Issues
 * The text client can have rendering bugs involving line wrapping.
 * The text client does not have any of the builtin AP commands.
@@ -80,6 +85,7 @@ Most options are explained in detail in the options creator, but I will explain 
 * Adding in more logic difficulties.
 * Journal pages detailing what you have, what's in logic, etc.
 * Lobby bench maps - showing map icons instead of berries to eliminate the need for debug mode?
+* Poptracker integration?
 * Proper silly maps for the disabled and locked maps.
 * Roomsanity?????? (god please no dont make me)
 

@@ -109,9 +109,7 @@ public static class APClient
         SJArchipelagoModule.SaveData.RequiredHearts = ((JObject)slotData["heartside_heart_requirements"]).ToObject<Dictionary<long, long>>();
         SJArchipelagoModule.SaveData.EnabledDifficulties = ((JArray)slotData["enabled_difficulties"]).ToObject<List<long>>();
         
-        ResyncItems();
-        ResyncLocations();
-        MapEntranceMod.MapUnlockHandler();
+        ResyncAll();
         
         APSession.Items.ItemReceived += OnItemReceivedFromAP;
     }
@@ -119,12 +117,12 @@ public static class APClient
     public static void Disconnect()
     {
         Task.Run(APSession.Socket.DisconnectAsync);
+        APChat.Chat($"APClient: Disconnected from APServer.");
     }
 
     private static void OnDisconnect(string reason)
     {
-        APChat.Chat($"SJAP Client: Disconnect from Archipelago Server. {reason}");
-        Logger.Log(LogLevel.Info, "SJAP", $"Disconnected from Archipelago Server with reason {reason}.");
+        Logger.Log(LogLevel.Info, "SJAP", $"Disconnected from APServer with reason {reason}.");
     }
 
     private static void OnItemReceivedFromAP(IReceivedItemsHelper receivedItemsHelper)
@@ -157,6 +155,14 @@ public static class APClient
             "SJAP", 
             $"Receive error from APSession: '{msg}'\n" +
             $"{e.StackTrace}");
+    }
+
+
+    public static void ResyncAll()
+    {
+        ResyncItems();
+        ResyncLocations();
+        MapEntranceMod.MapUnlockHandler();
     }
     
 

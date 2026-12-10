@@ -17,11 +17,16 @@ namespace Celeste.Mod.SJArchipelago.Archipelago;
 // I adopted this from rhelmot's bingoclient. There are some modifications to make it a little bit better.
 // https://github.com/rhelmot/CelesteBingoClient/blob/main/BingoClient/BingoChat.cs
 
+
+
 public class APChat {
     private static List<string> ChatMessages = new List<string>();
     private static List<string> ChatHistory = new List<string>();
     private static List<float> ChatTimers = new List<float>();
 
+    private static int[] LINE_HEIGHTS = [20, 27, 32, 40];
+    private static int[] MARGINS = [2, 2, 3, 3];
+    
     public static bool ChatOpen;
     private static string Buffer = "";
     private static bool Underscore;
@@ -243,6 +248,8 @@ public class APChat {
             null,
             Engine.ScreenMatrix);
 
+        var lineHeight = LINE_HEIGHTS[(int)SJArchipelagoModule.Settings.ChatUI.FontSize];
+        var margin = MARGINS[(int)SJArchipelagoModule.Settings.ChatUI.FontSize];
         var currentBaseY = 1080f - 50f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
         var maxWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
@@ -258,8 +265,7 @@ public class APChat {
                 var text = chatTexts[i];
                 var alpha = timer < 0.25f ? timer * 4f : timer > (SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f) ? (SJArchipelagoModule.Settings.ChatUI.FadeTime - timer) * 2 : 1f;
                 var rise = timer < 0.25f ? timer * 4f : 1f;
-
-                var textSize = ActiveFont.Measure(text) * scale;
+                
                 var lines = new List<string>();
                 var baseX = 1920f - 20 - maxWidth;
                 
@@ -271,14 +277,14 @@ public class APChat {
                 {
                     var lineMeasure = ActiveFont.Measure(line) * scale;
                     maxX = Math.Max(lineMeasure.X, maxX);
-                    maxY += 45f * 0.9f;
+                    maxY += lineHeight;
                 }
+                MDraw.Rect(baseX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f);
                 
-                MDraw.Rect(baseX - 3f, currentBaseY - maxY - 3f, maxX + 6f, maxY + 6f, Color.Black * 0.8f);
                 for (var lineIndex = lines.Count - 1; lineIndex >= 0; lineIndex--)
                 {
                     ActiveFont.Draw(lines[lineIndex], new Vector2(baseX, currentBaseY), new Vector2(0f, rise), Vector2.One * scale, Color.White * alpha);
-                    currentBaseY -= 45f * (lineIndex == 0 ? 1.1f : 0.9f) * rise;
+                    currentBaseY -= lineHeight * (lineIndex == 0 ? 1.25f : 1f) * rise;
                     nLines++;
                 }
             }
@@ -321,9 +327,7 @@ public class APChat {
                 
                 case "/resync":
                     // i hope we dont need this but we do command
-                    APClient.ResyncItems();
-                    APClient.ResyncLocations();
-                    MapEntranceMod.MapUnlockHandler();
+                    APClient.ResyncAll();
                     break;
 
 #if DEBUG                
@@ -406,6 +410,12 @@ public class APChat {
     
     private static void CMDChangePort(string[] args)
     {
+        if (APClient.Connected)
+        {
+            Chat("APClient: ChangePort Failed: You cannot change your port while you are connected.");
+            return;
+        }
+        
         if (args.Length != 2)
         {
             Chat("APClient: ChangePort Failed: Invalid Parameters. The syntax is /changeport [port]");
@@ -426,10 +436,10 @@ public class APChat {
         var conn = APConnData.FromJson(SJArchipelagoModule.SaveData.ConnectionData);
         var uriParts = conn.Uri.Split(":");
         var url = uriParts[0];
-        var portStr = uriParts[1];
         if (!int.TryParse(args[1], out var port) || port > short.MaxValue || port < 0)
         {
             Chat("APClient: ChangePort Failed: The port you entered is not a valid port.");
+            return;
         }
         conn.Uri = url + ":" + port;
         Chat($"APClient: Saved new port {port}");

@@ -19,7 +19,6 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
             Full = 1920
         }
         
-        [SettingRange(min: 1, max: 6)] 
         public ChatWidthEnum ChatWidth { get; set; } = ChatWidthEnum.Medium;
 
         public enum FontSizeEnum

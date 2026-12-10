@@ -40,14 +40,16 @@ This archipelago features a text client. commands include:
 * /connect \[uri:port] \[slot_name]
   * This command should be run after selecting a save slot
   * Note that this command can be run without the uri and slot_name if you've connected to the APServer before on the save file that you're playing on.
-* /port [port]
+* /changeport [port]
   * This command changes the port on an archipelago save file. Running outside of an AP Save File will give an error.
 * /disconnect
 * /resync
-
+  * If you ever run into any problems, use this command to resync all items, maps, etc.
+  * If anything breaks, do not hesitate to reload the map as it may fix the problem.
 
 ## APWorld
 The APWorld is incredibly customizable to suit exactly the way you want to play. It also supports Universal Tracker, even with map randomization.
+
 
 ### Options
 Most options are explained in detail in the options creator, but I will explain some notable ones here.
@@ -67,12 +69,21 @@ Most options are explained in detail in the options creator, but I will explain 
 
 ## Planned Features
 * Builtin AP Commands
+* Only showing silvers/goldens for maps in which you have silvers/goldens enabled.
+* Showing locations of maps in debug mode instead of "locked!""
 * Interactable entities rendering differently if currently disabled.
-* Improving the text client.
+* Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
 * Hiding save files that are not SJ AP save files.
 * Adding in more logic difficulties.
 * Journal pages detailing what you have, what's in logic, etc.
+* Lobby bench maps - showing map icons instead of berries to eliminate the need for debug mode?
 * Proper silly maps for the disabled and locked maps.
+* Roomsanity?????? (god please no dont make me)
+
+
+## Suggestions & Issues
+This archipelago is in beta, and as such, there may be bugs or features that can be improved.\
+If you have suggestions for what I could do to improve this archipelago, or you find a bug, please let me know! You can find me on discord with username: rubiks37
 
 
 ## A Note on Licensing

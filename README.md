@@ -15,7 +15,7 @@ Items that are randomized include:
 * Progressive Difficulties to unlock more maps
 * All Hearts
 
-Progression works like so: The player begins with the lowest difficulty you have enabled (beginner greens in most instances). The player receives progressive difficulties items which unlock more maps!
+Progression works like so: The player begins with the lowest difficulty that the player has enabled (beginner greens in most instances). The player receives progressive difficulties items which unlocks the next difficulty of maps!
 
 Map Entrances can ALSO be randomized. This makes it such that the entrance to one map may lead to another map instead!\
 For example: The entrance to Forest Path may lead to Pinball Purgatory (if both maps are enabled). This means that Pinball Purgatory would be a part of the initial unlocked difficulty.
@@ -36,6 +36,7 @@ After starting, run /connect in the text client as shown below.
 
 This archipelago features a text client. commands include:
 * /connect \[uri:port] \[slot_name]
+  * Alias: /c
   * This command should be run after selecting a save slot
   * Note that this command can be run without the uri and slot_name if you've connected to the APServer before on the save file that you're playing on.
 * /changeport [port]
@@ -44,6 +45,9 @@ This archipelago features a text client. commands include:
 * /resync
   * If you ever run into any problems, use this command to resync all items, maps, etc.
   * If anything breaks, do not hesitate to reload the map as it may fix the problem.
+* /clear
+  * Clears chat (clientside)
+
 
 ## APWorld
 The APWorld is incredibly customizable to suit exactly the way you want to play. It also supports Universal Tracker, even with map randomization.
@@ -55,35 +59,38 @@ Most options are explained in detail in the options creator, but I will explain 
 * "Exclude Maps" lets you exclude maps that you don't want to play from having location checks.
 * "Vanilla Items Starting Percentage" lets you select a certain percentage of vanilla entities that you would like to start with. 100% starts you with all vanilla items unlocked. This setting was added to make sphere 1 more open if the player wishes.
 * "Collect On Heartside Complete" collects all items in the lobby when completing that lobby's heartside.
-* "Randomize Required Hearts" being set to off sets the lobby's hearts at the lobby's map clears.
-* "Catsanity" and "Silversanity" let you specify which difficulty of cats/silvers you want to include.
+* "Randomize Required Hearts" being set to off sets the lobby's hearts at the lobby's map clears. If map randomization is on, then the maps that connect to beginner lobby have beginner hearts, for example.
+* "Catsanity", "Silversanity", and "Goldensanity" let you specify which difficulty of cats/silvers/goldens you want to include.
 
 
 ## Universal Tracker
 This implementation features universal tracker support!
-It even supports generation without a YAML, meaning your YAML does not even need to be in your players folder for tracker to work!
+It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work!
 
 
 ## Known Issues
-* The text client can have rendering bugs involving line wrapping.
+This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!
+* The text client may have rendering bugs.
 * The text client does not have any of the builtin AP commands.
+* The text client may not render margins on text perfectly.
+* Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations. You can fix this by connecting and restarting the lobby.
+* There may be issues if a disconnection occurs while in a save file. The mod attempts to keep track of locations you collect and resend them when you next connect, but it may not be perfect.
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you to know where a map was placed).
 
 
 ## Planned Features
-* Builtin AP Commands to the chat.
-* Only showing silvers/goldens for maps in which you have silvers/goldens enabled.
-* Showing locations of maps in debug mode instead of "locked!"
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.
+* Adding progressive silver forgiveness to make silvers more forgiving.
 * Adding traps.
+* Adding deathlink.
 * Changing the rendering of hearts if a different lobby difficulty's heart is placed at a map clear.
 * Adding in more logic difficulties.
 * Journal pages detailing what you have, what's in logic, etc.
 * Lobby bench maps - showing map icons instead of jam jars to eliminate the need for debug mode?
-* Poptracker integration?
+* Poptracker integration, especially into universal tracker?
 * Proper silly maps for the disabled and locked maps.
 * Roomsanity?????? (god please no dont make me)
 
@@ -108,10 +115,10 @@ I would like to acknoledge the many resources out there that helped me on this j
 
 also, shoutouts to my friends who helped me with some of the more boring tasks. in particular, 
 * thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.
-* thanks to julie for doing map IDs and gm logic.
+* thanks to julie for doing map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to.
 * thanks to jog for doing berry ID labeling.
 * thanks to isaac for c# help and for letting me bounce the wonders of my mind off of him.
 
 
 ## Disclosure Statement
-no LLM assistence, AI assistence, or anything of the like was used in the making of this implementation. this AP will not accept any PRs made with AI assistence.
+no LLM assistence, AI assistence, or anything of the like was used in the making of either the celeste client or the apworld, nor anything associated with this project. this repository will not accept any PRs made with AI assistence.

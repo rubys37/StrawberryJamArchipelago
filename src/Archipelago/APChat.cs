@@ -14,7 +14,7 @@ using MonoMod.Cil;
 namespace Celeste.Mod.SJArchipelago.Archipelago;
 
 // TO BE CLEAR: I DID NOT THE BASE OF THIS CODE
-// I adopted this from rhelmot's bingoclient. There are some modifications to make it a little bit better.
+// I adopted this from rhelmot's bingoclient. There are some modifications to make it a bit more thorough.
 // https://github.com/rhelmot/CelesteBingoClient/blob/main/BingoClient/BingoChat.cs
 
 
@@ -47,7 +47,8 @@ public class APChat {
 
     }
     
-    private static void HookUpdateEarly(ILContext il) {
+    private static void HookUpdateEarly(ILContext il) 
+    {
         var cursor = new ILCursor(il);
         if (!cursor.TryGotoNext(MoveType.After, insn => insn.MatchCall(typeof(MInput), "Update"))) {
             throw new Exception("Could not find patch point");
@@ -115,7 +116,8 @@ public class APChat {
     private static KeyboardState personalKeyboard;
     private static GamePadState[] personalGamepads = {default, default, default, default};
     private static MouseState personalMouse;
-    private static void EatInput() {
+    private static void EatInput() 
+    {
         // prevent game from seeing any inputs
         // but keep a copy so we can get accurate pressed/released data for ourselves
         personalKeyboard = MInput.Keyboard.CurrentState;
@@ -161,7 +163,7 @@ public class APChat {
         }
     }
     
-    public static bool IsInappropriateTimeForMenu() {
+    private static bool IsInappropriateTimeForMenu() {
         return (Engine.Scene is Overworld ow && (ow.Current is OuiModOptions || ow.Current is OuiFileNaming)) ||
                Engine.Scene.Entities.FindFirst<ButtonConfigUI>() != null ||
                Engine.Scene.Entities.FindFirst<KeyboardConfigUI>() != null ||
@@ -230,9 +232,44 @@ public class APChat {
         }
         return -1;
     }
+
+    private static float GetBaseX(float maxWidth)
+    {
+        // the baseX is hard. depending on justify and chat position, it needs to be in different positions.
+        // chat renders from the left position to the right if justify is left (0, rise). else, it renders from the right.
+        // there are 4 positions we need to render the x for chat from
+        // case 1: left position, left align. render at 20
+        // case 2: left position, right align (why), render at 20 + maxWidth
+        // case 3: right position, left align, render at 1900 - maxWidth
+        // case 4: right position, right align, render at 1900
+        var chatPosition = (int)SJArchipelagoModule.Settings.ChatUI.ChatPosition;
+        var textAlign = (int)SJArchipelagoModule.Settings.ChatUI.TextAlign;
+        switch (chatPosition, textAlign)
+        {
+            // left pos, left align
+            case (0, 0):
+                return 20f;
+            
+            // left pos, right align
+            case (0, 1):
+                return 20f + maxWidth;
+            
+            // right pos, left align
+            case (1, 0):
+                return 1900 - maxWidth;
+            
+            // right pos, right align
+            case (1, 1):
+                return 1900f;
+                
+            default:
+                return 20f;
+        }
+    } 
     
 
     private static void Render(On.Monocle.Engine.orig_RenderCore orig, Engine self) {
+        // lots of reused code here, this can be a lot better.
         
         orig(self);
         if (Dialog.Language == null || ActiveFont.Font == null || ActiveFont.Font.Sizes.Count == 0) {
@@ -250,24 +287,84 @@ public class APChat {
 
         var lineHeight = LINE_HEIGHTS[(int)SJArchipelagoModule.Settings.ChatUI.FontSize];
         var margin = MARGINS[(int)SJArchipelagoModule.Settings.ChatUI.FontSize];
-        var currentBaseY = 1080f - 50f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
         var maxWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
         var nLines = 0;
+        
+        var currentBaseY = 1080f - 10f;
+        
+        // prompt rendering
+        if (ChatOpen) {
+            var uch = Underscore ? "_" : "";
+            var prompt = "> " + Buffer;
+            var indentWidth = ActiveFont.Measure("> ").X * scale;
+            var promptLines = SplitTextToLines(prompt);
+            var promptWidth = 0f;
+            float promptX;
+            if ((int)SJArchipelagoModule.Settings.ChatUI.ChatPosition == 0)
+            {
+                promptX = 10f;
+            }
+            else
+            {
+                promptX = 1930 - maxWidth;
+            }
+
+            foreach (var line in promptLines)
+            {
+                var lineMeasure = ActiveFont.Measure(line) * scale;
+                promptWidth = Math.Max(lineMeasure.X, promptWidth);
+            }
+            
+            for (var lineIndex = promptLines.Count - 1; lineIndex >= 0; lineIndex--)
+            {
+                var line = promptLines[lineIndex];
+                
+                // i lost the plot i actually have no idea what is happening.
+                if (promptLines.Count != 1 && lineIndex != 0)
+                {
+                    ActiveFont.DrawOutline(line, new Vector2(promptX + indentWidth, currentBaseY), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
+                }
+                else if (lineIndex == promptLines.Count - 1)
+                {
+                    ActiveFont.DrawOutline(line, new Vector2(promptX, currentBaseY), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
+                }
+                else
+                {
+                    ActiveFont.DrawOutline(line, new Vector2(promptX, currentBaseY), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
+                }
+
+                if (lineIndex == promptLines.Count - 1)
+                {
+                    var underscoreX = promptLines.Count != 1 ? promptX + promptWidth + indentWidth : promptX + promptWidth;
+                    ActiveFont.DrawOutline(uch, new Vector2(underscoreX, currentBaseY), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
+                }
+
+                currentBaseY -= lineHeight;
+            }
+
+            currentBaseY -= (lineHeight * 0.5f);
+        }
+        
         lock (ChatMessages) {
+            
             var chatTexts = ChatOpen ? ChatHistory : ChatMessages;
             var chatTimers = ChatOpen ? null : ChatTimers;
+            
+            // iterate from newest to oldest, so rendering from bottom up
             for (int i = chatTexts.Count - 1; i >= 0 && currentBaseY > 0; i--) {
                 if (nLines >= 5 && !ChatOpen) {
                     ChatTimers[i] = Math.Max(ChatTimers[i], SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f);
                 }
                 var timer = chatTimers?[i] ?? (SJArchipelagoModule.Settings.ChatUI.FadeTime / 2f);
                 var text = chatTexts[i];
+                // alpha rises from 0 between 0-0.25s, fades from fadetime-0.5s to fadetime
                 var alpha = timer < 0.25f ? timer * 4f : timer > (SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f) ? (SJArchipelagoModule.Settings.ChatUI.FadeTime - timer) * 2 : 1f;
                 var rise = timer < 0.25f ? timer * 4f : 1f;
-                
+
+                var baseX = GetBaseX(maxWidth);
+                var justify = SJArchipelagoModule.Settings.ChatUI.TextAlign == 0 ? new Vector2(0f, rise) : new Vector2(1f, rise);
                 var lines = new List<string>();
-                var baseX = 1920f - 20 - maxWidth;
                 
                 lines.AddRange(SplitTextToLines(text));
                 
@@ -279,27 +376,29 @@ public class APChat {
                     maxX = Math.Max(lineMeasure.X, maxX);
                     maxY += lineHeight;
                 }
-                MDraw.Rect(baseX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f);
+
+                var bgRenderX = baseX;
+                // we need to make an adjustment if right align. (subtract off the width of the text).
+                if ((int)SJArchipelagoModule.Settings.ChatUI.TextAlign == 1)
+                {
+                    bgRenderX -= maxX;
+                }
+                MDraw.Rect(bgRenderX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f);
                 
                 for (var lineIndex = lines.Count - 1; lineIndex >= 0; lineIndex--)
                 {
-                    ActiveFont.Draw(lines[lineIndex], new Vector2(baseX, currentBaseY), new Vector2(0f, rise), Vector2.One * scale, Color.White * alpha);
+                    ActiveFont.Draw(lines[lineIndex], new Vector2(baseX, currentBaseY), justify, Vector2.One * scale, Color.White * alpha);
                     currentBaseY -= lineHeight * (lineIndex == 0 ? 1.25f : 1f) * rise;
                     nLines++;
                 }
             }
         }
-
-        if (ChatOpen) {
-            var uch = Underscore ? "_" : "";
-            var prompt = "> " + Buffer;
-            var width = ActiveFont.Measure(prompt).X * scale;
-            ActiveFont.DrawOutline(prompt, new Vector2(1930 - maxWidth, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
-            ActiveFont.DrawOutline(uch, new Vector2(1930 - maxWidth + width, 1080f - 10f), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
-        }
+        
+        
         MDraw.SpriteBatch.End();
     }
 
+    
     public static void Chat(string text) {
         lock (ChatMessages) {
             ChatHistory.Add(text);
@@ -308,12 +407,17 @@ public class APChat {
         }
     }
     
+    
     private static void HandleChat(string msg)
     {
         if (msg.Length != 0 && msg[0] == '/') {
             var args = msg.Split(' ');
             switch (args[0]) {
                 case "/connect":
+                    CMDConnect(args);
+                    break;
+                
+                case "/c":
                     CMDConnect(args);
                     break;
                 
@@ -329,12 +433,22 @@ public class APChat {
                     // i hope we dont need this but we do command
                     APClient.ResyncAll();
                     break;
+                
+                case "/clear":
+                    lock (ChatMessages)
+                    {
+                        ChatHistory.Clear();
+                        ChatMessages.Clear();
+                        ChatTimers.Clear();
+                    }
+                    break;
 
 #if DEBUG                
                 case "/enable":
                     // debug command
                     var enableItem = args[1];
                     var enableAPWorldID = ItemHandler.GetAPWorldIDFromString(enableItem);
+                    SJArchipelagoModule.SaveData.UnrandomizedInteractables.Add(enableAPWorldID);
                     SJArchipelagoModule.SaveData.UnlockedInteractables.Add(enableAPWorldID);
                     break;
                     
@@ -343,15 +457,23 @@ public class APChat {
                     var disableItem = args[1];
                     var disableAPWorldID = ItemHandler.GetAPWorldIDFromString(disableItem);
                     SJArchipelagoModule.SaveData.UnlockedInteractables.Remove(disableAPWorldID);
+                    SJArchipelagoModule.SaveData.UnrandomizedInteractables.Remove(disableAPWorldID);
                     break;
 #endif
 
                 default:
-                    Chat("APClient: Bad command. Valid commands are: /connect, /disconnect, /changeport, /resync");
+                    Chat("APClient: Bad command. Valid commands are: /connect, /disconnect, /changeport, /resync, /clear");
                     break;
             }
         } else {
-            Chat(msg);
+            if (APClient.Connected)
+            {
+                APClient.Say(msg);
+            }
+            else
+            {
+                Chat(msg);
+            }
         }
     }
 

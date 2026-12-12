@@ -7,9 +7,6 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
     [SettingSubMenu]
     public class ChatUIMenu
     {
-        [SettingRange(min: 2, max: 20)] 
-        public int FadeTime { get; set; } = 5;
-        
         public enum ChatWidthEnum
         {
             Tiny = 480,
@@ -19,8 +16,6 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
             Full = 1920
         }
         
-        public ChatWidthEnum ChatWidth { get; set; } = ChatWidthEnum.Medium;
-
         public enum FontSizeEnum
         {
             Tiny,
@@ -28,8 +23,25 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
             Medium,
             Large,
         }
-        public FontSizeEnum FontSize { get; set; } = FontSizeEnum.Medium;
 
+        public enum ChatPositionEnum
+        {
+            Left,
+            Right
+        }
+
+        public enum TextAlignEnum
+        {
+            Left,
+            Right
+        }
+        [SettingRange(min: 2, max: 20)] 
+        public int FadeTime { get; set; } = 5;
+        public FontSizeEnum FontSize { get; set; } = FontSizeEnum.Medium;
+        public ChatWidthEnum ChatWidth { get; set; } = ChatWidthEnum.Medium;
+        public ChatPositionEnum ChatPosition { get; set; } = ChatPositionEnum.Left;
+        public TextAlignEnum TextAlign { get; set; } = TextAlignEnum.Left;
+        
         [SettingIgnore]
         public float FontScale => ((int)FontSize) * 0.1f + 0.4f;
     }

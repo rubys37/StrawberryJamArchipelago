@@ -29,7 +29,7 @@ internal class LocationHandler
                 continue;
             }
 
-            var apWorldID = (long)locationData["APWorld Location ID"];
+            var apWorldID = (long)locationData["APWorld ID"];
 
             if (!TryAddLocationToSaveData(apWorldID))
             {
@@ -65,7 +65,7 @@ internal class LocationHandler
             return -1;
         }
 
-        var apWorldID = (long)locationData["APWorld Location ID"];
+        var apWorldID = (long)locationData["APWorld ID"];
         return APClient.IsValidLocation(apWorldID) ? apWorldID : -1;
     }
     
@@ -100,7 +100,7 @@ internal class LocationHandler
             {
                 throw new NullReferenceException("Goal condition not found in locations. Contact ruby ASAP.");
             }
-            var apWorldID = (long)locationData["APWorld Location ID"];
+            var apWorldID = (long)locationData["APWorld ID"];
             goalAreaIDs.Add(apWorldID);
         }
 

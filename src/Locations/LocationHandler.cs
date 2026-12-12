@@ -57,6 +57,18 @@ internal class LocationHandler
 
         return true;
     }
+
+    public static long IsLocationInAPWorld(string locationSID)
+    {
+        if (!LocationToLocationData.TryGetValue(locationSID, out var locationData))
+        {
+            return -1;
+        }
+
+        var apWorldID = (long)locationData["APWorld Location ID"];
+        return APClient.IsValidLocation(apWorldID) ? apWorldID : -1;
+    }
+    
     
     private static void SendLocation(long[] apWorldID)
     {

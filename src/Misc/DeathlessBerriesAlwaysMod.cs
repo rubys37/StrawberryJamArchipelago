@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Celeste.Mod.CollabUtils2.Entities;
 using Celeste.Mod.Helpers;
+using Celeste.Mod.SJArchipelago.Locations;
 using Microsoft.Xna.Framework;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
@@ -35,6 +36,15 @@ public class DeathlessBerriesAlwaysMod
             // potentially make this only spawn silvers you have enabled.
             if (SJArchipelagoModule.SaveData.SJAPSaveFile)
             {
+                var areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
+                var entityId = gid.Key;
+                var fullId = areaSid + "=^.^=" + entityId;
+                if (LocationHandler.IsLocationInAPWorld(fullId) == -1)
+                {
+                    orig(self, data, offset, gid);
+                    return;
+                }
+                
                 // wild problem to have but it is a problem.
                 if (data.Values == null)
                 {
@@ -48,6 +58,14 @@ public class DeathlessBerriesAlwaysMod
     
     private static class ModGolden
     {
+        private static bool IsLocationInAPWorld(EntityID entityID)
+        {
+            var areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
+            var entityId = entityID.Key;
+            var fullId = areaSid + "=^.^=" + entityId;
+            return LocationHandler.IsLocationInAPWorld(fullId) != -1;
+        }
+        
         internal static void OnOrigLoadLevel(ILContext il)
         {
             ILCursor cursor = new ILCursor(il);
@@ -62,7 +80,10 @@ public class DeathlessBerriesAlwaysMod
             
             cursor.Index += 1;
             cursor.Emit(OpCodes.Pop);
-            cursor.Emit(OpCodes.Ldc_I4_1);
+            cursor.Emit(OpCodes.Ldloc, 19);
+            cursor.EmitDelegate(IsLocationInAPWorld);
         }
     }
+    
+    
 }

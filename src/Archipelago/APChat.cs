@@ -13,7 +13,7 @@ using MonoMod.Cil;
 
 namespace Celeste.Mod.SJArchipelago.Archipelago;
 
-// TO BE CLEAR: I DID NOT THE BASE OF THIS CODE
+// TO BE CLEAR: I DID NOT WRITE THE BASE OF THIS CODE
 // I adopted this from rhelmot's bingoclient. There are some modifications to make it a bit more thorough.
 // https://github.com/rhelmot/CelesteBingoClient/blob/main/BingoClient/BingoChat.cs
 
@@ -170,9 +170,9 @@ public class APChat {
                ChatOpen;
     }
 
-    private static List<string> SplitTextToLines(string text)
+    private static List<string> SplitTextToLines(string text, bool trimEnd)
     {
-        text = text.Trim();
+        text = trimEnd ? text.Trim() : text.TrimStart();
         
         var maxLineWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
@@ -183,7 +183,7 @@ public class APChat {
             var indexToSplit = SplitSingleLineOffText(text, maxLineWidth, scale);
             splitText.Add(text.Substring(0, indexToSplit));
             text = text.Substring(indexToSplit, text.Length - indexToSplit);
-            text = text.Trim();
+            text = trimEnd ? text.Trim() : text.TrimStart();
         } while (text.Length != 0);
 
         return splitText;
@@ -298,7 +298,7 @@ public class APChat {
             var uch = Underscore ? "_" : "";
             var prompt = "> " + Buffer;
             var indentWidth = ActiveFont.Measure("> ").X * scale;
-            var promptLines = SplitTextToLines(prompt);
+            var promptLines = SplitTextToLines(prompt, false);
             var promptWidth = 0f;
             float promptX;
             if ((int)SJArchipelagoModule.Settings.ChatUI.ChatPosition == 0)
@@ -366,7 +366,7 @@ public class APChat {
                 var justify = SJArchipelagoModule.Settings.ChatUI.TextAlign == 0 ? new Vector2(0f, rise) : new Vector2(1f, rise);
                 var lines = new List<string>();
                 
-                lines.AddRange(SplitTextToLines(text));
+                lines.AddRange(SplitTextToLines(text, true));
                 
                 var maxX = 0f;
                 var maxY = 0f;

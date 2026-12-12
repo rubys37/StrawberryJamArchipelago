@@ -4,6 +4,7 @@ using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Locations;
 using Celeste.Mod.SJArchipelago.MapMods;
 using Celeste.Mod.SJArchipelago.Misc;
+using Monocle;
 
 namespace Celeste.Mod.SJArchipelago;
 
@@ -35,7 +36,7 @@ public class SJArchipelagoModule : EverestModule
 
     public override void Load()
     {
-        foreach (LoadableItemMod item in EntityBehavior.LoadedItemBehaviorMods) item.Load();
+        EntityBehavior.Load();
         LocationBehavior.Load();
         LocationHandler.Load(); // no unload since it just loads in json data.
         APChat.Load();
@@ -46,10 +47,7 @@ public class SJArchipelagoModule : EverestModule
 
     public override void Unload()
     {
-        foreach (LoadableItemMod item in EntityBehavior.LoadedItemBehaviorMods)
-        {
-            item.Unload();
-        }
+        EntityBehavior.Unload();
         MapEntranceMod.Unload();
         LocationBehavior.Unload();
         APChat.Unload();

@@ -492,6 +492,7 @@ public static class ModEntityUpdate
 
     private static void CustomLoad()
     {
+        // belos taught me that to be great, we have to make sacrifices
         SJLoopBlock = EntityBehavior.SJAssembly.GetType("Celeste.Mod.StrawberryJam2021.Entities.LoopBlock");
         CustomHooks.Add(new Hook(SJLoopBlock.GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.NonPublic), ModCerealBlock.OnDashed));
         CustomHooks.Add(new Hook(SJLoopBlock.GetMethod("Update", BindingFlags.Instance | BindingFlags.Public), ModCerealBlock.Update));

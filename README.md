@@ -44,12 +44,12 @@ This archipelago features a text client. commands include:
   * Alias: /c
   * This command should be run after selecting a save slot
   * Note that this command can be run without the uri and slot_name if you've connected to the APServer before on the save file that you're playing on.
-* /changeport [port]
+* /changeport \[port]
   * This command changes the port on an archipelago save file. Running outside of an AP Save File will give an error.
 * /disconnect
   * Alias: /dc
   * This is useful if you are playing multiple SJ Archi save slots and want to switch back and forth, or if you want to refresh your connection.
-* /find
+* /find \[Exact Map Name]
   * Finds the randomized location of a map, along with the number of progressive difficulties needed to access it (I will make a better solution to this one day).
 * /resync
   * If you ever run into any problems, use this command to resync all items, maps, etc.
@@ -84,6 +84,7 @@ This is my first project in c# and first game mod, so there are probably numerou
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations. You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * There may be issues if a disconnection occurs while in a save file. The mod attempts to keep track of locations you collect and resend them when you next connect, but it may not be perfect.
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
+* The APWorld generates too much filler if randomize required hearts is set to false in a yaml. This will not cause generation failures, but may cause warnings. 
 
 
 ## Planned Features

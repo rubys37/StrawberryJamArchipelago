@@ -1,22 +1,27 @@
 # Strawberry Jam Archipelago
 
-An archipelago implementation for the popular celeste mod strawberry jam, featuring (optionally) all 5 lobbies!
+An archipelago implementation for the celeste mod "Strawberry Jam", featuring (optionally) all 5 lobbies!
 
 ## Randomization
-Location checks include:
+
+Here's how randomization affects Strawberry Jam:
+
+### Locations
 * Strawberries, including silvers
 * Map Clears
 * Gym Clears
 * Cats!!!!!!
 
-Items that are randomized include:
+### Items
 * All Vanilla Entities, such as dash crystals, coins, etc.
 * All Modded Entities in SJ, such as dream dash crystals, jump crystals, blue bubbles/springs, etc.
 * Progressive Difficulties to unlock more maps
 * All Hearts
 
-Progression works like so: The player begins with the lowest difficulty that the player has enabled (beginner greens in most instances). The player receives progressive difficulties items which unlocks the next difficulty of maps!
+### Progression
+The player begins with the lowest difficulty that the player has enabled (beginner greens in most instances). The player receives progressive difficulties items which unlocks the next difficulty of maps!
 
+### Map Shuffle
 Map Entrances can ALSO be randomized. This makes it such that the entrance to one map may lead to another map instead!\
 For example: The entrance to Forest Path may lead to Pinball Purgatory (if both maps are enabled). This means that Pinball Purgatory would be a part of the initial unlocked difficulty.
 
@@ -42,9 +47,10 @@ This archipelago features a text client. commands include:
 * /changeport [port]
   * This command changes the port on an archipelago save file. Running outside of an AP Save File will give an error.
 * /disconnect
+  * Alias: /dc
+  * This is useful if you are playing multiple SJ Archi save slots and want to switch back and forth, or if you want to refresh your connection.
 * /resync
   * If you ever run into any problems, use this command to resync all items, maps, etc.
-  * If anything breaks, do not hesitate to reload the map as it may fix the problem.
 * /clear
   * Clears chat (clientside)
 
@@ -57,7 +63,7 @@ The APWorld is incredibly customizable to suit exactly the way you want to play.
 Most options are explained in detail in the options creator, but I will explain some notable ones here.
 * "Lobbies" lets you select any set of lobbies to play with.
 * "Exclude Maps" lets you exclude maps that you don't want to play from having location checks.
-* "Vanilla Items Starting Percentage" lets you select a certain percentage of vanilla entities that you would like to start with. 100% starts you with all vanilla items unlocked. This setting was added to make sphere 1 more open if the player wishes.
+* "Vanilla Items Starting Percentage" lets you select a certain percentage of vanilla entities that you would like to start with. 100% starts you with all vanilla items unlocked. This setting was added to make sphere 1 more open if the player wishes. I highly advise that if you are playing in a larger multiworld, to set this setting at least above 50%, maybe higher.
 * "Collect On Heartside Complete" collects all items in the lobby when completing that lobby's heartside.
 * "Randomize Required Hearts" being set to off sets the lobby's hearts at the lobby's map clears. If map randomization is on, then the maps that connect to beginner lobby have beginner hearts, for example.
 * "Catsanity", "Silversanity", and "Goldensanity" let you specify which difficulty of cats/silvers/goldens you want to include.
@@ -70,15 +76,16 @@ It even supports tracking without a YAML, so your YAML does not even need to be 
 
 ## Known Issues
 This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!
+* Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction
+* Some entity may require you to reload them if you unlocked the entity while in the same map/room as them.
 * The text client may have rendering bugs.
-* The text client does not have any of the builtin AP commands.
-* The text client may not render margins on text perfectly.
-* Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations. You can fix this by connecting and restarting the lobby.
+* Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations. You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * There may be issues if a disconnection occurs while in a save file. The mod attempts to keep track of locations you collect and resend them when you next connect, but it may not be perfect.
-* Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you to know where a map was placed).
+* Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
 
 
 ## Planned Features
+In no particular order
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
 * Hiding save files that are not SJ AP save files.
@@ -88,7 +95,8 @@ This is my first project in c# and first game mod, so there are probably numerou
 * Adding deathlink.
 * Changing the rendering of hearts if a different lobby difficulty's heart is placed at a map clear.
 * Adding in more logic difficulties.
-* Journal pages detailing what you have, what's in logic, etc.
+* Translations?
+* Journal pages detailing what you have, randomized maps, what's in logic, etc.
 * Lobby bench maps - showing map icons instead of jam jars to eliminate the need for debug mode?
 * Poptracker integration, especially into universal tracker?
 * Proper silly maps for the disabled and locked maps.
@@ -106,18 +114,18 @@ Strawberry Jam features copyrighted content. As such, I cannot distribute this m
 
 
 ## Acknowledgements
-
 I would like to acknoledge the many resources out there that helped me on this journey to developing this archipelago implementation. 
 * the archipelago for outer wilds, developed by ixrecs, helped me tremendously with the networking and universal tracker integration. 
 * the celeste discord helped me with interactable disabling, and the resources they shared made this possible. the base mod template that they maintain is the base of this mod.
 * the everest team made both strawberry jam and this mod possible in the first place.
 * the archipelago team made the very framework that this mod can exist because of, and they host the servers that make running multiworlds easy.
 
-also, shoutouts to my friends who helped me with some of the more boring tasks. in particular, 
+also, shoutouts to my friends who helped me with some of the more boring tasks. in particular:
 * thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.
-* thanks to julie for doing map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to.
+* thanks to julie for doing map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to. <3
 * thanks to jog for doing berry ID labeling.
 * thanks to isaac for c# help and for letting me bounce the wonders of my mind off of him.
+* thanks to every playtester who gave feedback and helped squash bugs!
 
 
 ## Disclosure Statement

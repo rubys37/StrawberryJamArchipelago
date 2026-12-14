@@ -69,6 +69,71 @@ public static class APClient
         }
     }
 
+    public static string RoomID
+    {
+        get
+        {
+            if (!Connected)
+            {
+                return "";
+            }
+
+            return connData.RoomId;
+        }
+    }
+    
+    public static string UUID
+    {
+        get
+        {
+            if (!Connected)
+            {
+                return "";
+            }
+
+            return APSession.ConnectionInfo.Uuid;
+        }
+    }
+    
+    public static int Slot
+    {
+        get
+        {
+            if (!Connected)
+            {
+                return -1;
+            }
+
+            return APSession.ConnectionInfo.Slot;
+        }
+    }
+    
+    public static string Uri
+    {
+        get
+        {
+            if (!Connected)
+            {
+                return "";
+            }
+
+            return connData.Uri;
+        }
+    }
+    
+    public static string SlotName
+    {
+        get
+        {
+            if (!Connected)
+            {
+                return "";
+            }
+
+            return connData.SlotName;
+        }
+    }
+
     public static LoginResult ConnectToAPServer(APConnData cdata)
     {
         Logger.Log(LogLevel.Debug, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
@@ -116,10 +181,14 @@ public static class APClient
         APSession.Items.ItemReceived += OnItemReceivedFromAP;
     }
     
-    public static void Disconnect()
+    public static bool Disconnect()
     {
+        if (!Connected)
+        {
+            return false;
+        }
         Task.Run(APSession.Socket.DisconnectAsync);
-        APChat.Chat($"APClient: Disconnected from APServer.");
+        return true;
     }
 
     private static void OnDisconnect(string reason)
@@ -162,11 +231,19 @@ public static class APClient
 
     public static void Say(string msg)
     {
+        if (!Connected)
+        {
+            return;
+        }
         APSession.Say(msg);
     }
 
     public static void ResyncAll()
     {
+        if (!Connected)
+        {
+            return;
+        }
         ResyncItems();
         ResyncLocations();
         MapEntranceMod.MapUnlockHandler();
@@ -231,6 +308,10 @@ public static class APClient
     
     public static void CompleteLocation(long[] apWorldID)
     {
+        if (!Connected)
+        {
+            return;
+        }
         APSession.Locations.CompleteLocationChecks(apWorldID);
     }
 
@@ -293,6 +374,10 @@ public static class APClient
 
     public static void CompleteGoal()
     {
+        if (!Connected)
+        {
+            return;
+        }
         APSession.SetGoalAchieved();
     }
 }

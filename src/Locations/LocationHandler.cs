@@ -22,6 +22,9 @@ internal class LocationHandler
     public static bool TrySendLocation(string[] entitySIDs)
     {
         HashSet<long> apWorldIDs = new HashSet<long>();
+        
+        Logger.Debug("SJAP", $"Location(s) {entitySIDs} completed. Attempting to send...");
+
         foreach (var entitySID in entitySIDs)
         {
             if (!LocationToLocationData.TryGetValue(entitySID, out var locationData))
@@ -93,6 +96,9 @@ internal class LocationHandler
     {
         var goalAreas = SJArchipelagoModule.SaveData.GoalMaps;
         List<long> goalAreaIDs = new List<long>();
+        
+        
+        
         foreach (var goalArea in goalAreas)
         {
             var clearLocation = goalArea + "=^.^=complete";
@@ -106,6 +112,7 @@ internal class LocationHandler
 
         if (APClient.CheckLocationsComplete(goalAreaIDs.ToArray()))
         {
+            Logger.Info("SJAP", $"Detected goal condition complete with IDs {goalAreaIDs}. Attempting to complete goal...");
             APClient.CompleteGoal();
             return true;
         }

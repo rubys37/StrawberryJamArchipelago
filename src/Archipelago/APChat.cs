@@ -412,6 +412,7 @@ public class APChat {
     {
         if (msg.Length != 0 && msg[0] == '/') {
             var args = msg.Split(' ');
+            Logger.Info("SJAP", $"Command with args {args} ran.");
             switch (args[0]) {
                 case "/connect":
                     CMDConnect(args);
@@ -421,12 +422,20 @@ public class APChat {
                     CMDConnect(args);
                     break;
                 
+                case "/disconnect":
+                    CMDDisconnect(args);
+                    break;
+                
+                case "/dc":
+                    CMDDisconnect(args);
+                    break;
+                
                 case "/changeport":
                     CMDChangePort(args);
                     break;
                 
-                case "/disconnect":
-                    APClient.Disconnect();
+                case "/status":
+                    CMDStatus(args);
                     break;
                 
                 case "/resync":
@@ -462,7 +471,7 @@ public class APChat {
 #endif
 
                 default:
-                    Chat("APClient: Bad command. Valid commands are: /connect, /disconnect, /changeport, /resync, /clear");
+                    Chat("APClient: Bad command. Valid commands are: /connect (/c), /disconnect (/dc), /changeport, /status, /resync, /clear.");
                     break;
             }
         } else {
@@ -472,7 +481,7 @@ public class APChat {
             }
             else
             {
-                Chat(msg);
+                Chat("APClient: You are not connected! Please use /connect while selecting a save file to connect.");
             }
         }
     }
@@ -523,10 +532,17 @@ public class APChat {
         }
         if (!APClient.ConnectToAPServer(conn).Successful)
         {
-            Chat("APClient: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /port to change the saved port.");
+            Chat("APClient: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /changeport to change the saved port.");
             return;
         }
         return;
+    }
+
+    private static void CMDDisconnect(string[] args)
+    {
+        var result = APClient.Disconnect();
+        var chat = result ? "APClient: Disconnected from APServer." : "APClient: You are not connected.";
+        Chat(chat);
     }
 
     
@@ -566,4 +582,23 @@ public class APChat {
         conn.Uri = url + ":" + port;
         Chat($"APClient: Saved new port {port}");
     }
+
+    private static void CMDStatus(string[] args)
+    {
+        string chat;
+        if (APClient.Connected)
+        {
+            chat = $"Connected to multiworld with Uri: {APClient.Uri}, " +
+                   $"Slot Name: {APClient.SlotName}, " +
+                   $"UUID: {APClient.UUID}";
+        }
+        else
+        {
+            chat = "APClient: You are not connected.";
+        }
+        
+        Chat(chat);
+    }
 }
+
+

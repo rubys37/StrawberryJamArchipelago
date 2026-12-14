@@ -79,7 +79,7 @@ It even supports tracking without a YAML, so your YAML does not even need to be 
 ## Known Issues
 This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!
 * Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction
-* Some entity may require you to reload them if you unlocked the entity while in the same map/room as them.
+* Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * The text client may have rendering bugs.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations. You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * There may be issues if a disconnection occurs while in a save file. The mod attempts to keep track of locations you collect and resend them when you next connect, but it may not be perfect.

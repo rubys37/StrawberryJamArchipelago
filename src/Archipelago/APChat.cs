@@ -413,7 +413,7 @@ public class APChat {
         if (msg.Length != 0 && msg[0] == '/') {
             var args = msg.Split(' ');
             Logger.Info("SJAP", $"Command with args {args} ran.");
-            switch (args[0]) {
+            switch (args[0].ToLowerInvariant()) {
                 case "/connect":
                     CMDConnect(args);
                     break;
@@ -428,6 +428,10 @@ public class APChat {
                 
                 case "/dc":
                     CMDDisconnect(args);
+                    break;
+                
+                case "/find":
+                    CMDFind(args);
                     break;
                 
                 case "/changeport":
@@ -471,7 +475,7 @@ public class APChat {
 #endif
 
                 default:
-                    Chat("APClient: Bad command. Valid commands are: /connect (/c), /disconnect (/dc), /changeport, /status, /resync, /clear.");
+                    Chat("APClient: Bad command. Valid commands are: /connect (/c), /disconnect (/dc), /changeport, /find, /status, /resync, /clear.");
                     break;
             }
         } else {
@@ -598,6 +602,52 @@ public class APChat {
         }
         
         Chat(chat);
+    }
+
+    private static void CMDFind(string[] args)
+    {
+        if (SJArchipelagoModule.SaveData == null)
+        {
+            Chat("APClient: /find Failed. Please try again after selecting a SJ AP save file.");
+            return;
+        }
+
+        if (args.Length <= 1)
+        {
+            Chat("APClient: /find Failed. The command syntax is /find [Exact Map Name]");
+            return;
+        }
+        
+        var argsMapName = args.ToList();
+        argsMapName.RemoveAt(0);
+        var mapName = string.Join(" ", argsMapName).Trim();
+        Logger.Debug("SJAP", $"Resolved Map Name {mapName}");
+        if (!MapEntranceMod.MapNametoSID.TryGetValue(mapName, out var mapSID))
+        {
+            Chat($"APClient: Could not find map name {mapName}.");
+            return;
+        }
+        
+        if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapSID))
+        {
+            Chat($"APClient: Map {mapName} is disabled.");
+            return;
+        }
+
+        var mapEntranceSID = SJArchipelagoModule.SaveData.MapSwapMappings.FirstOrDefault(x => x.Value == mapSID).Key;
+        long requiredProgressiveDifficulties;
+        if (string.IsNullOrEmpty(mapEntranceSID))
+        {
+            requiredProgressiveDifficulties = MapEntranceMod.GetNeededProgressiveDifficultiesFor(mapSID);
+            Chat($"APClient: {mapName} is unrandomized. " +
+                 $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
+            return;
+        }
+        var entranceMapName = (string)MapEntranceMod.MapData[mapEntranceSID]["Stylized Map Name"];
+        requiredProgressiveDifficulties = MapEntranceMod.GetNeededProgressiveDifficultiesFor(mapEntranceSID);
+        Chat($"APClient: {mapName} is at {entranceMapName}. " +
+             $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
+
     }
 }
 

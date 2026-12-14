@@ -13,6 +13,7 @@ namespace Celeste.Mod.SJArchipelago.MapMods;
 public class MapEntranceMod
 {
     public static Dictionary<string, Dictionary<string, object>> MapData;
+    public static Dictionary<string, string> MapNametoSID = new();
     private static Hook getHeartGemHook;
     private static Dictionary<string, int> LobbySIDtoIntID = new()
     {
@@ -45,6 +46,12 @@ public class MapEntranceMod
         Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - MapIDs.json", out var file);
         var jsonData = new StreamReader(file.Stream).ReadToEnd();
         MapData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(jsonData);
+        foreach (var map in MapData)
+        {
+            MapNametoSID[(string)map.Value["Stylized Map Name"]] = map.Key;
+        }
+        
+        
         using (new DetourConfigContext(new DetourConfig("SJAP_MapRando")).Use())
         {
             On.Celeste.Trigger.ctor += ModTriggerCtor;
@@ -107,6 +114,17 @@ public class MapEntranceMod
             return mapSwap;
         }
         return sid;
+    }
+
+    public static long GetNeededProgressiveDifficultiesFor(string mapSID)
+    {
+        if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapSID))
+        {
+            return -1;
+        }
+
+        var difficulty = (long)MapData[mapSID]["Difficulty"];
+        return SJArchipelagoModule.SaveData.EnabledDifficulties.IndexOf(difficulty);
     }
 
     public static long GetUnlockedDifficult()

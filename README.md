@@ -49,6 +49,8 @@ This archipelago features a text client. commands include:
 * /disconnect
   * Alias: /dc
   * This is useful if you are playing multiple SJ Archi save slots and want to switch back and forth, or if you want to refresh your connection.
+* /find
+  * Finds the randomized location of a map, along with the number of progressive difficulties needed to access it (I will make a better solution to this one day).
 * /resync
   * If you ever run into any problems, use this command to resync all items, maps, etc.
 * /clear

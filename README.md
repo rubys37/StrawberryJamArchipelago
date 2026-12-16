@@ -32,7 +32,7 @@ Please keep in mind that this archipelago is in beta. You may encounter various 
 2. Put the zip file directly into your mods folder (no unzipping the zip :3).
 Your mods folder is in your steam install. by default, it is located at:\
 "C:\Program Files (x86)\Steam\steamapps\common\Celeste\Mods"
-3. Enable the mod using everest, turn on strawberry jam!
+3. Enable the mod using everest, turn on [the cured version of strawberry jam](https://github.com/rubys37/StrawberryJamArchipelago/blob/main/README.md#a-note-on-licensing)!
 
 
 ## Connection
@@ -73,7 +73,8 @@ Most options are explained in detail in the options creator, but I will explain 
 
 ## Universal Tracker
 This implementation features universal tracker support!
-It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work!
+It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work!\
+It is highly advised that you play the current implementation with universal tracker, as in game tracking does not exist (yet, i am working on it).
 
 
 ## Known Issues
@@ -116,6 +117,7 @@ If you have suggestions for what I could do to improve this archipelago, or you 
 ## A Note on Licensing
 This mod was made in accordance with Strawberry Jam's Licensing.\
 Normally, Strawberry Jam features copyrighted content. However, a different version of the mod without any copyrighted assets is available to download! You can download it the same way you download normal strawberry jam by selecting the release: "strawberryjammappack_cured.zip", as well as "strawberryjamaudiob_cured.zip". You should use these cured versions of the mod when playing this archipelago.
+* Please note that downloading the cured version overwrites previously installed strawberry jam files (if they exist). Your save data is not lost during this process.
 
 
 ## Acknowledgements

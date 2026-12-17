@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 namespace Celeste.Mod.SJArchipelago.Items;
 
@@ -141,6 +143,8 @@ public static class ItemHandler
     
     public static long GetAPWorldIDFromString(string itemName)
     {
+        // remove whitespace from itemName
+        Regex.Replace(itemName, "\\s+", "");
         if (!Enum.TryParse(itemName, out Item item))
         {
             return -1;
@@ -165,6 +169,23 @@ public static class ItemHandler
         }
         
         return SJArchipelagoModule.SaveData.UnlockedInteractables.Contains(apWorldID);
+    }
+
+    public static bool IsInLogic(List<string> logic)
+    {
+        // takes a list of item names and checks if those items are all in the save data.
+        var inLogic = true;
+        foreach (var item in logic)
+        {
+            var apWorldID = GetAPWorldIDFromString(item);
+            if (!SJArchipelagoModule.SaveData.UnlockedInteractables.Contains(apWorldID))
+            {
+                inLogic = false;
+                break;
+            }
+        }
+
+        return inLogic;
     }
 }
 

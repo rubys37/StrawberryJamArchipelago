@@ -32,6 +32,7 @@ public class SJArchipelagoModuleSaveData : EverestModuleSaveData
     public Dictionary<string, string> MapSwapMappings { get; set; } = new();
     public int ProgressiveDifficulties { get; set; }
     public List<long> EnabledDifficulties { get; set; } = new();
+    public HashSet<long> ValidLocations { get; set; } = new();
     public HashSet<long> UnlockedInteractables { get; set; } = new();
     public HashSet<long> UnrandomizedInteractables { get; set; } = new();
     public HashSet<long> CheckedLocations { get; set; } = new();

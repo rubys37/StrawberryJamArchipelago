@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Celeste.Mod.SJArchipelago.Items;
-using Celeste.Mod.SJArchipelago.MapMods;
+using Celeste.Mod.SJArchipelago.Maps;
 using Celeste.Mod.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ using MonoMod.Cil;
 namespace Celeste.Mod.SJArchipelago.Archipelago;
 
 // TO BE CLEAR: I DID NOT WRITE THE BASE OF THIS CODE
-// I adopted this from rhelmot's bingoclient. There are some modifications to make it a bit more thorough.
+// I adopted this from rhelmot's bingoclient. There are some (a lot of) modifications to make it a bit (much) more thorough.
 // https://github.com/rhelmot/CelesteBingoClient/blob/main/BingoClient/BingoChat.cs
 
 
@@ -459,7 +459,9 @@ public class APChat {
 #if DEBUG                
                 case "/enable":
                     // debug command
-                    var enableItem = args[1];
+                    var argsEnableItem = args.ToList();
+                    argsEnableItem.RemoveAt(0);
+                    var enableItem = string.Join(" ", argsEnableItem).Trim();
                     var enableAPWorldID = ItemHandler.GetAPWorldIDFromString(enableItem);
                     SJArchipelagoModule.SaveData.UnrandomizedInteractables.Add(enableAPWorldID);
                     SJArchipelagoModule.SaveData.UnlockedInteractables.Add(enableAPWorldID);
@@ -467,7 +469,9 @@ public class APChat {
                     
                 case "/disable":
                     // debug command
-                    var disableItem = args[1];
+                    var argsDisableItem = args.ToList();
+                    argsDisableItem.RemoveAt(0);
+                    var disableItem = string.Join(" ", argsDisableItem).Trim();
                     var disableAPWorldID = ItemHandler.GetAPWorldIDFromString(disableItem);
                     SJArchipelagoModule.SaveData.UnlockedInteractables.Remove(disableAPWorldID);
                     SJArchipelagoModule.SaveData.UnrandomizedInteractables.Remove(disableAPWorldID);
@@ -621,10 +625,10 @@ public class APChat {
         var argsMapName = args.ToList();
         argsMapName.RemoveAt(0);
         var mapName = string.Join(" ", argsMapName).Trim();
-        Logger.Debug("SJAP", $"Resolved Map Name {mapName}");
-        if (!MapEntranceMod.MapNametoSID.TryGetValue(mapName, out var mapSID))
+        Logger.Debug("SJAP", $"/Find: Resolved Map Name {mapName}");
+        if (!MapHandler.MapNametoSID.TryGetValue(mapName, out var mapSID))
         {
-            Chat($"APClient: Could not find map name {mapName}.");
+            Chat($"APClient: /Find Failed. Could not find map name {mapName}.");
             return;
         }
         
@@ -643,7 +647,7 @@ public class APChat {
                  $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
             return;
         }
-        var entranceMapName = (string)MapEntranceMod.MapData[mapEntranceSID]["Stylized Map Name"];
+        var entranceMapName = MapHandler.MapData[mapEntranceSID].Name;
         requiredProgressiveDifficulties = MapEntranceMod.GetNeededProgressiveDifficultiesFor(mapEntranceSID);
         Chat($"APClient: {mapName} is at {entranceMapName}. " +
              $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");

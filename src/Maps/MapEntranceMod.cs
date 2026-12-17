@@ -1,19 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Microsoft.Xna.Framework;
 using Celeste.Mod.CollabUtils2.Triggers;
 using Celeste.Mod.SJArchipelago.Archipelago;
+using Microsoft.Xna.Framework;
 using MonoMod.RuntimeDetour;
 using Newtonsoft.Json;
 
-
-namespace Celeste.Mod.SJArchipelago.MapMods;
+namespace Celeste.Mod.SJArchipelago.Maps;
 
 public class MapEntranceMod
 {
-    public static Dictionary<string, Dictionary<string, object>> MapData;
-    public static Dictionary<string, string> MapNametoSID = new();
     private static Dictionary<string, int> LobbySIDtoIntID = new()
     {
         {"StrawberryJam2021/0-Lobbies/1-Beginner", 1},
@@ -43,13 +40,7 @@ public class MapEntranceMod
 
     public static void Load()
     {
-        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - MapData.json", out var file);
-        var jsonData = new StreamReader(file.Stream).ReadToEnd();
-        MapData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(jsonData);
-        foreach (var map in MapData)
-        {
-            MapNametoSID[(string)map.Value["Stylized Map Name"]] = map.Key;
-        }
+        
         
         using (new DetourConfigContext(new DetourConfig("SJAP_MapRando")).Use())
         {
@@ -122,7 +113,7 @@ public class MapEntranceMod
             return -1;
         }
 
-        var difficulty = (long)MapData[mapSID]["Difficulty"];
+        var difficulty = MapHandler.MapData[mapSID].Difficulty;
         return SJArchipelagoModule.SaveData.EnabledDifficulties.IndexOf(difficulty);
     }
 
@@ -139,7 +130,7 @@ public class MapEntranceMod
     
     public static void MapUnlockHandler()
     {
-        foreach (var item in MapData)
+        foreach (var item in MapHandler.MapData)
         {
             if (HeartsideSIDtoIntID.ContainsKey(item.Key))
             {
@@ -148,7 +139,7 @@ public class MapEntranceMod
             }
             
             // Reach: SJ maps that are not heartsides
-            if ((long)item.Value["Difficulty"] > GetUnlockedDifficult())
+            if (item.Value.Difficulty > GetUnlockedDifficult())
             {
                 continue;
             }

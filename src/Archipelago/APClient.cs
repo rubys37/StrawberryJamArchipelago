@@ -5,11 +5,11 @@ using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Celeste.Mod.SJArchipelago.Items;
+using Celeste.Mod.SJArchipelago.Maps;
 using Newtonsoft.Json;
-
-using Celeste.Mod.SJArchipelago.MapMods;
 using Mono.Collections.Generic;
 using Newtonsoft.Json.Linq;
 
@@ -54,7 +54,6 @@ public static class APClient
 {
     private static ArchipelagoSession APSession;
     private static APConnData connData;
-    private static System.Collections.ObjectModel.ReadOnlyCollection<long> ValidLocations;
     
     public static bool Connected
     {
@@ -160,7 +159,7 @@ public static class APClient
         var slotData = loginResult.SlotData;
         connData.SetupSessionData(slotData, roomId);
 
-        ValidLocations = APSession.Locations.AllLocations;
+        SJArchipelagoModule.SaveData.ValidLocations = APSession.Locations.AllLocations.ToHashSet();
         SJArchipelagoModule.SaveData.ConnectionData = connData.ToString();
         SJArchipelagoModule.SaveData.SJAPSaveFile = true;
         
@@ -313,16 +312,6 @@ public static class APClient
             return;
         }
         APSession.Locations.CompleteLocationChecks(apWorldID);
-    }
-
-    public static bool IsValidLocation(long apWorldID)
-    {
-        if (ValidLocations != null)
-        {
-            return ValidLocations.Contains(apWorldID);
-        }
-
-        return false;
     }
     
     private static void ApplyItem(long itemID)

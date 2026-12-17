@@ -5,34 +5,153 @@ using System.Linq;
 using Archipelago.MultiClient.Net.Exceptions;
 using Newtonsoft.Json;
 using Celeste.Mod.SJArchipelago.Archipelago;
-using Celeste.Mod.SJArchipelago.MapMods;
+using Celeste.Mod.SJArchipelago.Items;
+using Celeste.Mod.SJArchipelago.Maps;
+using Newtonsoft.Json.Linq;
 
 namespace Celeste.Mod.SJArchipelago.Locations;
 
-internal class LocationHandler
+
+// im discovering very quickly that i need a location data class,
+// but i cant be bothered to serialize everything so really its just a class of properties
+// hopefully this makes it easier for future me to transition 
+// (over to using full objects with actual instance data other than a dictionary)
+// and also transition irl
+// im already going :3:3:3
+
+internal class LocationData
 {
-    private static Dictionary<string, Dictionary<string, object>> _LocationToLocationData;
+    private Dictionary<string, object> _LocationData;
     
-    public static Dictionary<string, Dictionary<string, object>> LocationData
+    public string SID => (string)_LocationData["Location ID"];
+    public string Name => (string)_LocationData["Location Name"];
+    public string MapName => (string)_LocationData["Map Name"];
+    public string MapSID => (string)_LocationData["Map SID"];
+    public MapData MapData => (MapData)_LocationData["Map Data"];
+    public long APWorldID => (long)_LocationData["APWorld ID"];
+    public bool Berry => (bool)_LocationData["Berry"];
+    public long Silver => (long)_LocationData["Silver"];
+    public long Golden => (long)_LocationData["Golden"];
+    public bool Clear => (bool)_LocationData["Clear"];
+    public long Cat => (long)_LocationData["Cat"];
+    public bool Gym => (bool)_LocationData["Gym"];
+    public List<string> Logic => (List<string>)_LocationData["Logic"];
+    public bool IsInLogic => ItemHandler.IsInLogic(Logic);
+    public LocationStatus Status
     {
-        get => _LocationToLocationData;
+        get
+        {
+            if (SJArchipelagoModule.SaveData == null || !SJArchipelagoModule.SaveData.SJAPSaveFile)
+            {
+                return LocationStatus.Unavailable;
+            }
+
+            if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(MapSID) || !SJArchipelagoModule.SaveData.ValidLocations.Contains(APWorldID))
+            {
+                return LocationStatus.Disabled;
+            }
+
+            if (SJArchipelagoModule.SaveData.CheckedLocations.Contains(APWorldID))
+            {
+                return LocationStatus.Checked;
+            }
+
+            if (IsInLogic)
+            {
+                return LocationStatus.InLogic;
+            }
+            
+            else
+            {
+                return LocationStatus.OutOfLogic;
+            }
+        }
     }
 
-    public enum LocationStatus
+    public long BerryNumber
     {
-        Disabled,
-        OutOfLogic,
-        InLogic,
-        Checked
+        get
+        {
+            if (!Berry)
+            {
+                return -1;
+            }
+            if (!long.TryParse(Name.LastOrDefault().ToString(), out var num))
+            {
+                return -1;
+            }
+
+            return num;
+        }
     }
+
+
+    private LocationData(Dictionary<string, object> locationData)
+    {
+        _LocationData = locationData;
+        if (!locationData.TryGetValue("Logic", out var logic))
+        {
+            locationData["Logic"] = new List<string>();
+        }
+        else
+        {
+            locationData["Logic"] = ((JArray)logic).ToObject<List<string>>();
+        }
+
+        var mapSID = ((string)locationData["Location ID"]).Split("=^.^=").FirstOrDefault();
+        locationData["Map SID"] = mapSID;
+        locationData["Map Data"] = MapHandler.MapData.GetValueOrDefault(mapSID);
+    }
+
+    public static Dictionary<string, LocationData> FromLocationData(Dictionary<string, Dictionary<string, object>> locationData)
+    {
+        Dictionary<string, LocationData> newLocationData = new();
+        foreach (var locationRow in locationData)
+        {
+            newLocationData[locationRow.Key] = new LocationData(locationRow.Value);
+        }
+
+        return newLocationData;
+    }
+}
+
+public enum LocationStatus
+{
+    Unavailable,
+    Disabled,
+    OutOfLogic,
+    InLogic,
+    Checked
+}
+
+internal class LocationHandler
+{
+    private static Dictionary<string, LocationData> _SIDToLocationData;
+    public static Dictionary<string, LocationData> LocationData => _SIDToLocationData;
+    
     
     public static void Load()
     {
         Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - LocationData.json", out var locationFile);
         var locationJsonData = new StreamReader(locationFile.Stream).ReadToEnd();
-        _LocationToLocationData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(locationJsonData);
+        var locationDataJson = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(locationJsonData);
+        _SIDToLocationData = Locations.LocationData.FromLocationData(locationDataJson);
     }
 
+    public static void Unload() {}
+
+
+    public static bool IsValidLocation(long apWorldID)
+    {
+        if (SJArchipelagoModule.SaveData.ValidLocations != null)
+        {
+            return SJArchipelagoModule.SaveData.ValidLocations.Contains(apWorldID);
+        }
+
+        return false;
+    }
+    
+    
     public static bool TrySendLocation(string[] entitySIDs)
     {
         HashSet<long> apWorldIDs = new HashSet<long>();
@@ -41,12 +160,12 @@ internal class LocationHandler
 
         foreach (var entitySID in entitySIDs)
         {
-            if (!_LocationToLocationData.TryGetValue(entitySID, out var locationData))
+            if (!LocationData.TryGetValue(entitySID, out var locationData))
             {
                 continue;
             }
 
-            var apWorldID = (long)locationData["APWorld ID"];
+            var apWorldID = locationData.APWorldID;
 
             if (!TryAddLocationToSaveData(apWorldID))
             {
@@ -77,13 +196,13 @@ internal class LocationHandler
 
     public static long IsLocationInAPWorld(string locationSID)
     {
-        if (!_LocationToLocationData.TryGetValue(locationSID, out var locationData))
+        if (!LocationData.TryGetValue(locationSID, out var locationData))
         {
             return -1;
         }
 
-        var apWorldID = (long)locationData["APWorld ID"];
-        return APClient.IsValidLocation(apWorldID) ? apWorldID : -1;
+        var apWorldID = locationData.APWorldID;
+        return IsValidLocation(apWorldID) ? apWorldID : -1;
     }
     
     
@@ -116,11 +235,11 @@ internal class LocationHandler
         foreach (var goalArea in goalAreas)
         {
             var clearLocation = goalArea + "=^.^=complete";
-            if (!_LocationToLocationData.TryGetValue(clearLocation, out var locationData))
+            if (!LocationData.TryGetValue(clearLocation, out var locationData))
             {
                 throw new NullReferenceException("Goal condition not found in locations. Contact ruby ASAP.");
             }
-            var apWorldID = (long)locationData["APWorld ID"];
+            var apWorldID = locationData.APWorldID;
             goalAreaIDs.Add(apWorldID);
         }
 
@@ -136,25 +255,25 @@ internal class LocationHandler
 
     public static void SendConnectingLobbyLocations(string areaSID)
     {
-        var mapData = MapEntranceMod.MapData[areaSID];
-        var connectingLobby = (string)mapData["Connecting Lobby"];
+        var mapData = MapHandler.MapData[areaSID];
+        var connectingLobby = mapData.ConnectingLobby;
         HashSet<string> locations = new HashSet<string>();
         var mapSIDtoEntranceSID = new Dictionary<string, string>();
         foreach (var mapMapping in SJArchipelagoModule.SaveData.MapSwapMappings)
         {
             mapSIDtoEntranceSID[mapMapping.Value] = mapMapping.Key;
         }
-        foreach (var location in _LocationToLocationData.Values) {
-            var mapSID = ((string)location["Location ID"]).Split("=^.^=")[0];
+        foreach (var location in LocationData.Values) {
+            var mapSID = location.SID.Split("=^.^=")[0];
             if (!mapSIDtoEntranceSID.TryGetValue(mapSID, out var entranceSID))
             {
                 entranceSID = mapSID;
             }
 
-            var entranceLobby = MapEntranceMod.MapData[entranceSID]["Connecting Lobby"];
-            if (connectingLobby == (string)entranceLobby)
+            var entranceLobby = MapHandler.MapData[entranceSID].ConnectingLobby;
+            if (connectingLobby == entranceLobby)
             {
-                locations.Add((string)location["Location ID"]);
+                locations.Add(location.SID);
             }
         }
         TrySendLocation(locations.ToArray());

@@ -4,12 +4,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Celeste.Mod.CollabUtils2.UI;
+using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Locations;
-using Celeste.Mod.SJArchipelago.MapMods;
+using Celeste.Mod.SJArchipelago.Maps;
 
 // using ModInteropImportGenerator;
 
 namespace Celeste.Mod.SJArchipelago.Misc;
+
+using MapData = SJArchipelago.Maps.MapData;
 
 
 // [GenerateImports("CollabUtils2.JournalHelper", RequiredDependency = true)]
@@ -37,26 +40,6 @@ public class APJournal
 {
     private static string ModdedCollabID = "StrawberryJam2021";
 
-    private static Dictionary<long, string> DifficultyToDifficultyStr = new()
-    {
-        { 1, "beginner_green" },
-        { 2, "beginner_yellow" },
-        { 3, "beginner_red" },
-        { 4, "intermediate_green" },
-        { 5, "intermediate_yellow" },
-        { 6, "intermediate_red" },
-        { 7, "advanced_green" },
-        { 8, "advanced_yellow" },
-        { 9, "advanced_red" },
-        { 10, "expert_green" },
-        { 11, "expert_yellow" },
-        { 12, "expert_red" },
-        { 13, "grandmaster_green" },
-        { 14, "grandmaster_yellow" },
-        { 15, "grandmaster_red" },
-        { 16, "grandmaster_cracked_red" }
-    };
-
     public static void Load()
     {
         CU2JournalImports.RemoveJournalEditor(ModdedCollabID);
@@ -70,6 +53,16 @@ public class APJournal
 
     private static void RecreateJournal(OuiJournal journal, string levelSet, bool showOnlyDiscovered)
     {
+        if (SJArchipelagoModule.SaveData == null)
+        {
+            return;
+        }
+
+        if (!SJArchipelagoModule.SaveData.SJAPSaveFile)
+        {
+            return;
+        }
+        
         var cover = journal.Pages[0];
         journal.Pages.Clear();
         journal.Pages.Add(cover);
@@ -78,8 +71,14 @@ public class APJournal
     
     public class APJournalPage : OuiJournalPage
     {
+        private const float COL_ICON_WIDTH = 64f;
+        private const float COL_CLEAR_WIDTH = 128f;
+        private const float COL_SILVER_WIDTH = 128f;
+        private const float COL_CAT_WIDTH = 128f;
+        private const float COL_BERRY_WIDTH = 64f;
+        
         private Table table;
-
+        
         // copypaste from collabutils2
         private class IconCellFromGui : Cell {
             private string icon;
@@ -108,67 +107,168 @@ public class APJournal
             APJournalPage currentPage;
             foreach (var difficulty in SJArchipelagoModule.SaveData.EnabledDifficulties)
             {
+                Logger.Info("SJAP", "Creating Custom Journal Pages...");
                 currentPage = new APJournalPage(journal, difficulty);
                 pages.Add(currentPage);
-                var difficultyMapSIDs = MapEntranceMod.MapData.Values.
-                    Where(value => (long)value["Difficulty"] == difficulty)
-                    .Select(value => (string)value["Map SID"]);
-                AddRows(currentPage, difficultyMapSIDs.ToList());
+                var difficultyMapDatas = MapHandler.MapData.Values.
+                    Where(value => value.Difficulty == difficulty);
+                AddRows(currentPage, difficultyMapDatas.ToList());
             }
             return pages;
         }
 
-        public static void AddRows(APJournalPage page, List<string> maps)
+        public static void AddRows(APJournalPage page, List<MapData> maps)
         {
-            foreach (var mapEntranceSID in maps)
+            foreach (var mapEntranceData in maps)
             {
-                if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapEntranceSID))
+                if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapEntranceData.SID))
                 {
                     continue;
                 }
 
-                if (!SJArchipelagoModule.SaveData.MapSwapMappings.TryGetValue(mapEntranceSID, out var mapSID))
+                if (!SJArchipelagoModule.SaveData.MapSwapMappings.TryGetValue(mapEntranceData.SID, out var mapSID))
                 {
-                    mapSID = mapEntranceSID;
+                    mapSID = mapEntranceData.SID;
                 }
                 
-                if (!MapEntranceMod.MapData.TryGetValue(mapEntranceSID, out var mapData))
+                if (!MapHandler.MapData.TryGetValue(mapSID, out var mapData))
                 {
                     continue;
                 }
 
-                if (!(bool)mapData["Main Map"])
+                if (!mapData.MainMap)
                 {
+                    // this skips gyms, pretty much.
                     continue;
                 }
                 
                 var row = page.table.AddRow();
 
-                var mapName = (string)MapEntranceMod.MapData[mapSID]["Stylized Map Name"];
+                var mapName = mapData.Name;
                 row.Add(new TextCell(mapName, new Vector2(1f, 0.5f), 0.6f, page.TextColor)).Add(null);
 
                 AreaData areaData = AreaData.Get(mapSID);
+                var levelSet = areaData.LevelSet;
                 row.Add(new IconCellFromGui(GFX.Gui.Has(areaData.Icon) ? areaData.Icon : "areas/null", 60f, 50f)).Add(null);
                 
-                var locations = LocationHandler.LocationData.Where(kv => kv.Key.StartsWith(mapName));
-                var clearLocationList = locations.Where(kv => (bool)kv.Value["Clear"]).ToList();
+                var locations = LocationHandler.LocationData.Values.Where(value => value.MapSID == mapSID).ToList();
+                
+                // SECTION 1: CLEAR HANDLING
+                var clearLocationList = locations.Where(value => value.Clear);
                 var clearLocation = clearLocationList.FirstOrDefault();
-                if (clearLocation.Key == null)
+                if (clearLocation == null)
                 {
                     // i dont really know how this would be true.
                     continue;
                 }
 
-                var apWorldID = (long)clearLocation.Value["APWorld ID"];
-                if (SJArchipelagoModule.SaveData.CheckedLocations.Contains(apWorldID))
+                switch (clearLocation.Status)
                 {
-                    string heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID) ? "CollabUtils2Hearts/" + ModdedCollabID : "heartgem0";
-                    row.Add(new IconCell(heartTexture));
+                    case LocationStatus.OutOfLogic:
+                        row.Add(new IconCell("dot"));
+                        break;
+                    case LocationStatus.InLogic:
+                        row.Add(new IconCell("SJArchipelago/dot_orange", COL_CLEAR_WIDTH));
+                        break;
+                    case LocationStatus.Checked:
+                        string heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet) ? "CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet : "heartgem0";
+                        row.Add(new IconCell(heartTexture));
+                        break;
+                    case LocationStatus.Disabled:
+                    case LocationStatus.Unavailable:
+                    default:
+                        row.Add(new EmptyCell(COL_CLEAR_WIDTH));
+                        break;
                 }
-                else
+                
+                
+                // SECTION 2: STRAWBERRY HANDLING
+                var berryLocationList = locations.Where(value => value.Berry).ToList();
+                
+                var berryStatus = new LocationStatus[5];
+                foreach (var berryLocation in berryLocationList)
                 {
+                    if (berryLocation.BerryNumber != -1)
+                    {
+                        berryStatus[berryLocation.BerryNumber - 1] = berryLocation.Status;
+                    }
+                }
+
+                foreach (var status in berryStatus)
+                {
+                    AddCellFromStatus(row, status, COL_BERRY_WIDTH, "strawberry");
+                }
+                
+                
+                // SECTION 3: SILVERS/GOLDENS
+                if (SJArchipelagoModule.SaveData.Silversanity > 0 || SJArchipelagoModule.SaveData.Goldensanity > 0)
+                {
+                    var deathlessBerryLocation = locations.FirstOrDefault(value => value.Silver > 0 || value.Golden > 0);
+                    if (deathlessBerryLocation != null)
+                    {
+                        var icon = deathlessBerryLocation.Silver > 0 ? "CollabUtils2/silver_strawberry" : "CollabUtil2/golden_strawberry";
+                        AddCellFromStatus(row, deathlessBerryLocation.Status, COL_SILVER_WIDTH, icon);
+                    }
+                    else
+                    {
+                        row.Add(new EmptyCell(COL_SILVER_WIDTH));
+                    }
+                }
+                
+                
+                // SECTION 4: CATS
+                if (SJArchipelagoModule.SaveData.Catsanity > 0)
+                {
+                    var catLocationList = locations.Where(value => value.Cat > 0);
+                    LocationStatus? catLocationStatus = null;
+                    foreach (var catLocation in catLocationList)
+                    {
+                        // i don't know what i'm doing with my sad pathetic life
+                        // i'm creating peak :3
+                        // in logic has the highest priority
+                        if ((catLocationStatus is LocationStatus.OutOfLogic or LocationStatus.Checked or null) && catLocation.Status is LocationStatus.InLogic)
+                        {
+                            catLocationStatus = LocationStatus.InLogic;
+                            continue;
+                        }
+                        // out of logic has next highest
+                        if (catLocationStatus is LocationStatus.Checked or null && catLocation.Status is LocationStatus.OutOfLogic)
+                        {
+                            catLocationStatus = LocationStatus.OutOfLogic;
+                            continue;
+                        }
+                        
+                        // checked has the lowest
+                        if (catLocationStatus is null && catLocation.Status is LocationStatus.Checked)
+                        {
+                            catLocationStatus = LocationStatus.Checked;
+                            continue;
+                        }
+                    }
+                    AddCellFromStatus(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH);
+                    
+                }
+            }
+        }
+
+        public static void AddCellFromStatus(Row row, LocationStatus status, float width, string icon="SJArchipelago/dot_green")
+        {
+            switch (status)
+            {
+                case LocationStatus.OutOfLogic:
                     row.Add(new IconCell("dot"));
-                }
+                    break;
+                case LocationStatus.InLogic:
+                    row.Add(new IconCell("SJArchipelago/dot_orange", width));
+                    break;
+                case LocationStatus.Checked:
+                    row.Add(new IconCell(icon, width));
+                    break;
+                case LocationStatus.Unavailable:
+                case LocationStatus.Disabled:
+                default:
+                    row.Add(new EmptyCell(width));
+                    break;
             }
         }
 
@@ -185,35 +285,39 @@ public class APJournal
             // Column 9: Strawberry 4
             // Column 10: Strawberry 5
             // Column 11: Silver/Golden (If exists)
-            // Column 12: Cat
+            // Column 12: Cat (If exists)
             PageTexture = "page";
 
-            if (!DifficultyToDifficultyStr.TryGetValue(difficulty, out var difficultyStr))
+            if (!MapData.DifficultyToDifficultyStr.TryGetValue(difficulty, out var difficultyStr))
             {
                 return;
             }
-            
+
+            var levelSet = MapData.DifficultyToLevelSet[difficulty];
+            var clearIcon = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet) ? "CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet : "heartgem0";
             table = new Table()
                 .AddColumn(new TextCell(Dialog.Clean(difficultyStr), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, 420f))
                 .AddColumn(new EmptyCell(0f))
-                .AddColumn(new EmptyCell(64f)) // icon
+                .AddColumn(new EmptyCell(COL_ICON_WIDTH)) // icon
                 .AddColumn(new EmptyCell(0f))
-                .AddColumn(new EmptyCell(64f)) // clear
-                .AddColumn(new IconCell("strawberry", 64f)) // b1
-                .AddColumn(new EmptyCell(64f)) // b2
-                .AddColumn(new EmptyCell(64f)) // b3
-                .AddColumn(new EmptyCell(64f)) // b4
-                .AddColumn(new EmptyCell(64f)); // b5
+                .AddColumn(new IconCell(clearIcon, COL_CLEAR_WIDTH)); // clear
 
+            table
+                .AddColumn(new EmptyCell(COL_BERRY_WIDTH)) // b1
+                .AddColumn(new EmptyCell(COL_BERRY_WIDTH)) // b2
+                .AddColumn(new IconCell("strawberry", COL_BERRY_WIDTH)) // b3
+                .AddColumn(new EmptyCell(COL_BERRY_WIDTH)) // b4
+                .AddColumn(new EmptyCell(COL_BERRY_WIDTH)); // b5
+            
             if (SJArchipelagoModule.SaveData.Silversanity > 0 || SJArchipelagoModule.SaveData.Goldensanity > 0)
             {
-                table.AddColumn(new IconCell("CollabUtils2/silver_strawberry", 64f));
+                table.AddColumn(new IconCell("CollabUtils2/silver_strawberry", COL_SILVER_WIDTH));
             }
 
             if (SJArchipelagoModule.SaveData.Catsanity > 0)
             {
-                // TODO: get actual icons for these options
-                table.AddColumn(new IconCell("dot", 64f));
+                // TODO: get actual icons for this option
+                table.AddColumn(new TextCell("cats", new Vector2(0.5f, 0.5f), 0.7f, Color.Black * 0.7f, COL_CAT_WIDTH));
             }
         }
 

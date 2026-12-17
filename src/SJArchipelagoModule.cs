@@ -2,7 +2,7 @@ using System;
 using Celeste.Mod.SJArchipelago.Archipelago;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Locations;
-using Celeste.Mod.SJArchipelago.MapMods;
+using Celeste.Mod.SJArchipelago.Maps;
 using Celeste.Mod.SJArchipelago.Misc;
 using Monocle;
 
@@ -36,11 +36,12 @@ public class SJArchipelagoModule : EverestModule
 
     public override void Load()
     {
+        MapHandler.Load();
+        MapEntranceMod.Load();
         EntityBehavior.Load();
         LocationBehavior.Load();
-        LocationHandler.Load(); // no unload since it just loads in json data.
+        LocationHandler.Load(); // needs to load after maps
         APChat.Load();
-        MapEntranceMod.Load();
         DeathlessBerriesAlwaysMod.Load();
         StrawberryCounterAlwaysMod.Load();
         APJournal.Load();
@@ -48,9 +49,11 @@ public class SJArchipelagoModule : EverestModule
 
     public override void Unload()
     {
-        EntityBehavior.Unload();
+        MapHandler.Unload();
         MapEntranceMod.Unload();
+        EntityBehavior.Unload();
         LocationBehavior.Unload();
+        LocationHandler.Unload();
         APChat.Unload();
         DeathlessBerriesAlwaysMod.Unload();
         StrawberryCounterAlwaysMod.Unload();

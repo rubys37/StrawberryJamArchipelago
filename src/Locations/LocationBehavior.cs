@@ -2,9 +2,10 @@
 using System.Reflection;
 using MonoMod.RuntimeDetour;
 using Celeste.Mod.HonlyHelper;
+using Celeste.Mod.SJArchipelago.Maps;
 using Celeste.Mod.VivHelper;
 using VivHelper.Triggers;
-using Celeste.Mod.SJArchipelago.MapMods;
+
 namespace Celeste.Mod.SJArchipelago.Locations;
 
 public class LocationBehavior
@@ -71,12 +72,12 @@ public class LocationBehavior
             }
             var fullId = sid + Separator + "complete";
             LocationHandler.TrySendLocation([fullId]);
-            if (!MapEntranceMod.MapData.TryGetValue(sid, out var mapData))
+            if (!MapHandler.MapData.TryGetValue(sid, out var mapData))
             {
                 return;
             }
 
-            if (!(bool)mapData["Heartside"])
+            if (!mapData.Heartside)
             {
                 return;
             }

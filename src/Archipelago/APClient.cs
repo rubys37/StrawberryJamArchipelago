@@ -201,8 +201,8 @@ public static class APClient
         while (receivedItemsHelper.PeekItem() != null)
         {
             var itemId = receivedItemsHelper.PeekItem().ItemId;
-            ApplyItem(itemId);
             receivedItemsHelper.DequeueItem();
+            ApplyItem(itemId);
         }
     }
 

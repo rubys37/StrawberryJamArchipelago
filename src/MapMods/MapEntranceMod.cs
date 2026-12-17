@@ -14,7 +14,6 @@ public class MapEntranceMod
 {
     public static Dictionary<string, Dictionary<string, object>> MapData;
     public static Dictionary<string, string> MapNametoSID = new();
-    private static Hook getHeartGemHook;
     private static Dictionary<string, int> LobbySIDtoIntID = new()
     {
         {"StrawberryJam2021/0-Lobbies/1-Beginner", 1},
@@ -40,17 +39,17 @@ public class MapEntranceMod
         {5, "StrawberryJam2021/5-Grandmaster/ZZ-HeartSide"}
     };
     
+    private static Hook getHeartGemHook;
 
     public static void Load()
     {
-        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - MapIDs.json", out var file);
+        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - MapData.json", out var file);
         var jsonData = new StreamReader(file.Stream).ReadToEnd();
         MapData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(jsonData);
         foreach (var map in MapData)
         {
             MapNametoSID[(string)map.Value["Stylized Map Name"]] = map.Key;
         }
-        
         
         using (new DetourConfigContext(new DetourConfig("SJAP_MapRando")).Use())
         {

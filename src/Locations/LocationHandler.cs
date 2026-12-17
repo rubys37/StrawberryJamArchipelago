@@ -11,12 +11,26 @@ namespace Celeste.Mod.SJArchipelago.Locations;
 
 internal class LocationHandler
 {
-    private static Dictionary<string, Dictionary<string, object>> LocationToLocationData;
+    private static Dictionary<string, Dictionary<string, object>> _LocationToLocationData;
+    
+    public static Dictionary<string, Dictionary<string, object>> LocationData
+    {
+        get => _LocationToLocationData;
+    }
+
+    public enum LocationStatus
+    {
+        Disabled,
+        OutOfLogic,
+        InLogic,
+        Checked
+    }
+    
     public static void Load()
     {
-        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - LocationIDs.json", out var file);
-        var jsonData = new StreamReader(file.Stream).ReadToEnd();
-        LocationToLocationData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(jsonData);
+        Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - LocationData.json", out var locationFile);
+        var locationJsonData = new StreamReader(locationFile.Stream).ReadToEnd();
+        _LocationToLocationData = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(locationJsonData);
     }
 
     public static bool TrySendLocation(string[] entitySIDs)
@@ -27,7 +41,7 @@ internal class LocationHandler
 
         foreach (var entitySID in entitySIDs)
         {
-            if (!LocationToLocationData.TryGetValue(entitySID, out var locationData))
+            if (!_LocationToLocationData.TryGetValue(entitySID, out var locationData))
             {
                 continue;
             }
@@ -63,7 +77,7 @@ internal class LocationHandler
 
     public static long IsLocationInAPWorld(string locationSID)
     {
-        if (!LocationToLocationData.TryGetValue(locationSID, out var locationData))
+        if (!_LocationToLocationData.TryGetValue(locationSID, out var locationData))
         {
             return -1;
         }
@@ -102,7 +116,7 @@ internal class LocationHandler
         foreach (var goalArea in goalAreas)
         {
             var clearLocation = goalArea + "=^.^=complete";
-            if (!LocationToLocationData.TryGetValue(clearLocation, out var locationData))
+            if (!_LocationToLocationData.TryGetValue(clearLocation, out var locationData))
             {
                 throw new NullReferenceException("Goal condition not found in locations. Contact ruby ASAP.");
             }
@@ -130,7 +144,7 @@ internal class LocationHandler
         {
             mapSIDtoEntranceSID[mapMapping.Value] = mapMapping.Key;
         }
-        foreach (var location in LocationToLocationData.Values) {
+        foreach (var location in _LocationToLocationData.Values) {
             var mapSID = ((string)location["Location ID"]).Split("=^.^=")[0];
             if (!mapSIDtoEntranceSID.TryGetValue(mapSID, out var entranceSID))
             {

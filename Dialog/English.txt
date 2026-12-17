@@ -1,3 +1,19 @@
 SJArchipelago= Strawberry Jam Archipelago
 SJArchipelago_Hidden_locked= locked!
 SJArchipelago_Hidden_disabled= disabled!
+
+beginner_green= Beginner Green
+beginner_yellow= Beginner Yellow
+beginner_red= Beginner Red
+intermediate_green= Intermediate Green
+intermediate_yellow= Intermediate Yellow
+intermediate_red= Intermediate Red
+advanced_green= Advanced Green
+advanced_yellow= Advanced Yellow
+advanced_red= Advanced Red
+expert_green= Expert Green
+expert_yellow= Expert Yellow
+expert_red= Expert Red
+grandmaster_green= Grandmaster Green
+grandmaster_yellow= Grandmaster Yellow
+grandmaster_red= Grandmaster Red

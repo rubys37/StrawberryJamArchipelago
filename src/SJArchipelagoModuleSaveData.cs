@@ -18,6 +18,7 @@ public class SJArchipelagoModuleSaveData : EverestModuleSaveData
     public int GrandmasterHearts { get; set; } = 0;
     public long Catsanity { get; set; } = 0;
     public long Silversanity { get; set; } = 0;
+    public long Goldensanity { get; set; } = 0;
     public long Gymsanity { get; set; } = 0;
 
     public long CollectOnHeartsideComplete { get; set; } = 0;

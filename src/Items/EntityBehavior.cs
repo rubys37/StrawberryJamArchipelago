@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using Microsoft.Xna.Framework;
 using Celeste.Mod.AdventureHelper.Entities;
@@ -16,7 +15,6 @@ using vitmod;
 using Celeste.Mod.StrawberryJam2021.Entities;
 using FrostHelper.Entities.Boosters;
 using Celeste.Mod.CherryHelper;
-using Celeste.Mod.CommunalHelper.Entities.StrawberryJam;
 using Celeste.Mod.IsaGrabBag;
 using Celeste.Mod.PandorasBox;
 using Celeste.Mod.CavernHelper;

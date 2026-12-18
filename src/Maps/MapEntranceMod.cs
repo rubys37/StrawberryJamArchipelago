@@ -63,7 +63,7 @@ public class MapEntranceMod
     // this handles both map locking and map swapping from chapter panel triggers
     private static void ModTriggerCtor(On.Celeste.Trigger.orig_ctor orig, Trigger self, EntityData data, Vector2 offset)
     {
-        if (!APClient.Connected || self is not ChapterPanelTrigger)
+        if (self is not ChapterPanelTrigger || !SJArchipelagoModule.SaveData.SJAPSaveFile)
         {
             orig(self, data, offset);
             return;

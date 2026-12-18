@@ -2,6 +2,8 @@ SJArchipelago= Strawberry Jam Archipelago
 SJArchipelago_Hidden_locked= locked!
 SJArchipelago_Hidden_disabled= disabled!
 
+lobby_cats= Lobby Cats
+
 beginner_green= Beginner Green
 beginner_yellow= Beginner Yellow
 beginner_red= Beginner Red

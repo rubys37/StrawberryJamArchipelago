@@ -2923,7 +2923,8 @@
       "Golden": 0,
       "Clear": false,
       "Cat": 0,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/3-Advanced/Tortoise=^.^=2:100": {
       "Location ID": "StrawberryJam2021/3-Advanced/Tortoise=^.^=2:100",
@@ -6688,8 +6689,7 @@
          "Portals",
          "Theo Crystals",
          "Dash Switches",
-         "Dash Crystals",
-         "Power Boxes"
+         "Dash Crystals"
       ]
    },
    "StrawberryJam2021/3-Advanced/TiltTheStars=^.^=a-01:1035": {
@@ -7887,31 +7887,33 @@
    "StrawberryJam2021/0-Lobbies/1-Beginner=^.^=sj2021beginnerlobby:558": {
       "Location ID": "StrawberryJam2021/0-Lobbies/1-Beginner=^.^=sj2021beginnerlobby:558",
       "Map Name": "Beginner Lobby",
-      "Location Name": "Bamboo Lobby Cat",
+      "Location Name": "Beginner Lobby Bamboo Cat",
       "APWorld ID": 1001,
       "Berry": false,
       "Silver": 0,
       "Golden": 0,
       "Clear": false,
       "Cat": 1,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/0-Lobbies/1-Beginner=^.^=sj2021beginnerlobby:701": {
       "Location ID": "StrawberryJam2021/0-Lobbies/1-Beginner=^.^=sj2021beginnerlobby:701",
       "Map Name": "Blueberry Bay",
-      "Location Name": "Heartside Lobby Cat",
+      "Location Name": "Beginner Lobby Heartside Cat",
       "APWorld ID": 1002,
       "Berry": false,
       "Silver": 0,
       "Golden": 0,
       "Clear": false,
       "Cat": 1,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/0-Lobbies/1-Beginner=^.^=sj2021beginnerlobby:56": {
       "Location ID": "StrawberryJam2021/0-Lobbies/1-Beginner=^.^=sj2021beginnerlobby:56",
       "Map Name": "Beginner Lobby",
-      "Location Name": "Crab Lobby Cat",
+      "Location Name": "Beginner Lobby Crab Cat",
       "APWorld ID": 1003,
       "Berry": false,
       "Silver": 0,
@@ -7919,24 +7921,7 @@
       "Clear": false,
       "Cat": 1,
       "Gym": false,
-      "Logic": [
-         "Blue Clouds",
-         "Dash Crystal Shards",
-         "Blue Time Crystals",
-         "Move Blocks",
-         "Pipes",
-         "Theo Crystals",
-         "Roses",
-         "Core Blocks",
-         "Core Switches",
-         "Single Jump Crystals",
-         "Triple Jump Crystals",
-         "Dash Switches",
-         "Blue Bubbles",
-         "Blue Springs",
-         "Kevins",
-         "Cassette Blocks"
-      ]
+      "Logic": []
    },
    "StrawberryJam2021/1-Beginner/Eclipse=^.^=c_03_end:4530": {
       "Location ID": "StrawberryJam2021/1-Beginner/Eclipse=^.^=c_03_end:4530",
@@ -8013,7 +7998,8 @@
       "Golden": 0,
       "Clear": false,
       "Cat": 1,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/2-Intermediate/Dooshii=^.^=a1:127": {
       "Location ID": "StrawberryJam2021/2-Intermediate/Dooshii=^.^=a1:127",
@@ -8048,7 +8034,8 @@
          "Coins",
          "Jellyfish",
          "Swap Blocks",
-         "Pipes"
+         "Pipes",
+         "Intro Crushers"
       ]
    },
    "StrawberryJam2021/0-Lobbies/3-Advanced=^.^=a01:1564": {
@@ -8061,7 +8048,8 @@
       "Golden": 0,
       "Clear": false,
       "Cat": 1,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/0-Lobbies/3-Advanced=^.^=a01:388": {
       "Location ID": "StrawberryJam2021/0-Lobbies/3-Advanced=^.^=a01:388",
@@ -8073,7 +8061,8 @@
       "Golden": 0,
       "Clear": false,
       "Cat": 1,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/3-Advanced/Worldwaker2=^.^=9:4308": {
       "Location ID": "StrawberryJam2021/3-Advanced/Worldwaker2=^.^=9:4308",
@@ -8245,7 +8234,8 @@
       "Golden": 0,
       "Clear": false,
       "Cat": 1,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/0-Lobbies/4-Expert=^.^=lobby1:1182": {
       "Location ID": "StrawberryJam2021/0-Lobbies/4-Expert=^.^=lobby1:1182",
@@ -8300,7 +8290,8 @@
          "Dash Crystals",
          "Dream Blocks",
          "Coins",
-         "Traffic Blocks"
+         "Traffic Blocks",
+         "Double Dash Crystals"
       ]
    },
    "StrawberryJam2021/4-Expert/Linj=^.^=1:95": {
@@ -8420,7 +8411,8 @@
       "Golden": 0,
       "Clear": true,
       "Cat": 0,
-      "Gym": false
+      "Gym": false,
+      "Logic": []
    },
    "StrawberryJam2021/1-Beginner/asteriskblue=^.^=complete": {
       "Location ID": "StrawberryJam2021/1-Beginner/asteriskblue=^.^=complete",
@@ -9614,8 +9606,7 @@
          "Portals",
          "Theo Crystals",
          "Dash Switches",
-         "Dash Crystals",
-         "Power Boxes"
+         "Dash Crystals"
       ]
    },
    "StrawberryJam2021/3-Advanced/TiltTheStars=^.^=complete": {
@@ -10813,7 +10804,7 @@
    "StrawberryJam2021/0-Gyms/1-Beginner=^.^=2-dreamjump:322": {
       "Location ID": "StrawberryJam2021/0-Gyms/1-Beginner=^.^=2-dreamjump:322",
       "Map Name": "Beginner Gym",
-      "Location Name": "Beginner Gym - Dream Jump",
+      "Location Name": "Beginner Gym Dream Jump",
       "APWorld ID": 1800,
       "Berry": false,
       "Silver": 0,
@@ -10829,7 +10820,7 @@
    "StrawberryJam2021/0-Gyms/1-Beginner=^.^=3-dreamgrab:251": {
       "Location ID": "StrawberryJam2021/0-Gyms/1-Beginner=^.^=3-dreamgrab:251",
       "Map Name": "Beginner Gym",
-      "Location Name": "Beginner Gym - Dream Grab",
+      "Location Name": "Beginner Gym Dream Grab",
       "APWorld ID": 1801,
       "Berry": false,
       "Silver": 0,
@@ -10844,7 +10835,7 @@
    "StrawberryJam2021/0-Gyms/1-Beginner=^.^=4-cloudjump:445": {
       "Location ID": "StrawberryJam2021/0-Gyms/1-Beginner=^.^=4-cloudjump:445",
       "Map Name": "Beginner Gym",
-      "Location Name": "Beginner Gym - Cloud Jump",
+      "Location Name": "Beginner Gym Cloud Jump",
       "APWorld ID": 1802,
       "Berry": false,
       "Silver": 0,
@@ -10865,7 +10856,7 @@
    "StrawberryJam2021/0-Gyms/1-Beginner=^.^=5-theobasics:544": {
       "Location ID": "StrawberryJam2021/0-Gyms/1-Beginner=^.^=5-theobasics:544",
       "Map Name": "Beginner Gym",
-      "Location Name": "Beginner Gym - Theo Basics",
+      "Location Name": "Beginner Gym Theo Basics",
       "APWorld ID": 1803,
       "Berry": false,
       "Silver": 0,
@@ -10883,7 +10874,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=2-wallbounce:1332": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=2-wallbounce:1332",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Wallbounce",
+      "Location Name": "Intermediate Gym Wallbounce",
       "APWorld ID": 1804,
       "Berry": false,
       "Silver": 0,
@@ -10902,7 +10893,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=3-fastbubble:1336": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=3-fastbubble:1336",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Fast Bubble",
+      "Location Name": "Intermediate Gym Fast Bubble",
       "APWorld ID": 1805,
       "Berry": false,
       "Silver": 0,
@@ -10920,7 +10911,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=4-hyper:1340": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=4-hyper:1340",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Hyper",
+      "Location Name": "Intermediate Gym Hyper",
       "APWorld ID": 1806,
       "Berry": false,
       "Silver": 0,
@@ -10936,7 +10927,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=5-super:1344": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=5-super:1344",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Super",
+      "Location Name": "Intermediate Gym Super",
       "APWorld ID": 1807,
       "Berry": false,
       "Silver": 0,
@@ -10953,7 +10944,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=6-jellyregrab:1349": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=6-jellyregrab:1349",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Jelly Regrab",
+      "Location Name": "Intermediate Gym Jelly Regrab",
       "APWorld ID": 1808,
       "Berry": false,
       "Silver": 0,
@@ -10971,7 +10962,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=7-lift:1353": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=7-lift:1353",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Holdable Lift",
+      "Location Name": "Intermediate Gym Holdable Lift",
       "APWorld ID": 1809,
       "Berry": false,
       "Silver": 0,
@@ -10990,7 +10981,7 @@
    "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=8-neutraldrop:1357": {
       "Location ID": "StrawberryJam2021/0-Gyms/2-Intermediate=^.^=8-neutraldrop:1357",
       "Map Name": "Intermediate Gym",
-      "Location Name": "Intermediate Gym - Neutral Drop",
+      "Location Name": "Intermediate Gym Neutral Drop",
       "APWorld ID": 1810,
       "Berry": false,
       "Silver": 0,
@@ -11008,7 +10999,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=2-neutraljump:565": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=2-neutraljump:565",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Neutral Jump",
+      "Location Name": "Advanced Gym Neutral Jump",
       "APWorld ID": 1811,
       "Berry": false,
       "Silver": 0,
@@ -11024,7 +11015,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=3-reverse:782": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=3-reverse:782",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Reverse Tech",
+      "Location Name": "Advanced Gym Reverse Tech",
       "APWorld ID": 1812,
       "Berry": false,
       "Silver": 0,
@@ -11040,7 +11031,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=4-hyperbhop:14": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=4-hyperbhop:14",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Hyper Bunnyhop",
+      "Location Name": "Advanced Gym Hyper Bunnyhop",
       "APWorld ID": 1813,
       "Berry": false,
       "Silver": 0,
@@ -11057,7 +11048,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=5-launchboost:32": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=5-launchboost:32",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Launch Boost",
+      "Location Name": "Advanced Gym Launch Boost",
       "APWorld ID": 1814,
       "Berry": false,
       "Silver": 0,
@@ -11075,7 +11066,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=6-theoregrab:45": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=6-theoregrab:45",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Theo Regrab",
+      "Location Name": "Advanced Gym Theo Regrab",
       "APWorld ID": 1815,
       "Berry": false,
       "Silver": 0,
@@ -11093,7 +11084,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=7-jellyvator:56": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=7-jellyvator:56",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Jellyvator",
+      "Location Name": "Advanced Gym Jellyvator",
       "APWorld ID": 1816,
       "Berry": false,
       "Silver": 0,
@@ -11111,7 +11102,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=8-midairsuper:8": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=8-midairsuper:8",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Midair Super",
+      "Location Name": "Advanced Gym Midair Super",
       "APWorld ID": 1817,
       "Berry": false,
       "Silver": 0,
@@ -11126,7 +11117,7 @@
    "StrawberryJam2021/0-Gyms/3-Advanced=^.^=9-crouchjump:817": {
       "Location ID": "StrawberryJam2021/0-Gyms/3-Advanced=^.^=9-crouchjump:817",
       "Map Name": "Advanced Gym",
-      "Location Name": "Advanced Gym - Crouch Jump",
+      "Location Name": "Advanced Gym Crouch Jump",
       "APWorld ID": 1818,
       "Berry": false,
       "Silver": 0,
@@ -11141,7 +11132,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=2-ultra:501": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=2-ultra:501",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Ultra",
+      "Location Name": "Expert Gym Ultra",
       "APWorld ID": 1819,
       "Berry": false,
       "Silver": 0,
@@ -11160,7 +11151,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=3-multiboost:757": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=3-multiboost:757",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Multiboost",
+      "Location Name": "Expert Gym Multiboost",
       "APWorld ID": 1820,
       "Berry": false,
       "Silver": 0,
@@ -11179,7 +11170,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=4-theovator:763": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=4-theovator:763",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Theovator",
+      "Location Name": "Expert Gym Theovator",
       "APWorld ID": 1821,
       "Berry": false,
       "Silver": 0,
@@ -11198,7 +11189,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=5-dreamhyper:1503": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=5-dreamhyper:1503",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Dream Hyper",
+      "Location Name": "Expert Gym Dream Hyper",
       "APWorld ID": 1822,
       "Berry": false,
       "Silver": 0,
@@ -11215,7 +11206,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=5-dreamsuper:1502": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=5-dreamsuper:1502",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Dream Super",
+      "Location Name": "Expert Gym Dream Super",
       "APWorld ID": 1823,
       "Berry": false,
       "Silver": 0,
@@ -11232,7 +11223,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=6-cornerjump:776": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=6-cornerjump:776",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Corner Jump",
+      "Location Name": "Expert Gym Corner Jump",
       "APWorld ID": 1824,
       "Berry": false,
       "Silver": 0,
@@ -11247,7 +11238,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=7-cornerboost:797": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=7-cornerboost:797",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Corner Boost",
+      "Location Name": "Expert Gym Corner Boost",
       "APWorld ID": 1825,
       "Berry": false,
       "Silver": 0,
@@ -11265,7 +11256,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=8-jellyclimb:817": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=8-jellyclimb:817",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Jelly Climb",
+      "Location Name": "Expert Gym Jelly Climb",
       "APWorld ID": 1826,
       "Berry": false,
       "Silver": 0,
@@ -11282,7 +11273,7 @@
    "StrawberryJam2021/0-Gyms/4-Expert=^.^=9-jellysmuggle:824": {
       "Location ID": "StrawberryJam2021/0-Gyms/4-Expert=^.^=9-jellysmuggle:824",
       "Map Name": "Expert Gym",
-      "Location Name": "Expert Gym - Jelly Smuggle",
+      "Location Name": "Expert Gym Jelly Smuggle",
       "APWorld ID": 1827,
       "Berry": false,
       "Silver": 0,
@@ -11298,7 +11289,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=2-chainultra:51": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=2-chainultra:51",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Chained Ultra",
+      "Location Name": "Grandmaster Gym Chained Ultra",
       "APWorld ID": 1828,
       "Berry": false,
       "Silver": 0,
@@ -11314,7 +11305,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=3-groundedultra:922": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=3-groundedultra:922",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Grounded Ultra",
+      "Location Name": "Grandmaster Gym Grounded Ultra",
       "APWorld ID": 1829,
       "Berry": false,
       "Silver": 0,
@@ -11331,7 +11322,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=4-wbleniency:653": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=4-wbleniency:653",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Wallbounce Leniency",
+      "Location Name": "Grandmaster Gym Wallbounce Leniency",
       "APWorld ID": 1830,
       "Berry": false,
       "Silver": 0,
@@ -11348,7 +11339,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=5-cornerkick:956": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=5-cornerkick:956",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Cornerkick",
+      "Location Name": "Grandmaster Gym Cornerkick",
       "APWorld ID": 1831,
       "Berry": false,
       "Silver": 0,
@@ -11363,7 +11354,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=6-demo:1063": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=6-demo:1063",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Crouch Dash",
+      "Location Name": "Grandmaster Gym Crouch Dash",
       "APWorld ID": 1832,
       "Berry": false,
       "Silver": 0,
@@ -11381,7 +11372,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=7-dreamdj:209": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=7-dreamdj:209",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Dream Double Jump",
+      "Location Name": "Grandmaster Gym Dream Double Jump",
       "APWorld ID": 1833,
       "Berry": false,
       "Silver": 0,
@@ -11396,7 +11387,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=8-corehyper:214": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=8-corehyper:214",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Core Tech",
+      "Location Name": "Grandmaster Gym Core Tech",
       "APWorld ID": 1834,
       "Berry": false,
       "Silver": 0,
@@ -11413,7 +11404,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=9-wallboost:217": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=9-wallboost:217",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Wallboost",
+      "Location Name": "Grandmaster Gym Wallboost",
       "APWorld ID": 1835,
       "Berry": false,
       "Silver": 0,
@@ -11431,7 +11422,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=10-backboost:906": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=10-backboost:906",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Backboost",
+      "Location Name": "Grandmaster Gym Backboost",
       "APWorld ID": 1836,
       "Berry": false,
       "Silver": 0,
@@ -11448,7 +11439,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=11-moonboost:912": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=11-moonboost:912",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Moonboost",
+      "Location Name": "Grandmaster Gym Moonboost",
       "APWorld ID": 1837,
       "Berry": false,
       "Silver": 0,
@@ -11464,7 +11455,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=12-feathertech:1329": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=12-feathertech:1329",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Feather Tech",
+      "Location Name": "Grandmaster Gym Feather Tech",
       "APWorld ID": 1838,
       "Berry": false,
       "Silver": 0,
@@ -11481,7 +11472,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=13-spikejump:458": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=13-spikejump:458",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Spike Jump",
+      "Location Name": "Grandmaster Gym Spike Jump",
       "APWorld ID": 1839,
       "Berry": false,
       "Silver": 0,
@@ -11498,7 +11489,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=14-reformtech:1462": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=14-reformtech:1462",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Reform Tech",
+      "Location Name": "Grandmaster Gym Reform Tech",
       "APWorld ID": 1840,
       "Berry": false,
       "Silver": 0,
@@ -11517,7 +11508,7 @@
    "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=15-superwave:1050": {
       "Location ID": "StrawberryJam2021/0-Gyms/5-Grandmaster=^.^=15-superwave:1050",
       "Map Name": "Grandmaster Gym",
-      "Location Name": "Grandmaster Gym - Superwave",
+      "Location Name": "Grandmaster Gym Superwave",
       "APWorld ID": 1841,
       "Berry": false,
       "Silver": 0,

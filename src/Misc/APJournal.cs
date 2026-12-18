@@ -66,10 +66,77 @@ public class APJournal
         var cover = journal.Pages[0];
         journal.Pages.Clear();
         journal.Pages.Add(cover);
-        journal.Pages.AddRange(APJournalPage.GenerateMapPages(journal, levelSet, showOnlyDiscovered));
+        journal.Pages.AddRange(APMapJournalPage.GenerateMapPages(journal, levelSet, showOnlyDiscovered));
+        if (SJArchipelagoModule.SaveData.Catsanity > 0)
+        {
+            journal.Pages.Add(APLobbyJournalPage.GeneratePage(journal));
+        }
+
+        if (SJArchipelagoModule.SaveData.Gymsanity > 0)
+        {
+            // add in gym page call here
+        }
+    }
+
+    public class APLobbyJournalPage : OuiJournalPage
+    {
+        private const float COL_LOCATION_WIDTH = 420F;
+        private const float COL_STATUS_WIDTH = 128f;
+        private Table table;
+        
+        // sue me
+        private static void AddCellFromStatus(Row row, LocationStatus status, float width, string icon) => 
+            APMapJournalPage.AddMapCellFromStatus(row, status, width, icon);
+        
+        public APLobbyJournalPage(OuiJournal journal) : base(journal) 
+        {
+            // Column 1: Map Name/Location Name
+            // Column 2: Location Status
+            
+            PageTexture = "page";
+            
+            table = new Table()
+                .AddColumn(new TextCell(Dialog.Clean("lobby_cats"), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
+                .AddColumn(new IconCell("SJArchipelago/gorp", COL_STATUS_WIDTH));
+        }
+
+        public static APLobbyJournalPage GeneratePage(OuiJournal journal)
+        {
+            APLobbyJournalPage page = new(journal);
+            var enabledLobbys = MapHandler.MapData.Values.Where(
+                value => value.Lobby && SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(value.SID));
+            var mapDataList = enabledLobbys.ToList();
+            mapDataList.Sort((a, b) => (int)(a.Difficulty - b.Difficulty));
+            foreach (var lobby in mapDataList)
+            {
+                Row row = page.table.AddRow();
+
+                row.Add(new TextCell(lobby.Name, new Vector2(0f, 0.5f), 0.7f, Color.Black * 0.7f, COL_LOCATION_WIDTH));
+                row.Add(new EmptyCell(128f));
+
+                var locationsList = LocationHandler.LocationData.Values.Where(value => value.MapSID == lobby.SID);
+                foreach (var location in locationsList)
+                {
+                    row = page.table.AddRow();
+                    row.Add(new TextCell(location.Name, new Vector2(1f, 0.5f), 0.6f, Color.Black * 0.6f, COL_STATUS_WIDTH));
+                    AddCellFromStatus(row, location.Status, COL_STATUS_WIDTH,"SJArchipelago/gorp");
+                }
+                
+                page.table.AddRow();
+            }
+            
+            return page;
+        }
+
+        public override void Redraw(VirtualRenderTarget buffer) {
+            base.Redraw(buffer);
+            Draw.SpriteBatch.Begin();
+            table.Render(new Vector2(60f, 20f));
+            Draw.SpriteBatch.End();
+        }
     }
     
-    public class APJournalPage : OuiJournalPage
+    public class APMapJournalPage : OuiJournalPage
     {
         private const float COL_ICON_WIDTH = 64f;
         private const float COL_CLEAR_WIDTH = 128f;
@@ -101,23 +168,23 @@ public class APJournal
             }
         }
 
-        public static List<APJournalPage> GenerateMapPages(OuiJournal journal, string levelSet, bool showOnlyDiscovered)
+        public static List<APMapJournalPage> GenerateMapPages(OuiJournal journal, string levelSet, bool showOnlyDiscovered)
         {
-            List<APJournalPage> pages = new();
-            APJournalPage currentPage;
+            List<APMapJournalPage> pages = new();
+            APMapJournalPage currentPage;
             foreach (var difficulty in SJArchipelagoModule.SaveData.EnabledDifficulties)
             {
                 Logger.Info("SJAP", "Creating Custom Journal Pages...");
-                currentPage = new APJournalPage(journal, difficulty);
+                currentPage = new APMapJournalPage(journal, difficulty);
                 pages.Add(currentPage);
                 var difficultyMapDatas = MapHandler.MapData.Values.
                     Where(value => value.Difficulty == difficulty);
-                AddRows(currentPage, difficultyMapDatas.ToList());
+                AddMapRows(currentPage, difficultyMapDatas.ToList());
             }
             return pages;
         }
 
-        public static void AddRows(APJournalPage page, List<MapData> maps)
+        public static void AddMapRows(APMapJournalPage page, List<MapData> maps)
         {
             foreach (var mapEntranceData in maps)
             {
@@ -161,25 +228,9 @@ public class APJournal
                     // i dont really know how this would be true.
                     continue;
                 }
-
-                switch (clearLocation.Status)
-                {
-                    case LocationStatus.OutOfLogic:
-                        row.Add(new IconCell("dot"));
-                        break;
-                    case LocationStatus.InLogic:
-                        row.Add(new IconCell("SJArchipelago/dot_orange", COL_CLEAR_WIDTH));
-                        break;
-                    case LocationStatus.Checked:
-                        string heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet) ? "CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet : "heartgem0";
-                        row.Add(new IconCell(heartTexture));
-                        break;
-                    case LocationStatus.Disabled:
-                    case LocationStatus.Unavailable:
-                    default:
-                        row.Add(new EmptyCell(COL_CLEAR_WIDTH));
-                        break;
-                }
+                
+                var heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet) ? "CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet : "heartgem0";
+                AddMapCellFromStatus(row, clearLocation.Status, COL_CLEAR_WIDTH, heartTexture);
                 
                 
                 // SECTION 2: STRAWBERRY HANDLING
@@ -196,7 +247,7 @@ public class APJournal
 
                 foreach (var status in berryStatus)
                 {
-                    AddCellFromStatus(row, status, COL_BERRY_WIDTH, "strawberry");
+                    AddMapCellFromStatus(row, status, COL_BERRY_WIDTH, "strawberry");
                 }
                 
                 
@@ -207,7 +258,7 @@ public class APJournal
                     if (deathlessBerryLocation != null)
                     {
                         var icon = deathlessBerryLocation.Silver > 0 ? "CollabUtils2/silver_strawberry" : "CollabUtil2/golden_strawberry";
-                        AddCellFromStatus(row, deathlessBerryLocation.Status, COL_SILVER_WIDTH, icon);
+                        AddMapCellFromStatus(row, deathlessBerryLocation.Status, COL_SILVER_WIDTH, icon);
                     }
                     else
                     {
@@ -245,13 +296,13 @@ public class APJournal
                             continue;
                         }
                     }
-                    AddCellFromStatus(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH);
+                    AddMapCellFromStatus(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH);
                     
                 }
             }
         }
 
-        public static void AddCellFromStatus(Row row, LocationStatus status, float width, string icon="SJArchipelago/dot_green")
+        public static void AddMapCellFromStatus(Row row, LocationStatus status, float width, string icon="SJArchipelago/dot_green")
         {
             switch (status)
             {
@@ -272,7 +323,7 @@ public class APJournal
             }
         }
 
-        public APJournalPage(OuiJournal journal, long difficulty)
+        public APMapJournalPage(OuiJournal journal, long difficulty)
             : base(journal) {
             // Column 1: Map Name
             // Column 2: Fill
@@ -317,7 +368,7 @@ public class APJournal
             if (SJArchipelagoModule.SaveData.Catsanity > 0)
             {
                 // TODO: get actual icons for this option
-                table.AddColumn(new TextCell("cats", new Vector2(0.5f, 0.5f), 0.7f, Color.Black * 0.7f, COL_CAT_WIDTH));
+                table.AddColumn(new TextCell("cats", new Vector2(0.5f, 0.5f), 0.6f, Color.Black * 0.7f, COL_CAT_WIDTH));
             }
         }
 

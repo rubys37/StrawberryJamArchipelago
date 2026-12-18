@@ -57,6 +57,13 @@ This archipelago features a text client. commands include:
   * Clears chat (clientside)
 
 
+## Tracking
+There are 2 ways to track locations that are in logic/collected.
+1. The Journal (In active development) - The journal will highlight locations that are in logic as yellow, assuming you can reach the map.
+2. Universal Tracker - This implementation features universal tracker support!
+It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work!\
+
+
 ## APWorld
 The APWorld is incredibly customizable to suit exactly the way you want to play. It also supports Universal Tracker, even with map randomization.
 
@@ -69,12 +76,6 @@ Most options are explained in detail in the options creator, but I will explain 
 * "Collect On Heartside Complete" collects all items in the lobby when completing that lobby's heartside.
 * "Randomize Required Hearts" being set to off sets the lobby's hearts at the lobby's map clears. If map randomization is on, then the maps that connect to beginner lobby have beginner hearts, for example.
 * "Catsanity", "Silversanity", and "Goldensanity" let you specify which difficulty of cats/silvers/goldens you want to include.
-
-
-## Universal Tracker
-This implementation features universal tracker support!
-It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work!\
-It is highly advised that you play the current implementation with universal tracker, as in game tracking does not exist (yet, i am working on it).
 
 
 ## Known Issues
@@ -94,6 +95,7 @@ This is my first project in c# and first game mod, so there are probably numerou
 In no particular order
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
+* Improving the network manager (autoreconnect, roomID checks)
 * Journal pages detailing what you have, randomized maps, what's in logic, etc.
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.
@@ -130,7 +132,7 @@ I would like to acknoledge the many resources out there that helped me on this j
 
 also, shoutouts to my friends who helped me with some of the more boring tasks. in particular:
 * thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.
-* thanks to julie for doing map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to. <3
+* thanks to julie for doing graphics, map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to. <3
 * thanks to jog for doing berry ID labeling.
 * thanks to isaac for c# help and for letting me bounce the wonders of my mind off of him.
 * thanks to every playtester who gave feedback and helped squash bugs!

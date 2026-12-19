@@ -144,7 +144,7 @@ public static class ItemHandler
     public static long GetAPWorldIDFromString(string itemName)
     {
         // remove whitespace from itemName
-        Regex.Replace(itemName, "\\s+", "");
+        itemName = Regex.Replace(itemName, "\\s+", "");
         if (!Enum.TryParse(itemName, out Item item))
         {
             return -1;
@@ -178,7 +178,7 @@ public static class ItemHandler
         foreach (var item in logic)
         {
             var apWorldID = GetAPWorldIDFromString(item);
-            if (!SJArchipelagoModule.SaveData.UnlockedInteractables.Contains(apWorldID))
+            if (!SJArchipelagoModule.SaveData.UnlockedInteractables.Contains(apWorldID) && !SJArchipelagoModule.SaveData.UnrandomizedInteractables.Contains(apWorldID))
             {
                 inLogic = false;
                 break;

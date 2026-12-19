@@ -923,7 +923,7 @@ public static class ModEntityUpdate
 
     private static class ModSJToggleSwapBlock
     {
-        internal static void OnPlayerDashed(Action<StrawberryJam2021.Entities.ToggleSwapBlock, Vector2> orig,
+        internal static void OnPlayerDashed(Action<ToggleSwapBlock, Vector2> orig,
             ToggleSwapBlock self, Vector2 v)
         {
             if (HaveInteractable(Item.SwapBlocks))

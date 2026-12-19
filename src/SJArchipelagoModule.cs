@@ -37,7 +37,6 @@ public class SJArchipelagoModule : EverestModule
     public override void Load()
     {
         MapHandler.Load();
-        MapEntranceMod.Load();
         EntityBehavior.Load();
         LocationBehavior.Load();
         LocationHandler.Load(); // needs to load after maps
@@ -50,7 +49,6 @@ public class SJArchipelagoModule : EverestModule
     public override void Unload()
     {
         MapHandler.Unload();
-        MapEntranceMod.Unload();
         EntityBehavior.Unload();
         LocationBehavior.Unload();
         LocationHandler.Unload();

@@ -3,6 +3,11 @@ SJArchipelago_Hidden_locked= locked!
 SJArchipelago_Hidden_disabled= disabled!
 
 lobby_cats= Lobby Cats
+beginner_gym= Beginner Gym
+intermediate_gym= Intermediate Gym
+advanced_gym= Advanced Gym
+expert_gym= Expert Gym
+grandmaster_gym= Grandmaster Gym
 
 beginner_green= Beginner Green
 beginner_yellow= Beginner Yellow
@@ -16,6 +21,7 @@ advanced_red= Advanced Red
 expert_green= Expert Green
 expert_yellow= Expert Yellow
 expert_red= Expert Red
-grandmaster_green= Grandmaster Green
-grandmaster_yellow= Grandmaster Yellow
-grandmaster_red= Grandmaster Red
+grandmaster_green= GM Green
+grandmaster_yellow= GM Yellow
+grandmaster_red= GM Red
+grandmaster_cracked_red= GM Cracked Red

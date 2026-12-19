@@ -2,6 +2,7 @@
 
 An archipelago implementation for the celeste mod "Strawberry Jam", featuring (optionally) all 5 lobbies!
 
+
 ## Randomization
 
 Here's how randomization affects Strawberry Jam:
@@ -19,7 +20,7 @@ Here's how randomization affects Strawberry Jam:
 * All Hearts
 
 ### Progression
-The player begins with the lowest difficulty that the player has enabled (beginner greens in most instances). The player receives progressive difficulties items which unlocks the next difficulty of maps!
+The player begins with the lowest difficulty that the player has enabled (beginner greens in most instances). The player receives "progressive difficulty" items which unlock the next difficulty of maps!
 
 ### Map Shuffle
 Map Entrances can ALSO be randomized. This makes it such that the entrance to one map may lead to another map instead!\
@@ -28,17 +29,30 @@ For example: The entrance to Forest Path may lead to Pinball Purgatory (if both 
 
 ## Installation
 Please keep in mind that this archipelago is in beta. You may encounter various bugs/crashes.
-1. Download the latest zip file in releases 
+1. Download the latest SJArchipelago.zip file in [releases](https://github.com/rubys37/StrawberryJamArchipelago/releases). 
 2. Put the zip file directly into your mods folder (no unzipping the zip :3).
 Your mods folder is in your steam install. by default, it is located at:\
 "C:\Program Files (x86)\Steam\steamapps\common\Celeste\Mods"
 3. Enable the mod using everest, turn on [the cured version of strawberry jam](https://github.com/rubys37/StrawberryJamArchipelago/blob/main/README.md#a-note-on-licensing)!
-
+* Note that the cured version of Strawberry Jam is a dependency of this mod. You will need to install it to play this mod.
+* There are 2 ways to download the alternate version.
+  * You can download it the same way you download normal strawberry jam: by pressing the download button next to SJ in everest and selecting the release: "strawberryjammappack_cured.zip", as well as "strawberryjamaudiob_cured.zip". 
+  * You can also download it by launching SJ Archipelago and selecting "install missing dependencies" when the mod fails to load.
 
 ## Connection
-To start a new game: open a new save file in celeste and select the campaign "Strawberry Jam Collab"
-After starting, run /connect in the text client as shown below.
+To start a new game: open a new save file in celeste and select the campaign "Strawberry Jam Collab"\
+Run /connect in the text client as shown below. Then, you can start!
 
+
+## Tips for playing
+* Collab Lobby UI is a dependency of this mod. In collab lobby UI settings, bind a hotkey to open up the Nav Menu. Teleporting to maps works (even through map shuffle).
+* The journal has almost every location in the game listed. Locations highlighted in yellow are in logic!
+* The journal also displays what tier of maps you have unlocked.
+* Use /c after you've connected to a save slot to instantly reconnect with your saved slot data!
+* Use /resync if you believe you have a bugged amount of items.
+
+
+## Text Client
 This archipelago features a text client. commands include:
 * /connect \[uri:port] \[slot_name]
   * Alias: /c
@@ -50,7 +64,7 @@ This archipelago features a text client. commands include:
   * Alias: /dc
   * This is useful if you are playing multiple SJ Archi save slots and want to switch back and forth, or if you want to refresh your connection.
 * /find \[Exact Map Name]
-  * Finds the randomized location of a map, along with the number of progressive difficulties needed to access it (I will make a better solution to this one day).
+  * Finds the randomized location of a map, along with the number of progressive difficulties needed to access it.
 * /resync
   * If you ever run into any problems, use this command to resync all items, maps, locations, etc.
 * /clear
@@ -61,16 +75,18 @@ This archipelago features a text client. commands include:
 There are 2 ways to track locations that are in logic/collected.
 1. The Journal (In active development) - The journal will highlight locations that are in logic as yellow, assuming you can reach the map.
 2. Universal Tracker - This implementation features universal tracker support!
-It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work!\
+It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work! It will successfully track through entrance randomization.
 
 
 ## APWorld
-The APWorld is incredibly customizable to suit exactly the way you want to play. It also supports Universal Tracker, even with map randomization.
-
+The APWorld is incredibly customizable to suit exactly the way you want to play.
 
 ### Options
 Most options are explained in detail in the options creator, but I will explain some notable ones here.
 * "Lobbies" lets you select any set of lobbies to play with.
+  * This effectively excludes every map in all unselected lobbies.
+* "Exclude Difficulties" excludes a certain difficulty if you'd like to keep the difficulty down. (This is useful if, for example, you'd like to play GM greens and yellows, but not reds or cracked reds.)
+  * Excluding a difficulty of a particular lobby will disable its heartside!
 * "Exclude Maps" lets you exclude maps that you don't want to play from having location checks.
 * "Vanilla Items Starting Percentage" lets you select a certain percentage of vanilla entities that you would like to start with. 100% starts you with all vanilla items unlocked. This setting was added to make sphere 1 more open if the player wishes. I highly advise that if you are playing in a larger multiworld, to set this setting at least above 50%, maybe higher.
 * "Collect On Heartside Complete" collects all items in the lobby when completing that lobby's heartside.
@@ -80,12 +96,19 @@ Most options are explained in detail in the options creator, but I will explain 
 
 ## Known Issues
 This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!
-* Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction
-* There seems to be issues with map unlocking involving the client believing you have too many progressive difficulties. If this happens, run /resync in the text client and reload lobby.
+* Journal:
+  * Beginner Lobby Heartside Cat may display as in logic when it is not in logic on the journal.
+  * The journal may have other logic errors.
+  * The journal may have rendering issues.
+  * The journal does not have any indication of heartside status.
+  * GM Gym rendering looks a little bad but honestly WHATEVER.
+    * Blame SJ for making gm gym so big.
+* Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
+* The client may believe that you have too many progressive difficulties. If this happens, run /resync in the text client and reload lobby.
+* The text client has a minor rendering bug involving the background boxes (they dont rise or alpha properly)
+
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
-* The text client may have rendering bugs.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
-* There may be issues if a disconnection occurs while in a save file. The mod attempts to keep track of locations you collect and resend them when you next connect, but it may not be perfect.
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
 * The APWorld generates too much filler if randomize required hearts is set to false in a yaml. This will not cause generation failures, but may cause warnings. 
 * Beginner Lobby's strawberries may be acquirable before logic believes that they are acquirable.
@@ -96,7 +119,6 @@ In no particular order
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
 * Improving the network manager (autoreconnect, roomID checks)
-* Journal pages detailing what you have, randomized maps, what's in logic, etc.
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.
 * Adding progressive silver forgiveness to make silvers more forgiving.
@@ -113,30 +135,32 @@ In no particular order
 
 ## Suggestions & Issues
 This archipelago is in beta, and as such, there may be bugs or features that can be improved.\
-If you have suggestions for what I could do to improve this archipelago, or you find a bug, please let me know! You can find me on discord with username: rubiks37
+If you have suggestions for what I could do to improve this archipelago, or you find a bug, please let me know! You can find me on discord with username: rubys37
 
 
 ## A Note on Licensing
 This mod was made in accordance with Strawberry Jam's Licensing.\
-Normally, Strawberry Jam features copyrighted content. However, a different version of the mod without any copyrighted assets is available to download! You can download it the same way you download normal strawberry jam by selecting the release: "strawberryjammappack_cured.zip", as well as "strawberryjamaudiob_cured.zip". You should use these cured versions of the mod when playing this archipelago.
-* Please note that downloading the cured version overwrites previously installed strawberry jam files (if they exist). Your save data is not lost during this process.
+Normally, Strawberry Jam features copyrighted content. Archipelago does not allow custom worlds that are based on games with copyrighted content. However, the SJ organizers put together a cured version of Strawberry Jam specifically for this mod (incredibly kindly)!
+* You must use these cured versions of SJ when playing this archipelago. They are a required dependency.
+* Please note that downloading the cured version of SJ will download a completely separate mod. It is recommended to only play with one version of SJ enabled at a time.
 
 
 ## Acknowledgements
 I would like to acknoledge the many resources out there that helped me on this journey to developing this archipelago implementation. 
+* the strawberry jam team, including all of the mappers, modders, asset creators, composers, and playtesters, made this incredible mod. 2 of the orgs, gamation and kahuna, put together an entire version of the mod without any copyrighted assets bundled specifically for this archipelago.
+* the archipelago team made the very framework that this mod can exist because of, and they host the servers that make running multiworlds easy.
 * the archipelago for outer wilds, developed by ixrecs, helped me tremendously with the networking and universal tracker integration. 
 * the celeste discord helped me with interactable disabling, and the resources they shared made this possible. the base mod template that they maintain is the base of this mod.
 * the everest team made both strawberry jam and this mod possible in the first place.
-* the archipelago team made the very framework that this mod can exist because of, and they host the servers that make running multiworlds easy.
-* the strawberry jam team put together an entire version of the mod without any copyrighted assets bundled specifically for this archipelago.
+
 
 also, shoutouts to my friends who helped me with some of the more boring tasks. in particular:
 * thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.
-* thanks to julie for doing graphics, map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to. <3
+* thanks to julie for drawing some assets, as well as map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to. <3
 * thanks to jog for doing berry ID labeling.
-* thanks to isaac for c# help and for letting me bounce the wonders of my mind off of him.
+* thanks to isaac for c# help.
 * thanks to every playtester who gave feedback and helped squash bugs!
 
 
 ## Disclosure Statement
-no LLM assistence, AI assistence, or anything of the like was used in the making of either the celeste client or the apworld, nor anything associated with this project. this repository will not accept any PRs made with AI assistence.
+**ZERO** LLM assistence, AI assistence, or anything of the like was used in the making of the game client nor the apworld, nor anything associated with this project. this repository, along with all of the components that make up SJ Archipelago, will **NOT** accept any PRs made with AI assistence. 

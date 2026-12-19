@@ -245,18 +245,21 @@ public static class APClient
         }
         ResyncItems();
         ResyncLocations();
-        MapEntranceMod.MapUnlockHandler();
+        MapHandler.MapUnlockHandler();
     }
     
 
     public static void ResyncLocations()
     {
-        // the server will always have less completed locations than the save data
-        // probably
-        // unless the user connects to a save file that has less progress than the server (different room seeds)
-        // i plan to handle this in other ways, but right now, lets just ignore this glaring fucking problem
         var locations = APSession.Locations.AllLocationsChecked;
         HashSet<long> savedLocations = new HashSet<long>(SJArchipelagoModule.SaveData.CheckedLocations);
+
+        if (savedLocations.IsProperSubsetOf(locations))
+        {
+            // probably means that the slot was played elsewhere. resync savedata up to network locations.
+            SJArchipelagoModule.SaveData.CheckedLocations = locations.ToHashSet();
+        }
+        
         foreach (var location in locations)
         {
             savedLocations.Remove(location);
@@ -327,27 +330,27 @@ public static class APClient
             {
                 case 1000:
                     SJArchipelagoModule.SaveData.ProgressiveDifficulties++;
-                    MapEntranceMod.MapUnlockHandler();
+                    MapHandler.MapUnlockHandler();
                     return;
                 case 1001:
                     SJArchipelagoModule.SaveData.BeginnerHearts++;
-                    MapEntranceMod.HeartsideUnlockHandler();
+                    MapHandler.HeartsideUnlockHandler();
                     return;
                 case 1002:
                     SJArchipelagoModule.SaveData.IntermediateHearts++;
-                    MapEntranceMod.HeartsideUnlockHandler();
+                    MapHandler.HeartsideUnlockHandler();
                     return;
                 case 1003:
                     SJArchipelagoModule.SaveData.AdvancedHearts++;
-                    MapEntranceMod.HeartsideUnlockHandler();
+                    MapHandler.HeartsideUnlockHandler();
                     return;
                 case 1004:
                     SJArchipelagoModule.SaveData.ExpertHearts++;
-                    MapEntranceMod.HeartsideUnlockHandler();
+                    MapHandler.HeartsideUnlockHandler();
                     return;
                 case 1005:
                     SJArchipelagoModule.SaveData.GrandmasterHearts++;
-                    MapEntranceMod.HeartsideUnlockHandler();
+                    MapHandler.HeartsideUnlockHandler();
                     return;
                 default:
                     return;

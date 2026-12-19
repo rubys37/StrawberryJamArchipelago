@@ -642,14 +642,14 @@ public class APChat {
         long requiredProgressiveDifficulties;
         if (string.IsNullOrEmpty(mapEntranceSID))
         {
-            requiredProgressiveDifficulties = MapEntranceMod.GetNeededProgressiveDifficultiesFor(mapSID);
+            requiredProgressiveDifficulties = MapHandler.GetNeededProgressiveDifficultiesFor(MapHandler.MapData[mapSID]);
             Chat($"APClient: {mapName} is unrandomized. " +
                  $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
             return;
         }
-        var entranceMapName = MapHandler.MapData[mapEntranceSID].Name;
-        requiredProgressiveDifficulties = MapEntranceMod.GetNeededProgressiveDifficultiesFor(mapEntranceSID);
-        Chat($"APClient: {mapName} is at {entranceMapName}. " +
+        var entranceMap = MapHandler.MapData[mapEntranceSID];
+        requiredProgressiveDifficulties = MapHandler.GetNeededProgressiveDifficultiesFor(entranceMap);
+        Chat($"APClient: {mapName} is at {entranceMap.Name}. " +
              $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
 
     }

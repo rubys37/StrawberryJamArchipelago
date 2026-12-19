@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Celeste.Mod.CollabUtils2.UI;
-using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Locations;
 using Celeste.Mod.SJArchipelago.Maps;
 
@@ -38,17 +37,17 @@ public static class CU2JournalImports
 
 public class APJournal
 {
-    private static string ModdedCollabID = "StrawberryJam2021";
+    private const string MODDED_COLLAB_ID = "StrawberryJam2021";
 
     public static void Load()
     {
-        CU2JournalImports.RemoveJournalEditor(ModdedCollabID);
-        CU2JournalImports.AddJournalEditor(ModdedCollabID, RecreateJournal);
+        CU2JournalImports.RemoveJournalEditor(MODDED_COLLAB_ID);
+        CU2JournalImports.AddJournalEditor(MODDED_COLLAB_ID, RecreateJournal);
     }
     
     public static void Unload()
     {
-        CU2JournalImports.RemoveJournalEditor(ModdedCollabID);
+        CU2JournalImports.RemoveJournalEditor(MODDED_COLLAB_ID);
     }
 
     private static void RecreateJournal(OuiJournal journal, string levelSet, bool showOnlyDiscovered)
@@ -69,63 +68,177 @@ public class APJournal
         journal.Pages.AddRange(APMapJournalPage.GenerateMapPages(journal, levelSet, showOnlyDiscovered));
         if (SJArchipelagoModule.SaveData.Catsanity > 0)
         {
-            journal.Pages.Add(APLobbyJournalPage.GeneratePage(journal));
+            journal.Pages.Add(APMiscJournalPage.GenerateLobbyPage(journal));
         }
 
         if (SJArchipelagoModule.SaveData.Gymsanity > 0)
         {
-            // add in gym page call here
+            journal.Pages.AddRange(APMiscJournalPage.GenerateGymPages(journal));
         }
     }
 
-    public class APLobbyJournalPage : OuiJournalPage
+    public class APMiscJournalPage : OuiJournalPage
     {
-        private const float COL_LOCATION_WIDTH = 420F;
+        private const float COL_LOCATION_WIDTH = 480F;
         private const float COL_STATUS_WIDTH = 128f;
+        private const float COL_GAP_WIDTH = 64f;
         private Table table;
         
         // sue me
         private static void AddCellFromStatus(Row row, LocationStatus status, float width, string icon) => 
             APMapJournalPage.AddMapCellFromStatus(row, status, width, icon);
         
-        public APLobbyJournalPage(OuiJournal journal) : base(journal) 
+        public APMiscJournalPage(OuiJournal journal, Table pTable) : base(journal) 
         {
-            // Column 1: Map Name/Location Name
-            // Column 2: Location Status
-            
+            // Column 1: Map Name/Location Name 1
+            // Column 2: Location Status 1
+            // Column 3: Fill
+            // Column 4: Map Name/Location Name 2
+            // Column 5: Location Status 2
             PageTexture = "page";
-            
-            table = new Table()
-                .AddColumn(new TextCell(Dialog.Clean("lobby_cats"), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
-                .AddColumn(new IconCell("SJArchipelago/gorp", COL_STATUS_WIDTH));
+            table = pTable;
         }
 
-        public static APLobbyJournalPage GeneratePage(OuiJournal journal)
+        public static APMiscJournalPage GenerateLobbyPage(OuiJournal journal)
         {
-            APLobbyJournalPage page = new(journal);
+            var table = new Table()
+                .AddColumn(new TextCell(Dialog.Clean("lobby_cats"), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
+                .AddColumn(new IconCell("SJArchipelago/cat", COL_STATUS_WIDTH))
+                .AddColumn(new EmptyCell(COL_GAP_WIDTH))
+                .AddColumn(new EmptyCell(COL_LOCATION_WIDTH))
+                .AddColumn(new IconCell("SJArchipelago/cat", COL_STATUS_WIDTH));
+
+            var page = new APMiscJournalPage(journal, table);
             var enabledLobbys = MapHandler.MapData.Values.Where(
                 value => value.Lobby && SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(value.SID));
             var mapDataList = enabledLobbys.ToList();
             mapDataList.Sort((a, b) => (int)(a.Difficulty - b.Difficulty));
-            foreach (var lobby in mapDataList)
+            
+            // so this is gonna get complicated now
+            // we would like to achieve a 2 column thing going on here.
+            // so first, we figure out the layout.
+            // 1 lobby:   [0,X]
+            
+            // 2 lobbies: [0, 1]
+            
+            // 3 lobbies: [0, 2]
+            //            [1, X]
+            
+            // 4 lobbies: [0, 2]
+            //            [1, 3]
+            
+            // 5 lobbies: [0, 3]
+            //            [1, 4]
+            //            [2, X]
+            
+            // we could do this all manually, but its probably easier to just set the right column index based on the number of lobbies and fill from there.
+            var numLobbies = mapDataList.Count;
+            var rightColIndex = (numLobbies + 1) / 2;
+            
+            for (var i = 0; i < rightColIndex; i++)
             {
-                Row row = page.table.AddRow();
+                // last iteration on odd numLobbies means the right col is empty.
+                // remarkably, the number of iterations is the index of right col
+                var notLastIteration = rightColIndex - 1 != i;
+                var shouldUseRightCol = numLobbies % 2 == 0 || notLastIteration;
 
-                row.Add(new TextCell(lobby.Name, new Vector2(0f, 0.5f), 0.7f, Color.Black * 0.7f, COL_LOCATION_WIDTH));
-                row.Add(new EmptyCell(128f));
+                var leftLobby = mapDataList[i];
+                var rightLobby = shouldUseRightCol ? mapDataList[rightColIndex + i] : null;
+                AddRowsFromMapData(page.table, leftLobby, rightLobby, icon: "SJArchipelago/cat");
+            }
+            return page;
+        }
 
-                var locationsList = LocationHandler.LocationData.Values.Where(value => value.MapSID == lobby.SID);
-                foreach (var location in locationsList)
-                {
-                    row = page.table.AddRow();
-                    row.Add(new TextCell(location.Name, new Vector2(1f, 0.5f), 0.6f, Color.Black * 0.6f, COL_STATUS_WIDTH));
-                    AddCellFromStatus(row, location.Status, COL_STATUS_WIDTH,"SJArchipelago/gorp");
-                }
+        public static List<APMiscJournalPage> GenerateGymPages(OuiJournal journal)
+        {
+            var pages = new List<APMiscJournalPage>();
+            var enabledGyms = MapHandler.MapData.Values.Where(
+                value => value.Gym && SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(value.SID)).ToList();
+            enabledGyms.Sort((a, b) => (int)(a.Difficulty - b.Difficulty));
+            var numGyms = enabledGyms.Count;
+            for (var i = 0; i < numGyms; i += 2)
+            {
+                var notLastIteration = numGyms > i + 2;
+                var shouldUseRightCol = numGyms % 2 == 0 || notLastIteration;
+                var leftGym = enabledGyms[i];
+                var rightGym = shouldUseRightCol ? enabledGyms[i + 1] : null;
+                var leftLocationsList = LocationHandler.LocationData.Values.Where(value => value.MapSID == leftGym.SID).ToList();
+                var rightLocationsList = rightGym != null ? 
+                    LocationHandler.LocationData.Values.Where(value => value.MapSID == rightGym.SID).ToList() :
+                    new List<LocationData>();
                 
-                page.table.AddRow();
+                var table = new Table()
+                    .AddColumn(new TextCell(leftGym.Name, new Vector2(1f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
+                    .AddColumn(new IconCell("SJArchipelago/dumbell", COL_STATUS_WIDTH))
+                    .AddColumn(new EmptyCell(COL_GAP_WIDTH))
+                    .AddColumn(rightGym != null ? new TextCell(rightGym.Name, new Vector2(1f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH) : new EmptyCell(COL_LOCATION_WIDTH))
+                    .AddColumn(rightGym != null ? new IconCell("SJArchipelago/dumbell", COL_STATUS_WIDTH) : new EmptyCell(COL_STATUS_WIDTH));
+                var currentPage = new APMiscJournalPage(journal, table);
+                pages.Add(currentPage);
+                
+                AddRowsFromLocationLists(currentPage.table, leftLocationsList, rightLocationsList, 0.5f, "SJArchipelago/dumbell");
             }
             
-            return page;
+            return pages;
+        }
+
+        private static void AddRowsFromMapData(Table table, MapData leftMap, MapData rightMap, float subfontSize = 0.5f, string icon="SJArchipelago/dot_green")
+        {
+            var row = table.AddRow();
+            row.Add(new TextCell(leftMap.Name, new Vector2(1f, 0.5f), 0.7f, Color.Black * 0.7f, COL_LOCATION_WIDTH));
+            row.Add(new EmptyCell(COL_STATUS_WIDTH));
+                
+            row.Add(null);
+                
+            row.Add(rightMap != null ?
+                new TextCell(rightMap.Name, new Vector2(1f, 0.5f), 0.7f, Color.Black * 0.7f, COL_LOCATION_WIDTH) : 
+                null);
+            row.Add(null);
+                
+            // determine number of rows to add.
+            var leftLocationsList = LocationHandler.LocationData.Values.Where(value => value.MapSID == leftMap.SID).ToList();
+            var rightLocationsList = rightMap != null ? 
+                LocationHandler.LocationData.Values.Where(value => value.MapSID == rightMap.SID).ToList() :
+                new List<LocationData>();
+            AddRowsFromLocationLists(table, leftLocationsList, rightLocationsList, subfontSize, icon);
+        }
+
+        private static void AddRowsFromLocationLists(
+            Table table, 
+            List<LocationData> leftLocationsList, 
+            List<LocationData> rightLocationsList, 
+            float subfontSize = 0.5f, 
+            string icon="SJArchipelago/dot_green")
+        {
+            var numRows = Math.Max(leftLocationsList.Count, rightLocationsList.Count);
+                
+            for (var j = 0; j < numRows; j++)
+            {
+                var row = table.AddRow();
+                var currentLocation = leftLocationsList.ElementAtOrDefault(j);
+                if (currentLocation != null)
+                {
+                    row.Add(new TextCell(currentLocation.Name, new Vector2(1f, 0.5f), subfontSize, Color.Black * 0.6f, COL_LOCATION_WIDTH));
+                    AddCellFromStatus(row, currentLocation.Status, COL_STATUS_WIDTH,icon);
+                }
+                else
+                {
+                    row.Add(null).Add(null);
+                }
+
+                row.Add(null);
+                    
+                currentLocation = rightLocationsList.ElementAtOrDefault(j);
+                if (currentLocation != null)
+                {
+                    row.Add(new TextCell(currentLocation.Name, new Vector2(1f, 0.5f), 0.5f, Color.Black * 0.6f, COL_LOCATION_WIDTH));
+                    AddCellFromStatus(row, currentLocation.Status, COL_STATUS_WIDTH,icon);
+                }
+                else
+                {
+                    row.Add(null).Add(null);
+                }
+            }
         }
 
         public override void Redraw(VirtualRenderTarget buffer) {
@@ -229,7 +342,7 @@ public class APJournal
                     continue;
                 }
                 
-                var heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet) ? "CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet : "heartgem0";
+                var heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet) ? "CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet : "heartgem0";
                 AddMapCellFromStatus(row, clearLocation.Status, COL_CLEAR_WIDTH, heartTexture);
                 
                 
@@ -296,7 +409,7 @@ public class APJournal
                             continue;
                         }
                     }
-                    AddMapCellFromStatus(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH);
+                    AddMapCellFromStatus(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH, "SJArchipelago/cat");
                     
                 }
             }
@@ -344,12 +457,13 @@ public class APJournal
                 return;
             }
 
+            var unlockedIcon = difficulty <= MapHandler.GetUnlockedDifficulty() ? "SJArchipelago/check" : "SJArchipelago/x";
             var levelSet = MapData.DifficultyToLevelSet[difficulty];
-            var clearIcon = MTN.Journal.Has("CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet) ? "CollabUtils2Hearts/" + ModdedCollabID + "/" + levelSet : "heartgem0";
+            var clearIcon = MTN.Journal.Has("CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet) ? "CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet : "heartgem0";
             table = new Table()
                 .AddColumn(new TextCell(Dialog.Clean(difficultyStr), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, 420f))
                 .AddColumn(new EmptyCell(0f))
-                .AddColumn(new EmptyCell(COL_ICON_WIDTH)) // icon
+                .AddColumn(new IconCell(unlockedIcon, COL_ICON_WIDTH)) // icon
                 .AddColumn(new EmptyCell(0f))
                 .AddColumn(new IconCell(clearIcon, COL_CLEAR_WIDTH)); // clear
 
@@ -367,8 +481,7 @@ public class APJournal
 
             if (SJArchipelagoModule.SaveData.Catsanity > 0)
             {
-                // TODO: get actual icons for this option
-                table.AddColumn(new TextCell("cats", new Vector2(0.5f, 0.5f), 0.6f, Color.Black * 0.7f, COL_CAT_WIDTH));
+                table.AddColumn(new IconCell("SJArchipelago/cat", COL_CAT_WIDTH));
             }
         }
 

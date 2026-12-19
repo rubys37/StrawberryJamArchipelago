@@ -11,6 +11,7 @@ using Newtonsoft.Json.Linq;
 
 namespace Celeste.Mod.SJArchipelago.Locations;
 
+using MapData = SJArchipelago.Maps.MapData;
 
 // im discovering very quickly that i need a location data class,
 // but i cant be bothered to serialize everything so really its just a class of properties
@@ -19,24 +20,24 @@ namespace Celeste.Mod.SJArchipelago.Locations;
 // and also transition irl
 // im already going :3:3:3
 
-internal class LocationData
+public class LocationData
 {
-    private Dictionary<string, object> _LocationData;
+    private readonly Dictionary<string, object> locationData;
     
-    public string SID => (string)_LocationData["Location ID"];
-    public string Name => (string)_LocationData["Location Name"];
-    public string MapName => (string)_LocationData["Map Name"];
-    public string MapSID => (string)_LocationData["Map SID"];
-    public MapData MapData => (MapData)_LocationData["Map Data"];
-    public long APWorldID => (long)_LocationData["APWorld ID"];
-    public bool Berry => (bool)_LocationData["Berry"];
-    public long Silver => (long)_LocationData["Silver"];
-    public long Golden => (long)_LocationData["Golden"];
-    public bool Clear => (bool)_LocationData["Clear"];
-    public long Cat => (long)_LocationData["Cat"];
-    public bool Gym => (bool)_LocationData["Gym"];
-    public List<string> Logic => (List<string>)_LocationData["Logic"];
-    public bool IsInLogic => ItemHandler.IsInLogic(Logic);
+    public string SID => (string)locationData["Location ID"];
+    public string Name => (string)locationData["Location Name"];
+    public string MapName => (string)locationData["Map Name"];
+    public string MapSID => (string)locationData["Map SID"];
+    public MapData MapData => (MapData)locationData["Map Data"];
+    public long APWorldID => (long)locationData["APWorld ID"];
+    public bool Berry => (bool)locationData["Berry"];
+    public long Silver => (long)locationData["Silver"];
+    public long Golden => (long)locationData["Golden"];
+    public bool Clear => (bool)locationData["Clear"];
+    public long Cat => (long)locationData["Cat"];
+    public bool Gym => (bool)locationData["Gym"];
+    public List<string> Logic => (List<string>)locationData["Logic"];
+    public bool IsInLogic => ItemHandler.IsInLogic(Logic) && (MapData.EntranceData.IsInLogic || MapData.Lobby);
     public LocationStatus Status
     {
         get
@@ -88,7 +89,7 @@ internal class LocationData
 
     private LocationData(Dictionary<string, object> locationData)
     {
-        _LocationData = locationData;
+        this.locationData = locationData;
         if (!locationData.TryGetValue("Logic", out var logic))
         {
             locationData["Logic"] = new List<string>();
@@ -126,8 +127,8 @@ public enum LocationStatus
 
 internal class LocationHandler
 {
-    private static Dictionary<string, LocationData> _SIDToLocationData;
-    public static Dictionary<string, LocationData> LocationData => _SIDToLocationData;
+    private static Dictionary<string, LocationData> sidToLocationData;
+    public static Dictionary<string, LocationData> LocationData => sidToLocationData;
     
     
     public static void Load()
@@ -135,7 +136,7 @@ internal class LocationHandler
         Everest.Content.TryGet("StrawberryJamArchipelago:/ArchipelagoData/SJArchipelago_Tables - LocationData.json", out var locationFile);
         var locationJsonData = new StreamReader(locationFile.Stream).ReadToEnd();
         var locationDataJson = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, object>>>(locationJsonData);
-        _SIDToLocationData = Locations.LocationData.FromLocationData(locationDataJson);
+        sidToLocationData = Locations.LocationData.FromLocationData(locationDataJson);
     }
 
     public static void Unload() {}

@@ -32,7 +32,6 @@
         <PackageReference Include="ModInteropImportGenerator" Version="*" />
         <Reference Include="../lib/Archipelago.MultiClient.Net.dll" Private="true" />
         
-        
         <Reference Include="../lib/mods/AdventureHelper.dll" />
         <Reference Include="../lib/mods/AnonHelper.dll" />
         <Reference Include="../lib/mods/Batteries.dll" />
@@ -61,7 +60,6 @@
         <Reference Include="../lib/mods/vitmod.dll" />
         <Reference Include="../lib/mods/VivHelper.dll" />
         <Reference Include="../lib/mods/VortexHelper.dll" />
-        
         <Reference Include="../lib/mods/StrawberryJam2021.dll" />
     </ItemGroup>
 

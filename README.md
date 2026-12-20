@@ -101,16 +101,16 @@ This is my first project in c# and first game mod, so there are probably numerou
   * The journal may have other logic errors.
   * The journal may have rendering issues.
   * The journal does not have any indication of heartside status.
+  * The journal does not have any indication of where gyms are.
   * GM Gym rendering looks a little bad but honestly WHATEVER.
     * Blame SJ for making gm gym so big.
 * Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
-* The client may believe that you have too many progressive difficulties. If this happens, run /resync in the text client and reload lobby.
 * The text client has a minor rendering bug involving the background boxes (they dont rise or alpha properly)
-
+* The slot name parameter in the text client cannot have spaces (In AP, this is allowed).
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
-* The APWorld generates too much filler if randomize required hearts is set to false in a yaml. This will not cause generation failures, but may cause warnings. 
+* There may be issues with core conveyor logic, since it was implemented late into development.
 * Beginner Lobby's strawberries may be acquirable before logic believes that they are acquirable.
 
 

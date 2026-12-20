@@ -27,10 +27,11 @@
         <PackageReference Include="CelesteMod.Publicizer" Version="*" CelesteAssembly="$(CelestePrefix)\Celeste.dll" />
         <Reference Include="$(CelestePrefix)\MMHOOK_Celeste.dll" Private="false" />
         <Reference Include="$(CelestePrefix)\FNA.dll" Private="false" />
+        <Reference Include="$(CelestePrefix)\Newtonsoft.Json.dll" Private="false" />
 
         <PackageReference Include="ModInteropImportGenerator" Version="*" />
         <Reference Include="../lib/Archipelago.MultiClient.Net.dll" Private="true" />
-        <Reference Include="../lib/Newtonsoft.Json.dll" Private="false" />
+        
         
         <Reference Include="../lib/mods/AdventureHelper.dll" />
         <Reference Include="../lib/mods/AnonHelper.dll" />

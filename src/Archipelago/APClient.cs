@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
@@ -9,8 +10,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Maps;
+using Microsoft.Xna.Framework;
 using Newtonsoft.Json;
 using Mono.Collections.Generic;
+using Monocle;
 using Newtonsoft.Json.Linq;
 
 
@@ -18,13 +21,16 @@ namespace Celeste.Mod.SJArchipelago.Archipelago;
 
 public class APConnData
 {
-    public const string Game = "Strawberry Jam";
+    public const string GAME = "Strawberry Jam";
     public string Uri;
     public string SlotName;
     public string Password;
 
     public string RoomId;
+    public int CurrentItemIndex;
     public Dictionary<string, object> SlotData;
+    
+    
     
     public APConnData(string uri, string slotName, string password)
     {
@@ -38,10 +44,11 @@ public class APConnData
         return JsonConvert.DeserializeObject<APConnData>(json);
     }
 
-    public void SetupSessionData(Dictionary<string, object> roomSlotData, string roomId)
+    public void SetupSessionData(Dictionary<string, object> roomSlotData, string roomId, int currentItemIndex)
     {
         SlotData = roomSlotData;
         RoomId = roomId;
+        CurrentItemIndex = currentItemIndex;
     }
     
     public override string ToString()
@@ -139,7 +146,7 @@ public static class APClient
         
         connData = cdata;
         APSession = ArchipelagoSessionFactory.CreateSession(cdata.Uri);
-        LoginResult loginResult = APSession.TryConnectAndLogin(APConnData.Game, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
+        LoginResult loginResult = APSession.TryConnectAndLogin(APConnData.GAME, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
         
         if (!loginResult.Successful)
         {
@@ -157,7 +164,8 @@ public static class APClient
     private static void SetupSession(LoginSuccessful loginResult, string roomId)
     {
         var slotData = loginResult.SlotData;
-        connData.SetupSessionData(slotData, roomId);
+        
+        connData.SetupSessionData(slotData, roomId, APSession.Items.Index);
 
         SJArchipelagoModule.SaveData.ValidLocations = APSession.Locations.AllLocations.ToHashSet();
         SJArchipelagoModule.SaveData.ConnectionData = connData.ToString();
@@ -176,8 +184,24 @@ public static class APClient
         SJArchipelagoModule.SaveData.EnabledDifficulties = ((JArray)slotData["enabled_difficulties"]).ToObject<List<long>>();
         
         ResyncAll();
-        
+        On.Monocle.Engine.Update += OnEngineUpdate;
         APSession.Items.ItemReceived += OnItemReceivedFromAP;
+    }
+    
+    private static ConcurrentBag<long> receivedItemIds = new();
+    private static void OnEngineUpdate(On.Monocle.Engine.orig_Update orig, Engine self, GameTime gameTime)
+    {
+        orig(self, gameTime);
+        
+        while (receivedItemIds.TryTake(out var itemID))
+        {
+            if (connData.CurrentItemIndex >= APSession.Items.Index)
+            {
+                return;
+            }
+            connData.CurrentItemIndex += 1;
+            ApplyItem(itemID);
+        }
     }
     
     public static bool Disconnect()
@@ -193,6 +217,7 @@ public static class APClient
     private static void OnDisconnect(string reason)
     {
         Logger.Log(LogLevel.Info, "SJAP", $"Disconnected from APServer with reason {reason}.");
+        On.Monocle.Engine.Update -= OnEngineUpdate;
     }
 
     private static void OnItemReceivedFromAP(IReceivedItemsHelper receivedItemsHelper)
@@ -201,7 +226,7 @@ public static class APClient
         {
             var itemId = receivedItemsHelper.PeekItem().ItemId;
             receivedItemsHelper.DequeueItem();
-            ApplyItem(itemId);
+            receivedItemIds.Add(itemId);
         }
     }
 
@@ -225,6 +250,8 @@ public static class APClient
             "SJAP", 
             $"Receive error from APSession: '{msg}'\n" +
             $"{e.StackTrace}");
+        
+        On.Monocle.Engine.Update -= OnEngineUpdate;
     }
 
 
@@ -247,12 +274,11 @@ public static class APClient
         ResyncLocations();
         MapHandler.MapUnlockHandler();
     }
-    
 
     public static void ResyncLocations()
     {
         var locations = APSession.Locations.AllLocationsChecked;
-        HashSet<long> savedLocations = new HashSet<long>(SJArchipelagoModule.SaveData.CheckedLocations);
+        var savedLocations = new HashSet<long>(SJArchipelagoModule.SaveData.CheckedLocations);
 
         if (savedLocations.IsProperSubsetOf(locations))
         {
@@ -290,6 +316,8 @@ public static class APClient
             var itemId = item.ItemId;
             ApplyItem(itemId);
         }
+
+        connData.CurrentItemIndex = APSession.Items.Index;
     }
 
     public static bool CheckLocationsComplete(long[] apWorldIDs)

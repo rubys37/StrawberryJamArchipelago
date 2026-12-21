@@ -23,7 +23,7 @@ Here's how randomization affects Strawberry Jam:
 The player begins with the lowest difficulty that the player has enabled (beginner greens in most instances). The player receives "progressive difficulty" items which unlock the next difficulty of maps!
 
 ### Map Shuffle
-Map Entrances can ALSO be randomized. This makes it such that the entrance to one map may lead to another map instead!\
+Map entrances can ALSO be randomized. This makes it such that the entrance to one map may lead to another map instead!\
 For example: The entrance to Forest Path may lead to Pinball Purgatory (if both maps are enabled). This means that Pinball Purgatory would be a part of the initial unlocked difficulty.
 
 
@@ -38,23 +38,24 @@ Your mods folder is in your steam install. by default, it is located at:\
 * There are 2 ways to download the alternate version.
   * You can download it the same way you download normal strawberry jam: by pressing the download button next to SJ in everest and selecting the release: "strawberryjammappack_cured.zip", as well as "strawberryjamaudiob_cured.zip". 
   * You can also download it by launching SJ Archipelago and selecting "install missing dependencies" when the mod fails to load.
+4. If you have the original version of Strawberry Jam downloaded, make sure that is disabled.
 
 ## Connection
-To start a new game: open a new save file in celeste and select the campaign "Strawberry Jam Collab"\
-Run /connect in the text client as shown below. Then, you can start!
+To start a new game: open a new save file in celeste. Run the /connect command as shown below, then select the "Strawberry Jam Collab" level set. Then, you can start!\
+To reconnect to a game, select the save file that you played on and run /connect. It will connect using the saved connection data.
 
 
 ## Tips for playing
 * Collab Lobby UI is a dependency of this mod. In collab lobby UI settings, bind a hotkey to open up the Nav Menu. Teleporting to maps works (even through map shuffle).
 * The journal has almost every location in the game listed. Locations highlighted in yellow are in logic!
 * The journal also displays what tier of maps you have unlocked.
-* Use /c after you've connected to a save slot to instantly reconnect with your saved slot data!
+* To reconnect, select the save file that you previously played on and before continuing to the game, run "/c"! It'll reconnect with the connection data that is saved to the save file.
 * Use /resync if you believe you have a bugged amount of items.
 
 
 ## Text Client
 This archipelago features a text client. commands include:
-* /connect \[uri:port] \[slot_name]
+* /connect \[url:port] \[slot_name] \[password (optional)]
   * Alias: /c
   * This command should be run after selecting a save slot
   * Note that this command can be run without the uri and slot_name if you've connected to the APServer before on the save file that you're playing on.
@@ -66,14 +67,14 @@ This archipelago features a text client. commands include:
 * /find \[Exact Map Name]
   * Finds the randomized location of a map, along with the number of progressive difficulties needed to access it.
 * /resync
-  * If you ever run into any problems, use this command to resync all items, maps, locations, etc.
+  * If you ever run into any problems with a bugged item count, use this command to resync all items, maps, locations, etc.
 * /clear
   * Clears chat (clientside)
 
 
 ## Tracking
 There are 2 ways to track locations that are in logic/collected.
-1. The Journal (In active development) - The journal will highlight locations that are in logic as yellow, assuming you can reach the map.
+1. The Journal - The journal will highlight locations that are in logic as yellow, assuming you can reach the map.
 2. Universal Tracker - This implementation features universal tracker support!
 It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work! It will successfully track through entrance randomization.
 
@@ -95,7 +96,8 @@ Most options are explained in detail in the options creator, but I will explain 
 
 
 ## Known Issues
-This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!
+This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!\
+Here are the known problems that will get worked on if I am able to.
 * Journal:
   * Beginner Lobby Heartside Cat may display as in logic when it is not in logic on the journal.
   * The journal may have other logic errors.
@@ -104,6 +106,7 @@ This is my first project in c# and first game mod, so there are probably numerou
   * The journal does not have any indication of where gyms are.
   * GM Gym rendering looks a little bad but honestly WHATEVER.
     * Blame SJ for making gm gym so big.
+* Cassette Cliffs requires traffic blocks but the logic does not require them (fixed in next update)
 * Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
 * The text client has a minor rendering bug involving the background boxes (they dont rise or alpha properly)
 * The slot name parameter in the text client cannot have spaces (In AP, this is allowed).
@@ -111,7 +114,6 @@ This is my first project in c# and first game mod, so there are probably numerou
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
 * There may be issues with core conveyor logic, since it was implemented late into development.
-* Beginner Lobby's strawberries may be acquirable before logic believes that they are acquirable.
 
 
 ## Planned Features
@@ -135,7 +137,7 @@ In no particular order
 
 ## Suggestions & Issues
 This archipelago is in beta, and as such, there may be bugs or features that can be improved.\
-If you have suggestions for what I could do to improve this archipelago, or you find a bug, please let me know! You can find me on discord with username: rubys37
+If you have suggestions for what I could do to improve this archipelago, or you find a bug, please let me know! You can find me on discord with username: rubys37. You can also go to the [archipelago thread](https://discord.com/channels/731205301247803413/1583676081549082845) dedicated to this custom world, which I check very often!
 
 
 ## A Note on Licensing
@@ -157,7 +159,7 @@ I would like to acknoledge the many resources out there that helped me on this j
 also, shoutouts to my friends who helped me with some of the more boring tasks. in particular:
 * thanks to gvst for inspiring this idea, making a manual that this mod is based off of, as well as doing beginner, intermediate, advanced, and expert logic.
 * thanks to julie for drawing some assets, as well as map IDs, gm logic, some berry ID labeling, and for being an awesome person to just rant about this project to. <3
-* thanks to jog for doing berry ID labeling.
+* thanks to JoG for doing berry ID labeling.
 * thanks to isaac for c# help.
 * thanks to every playtester who gave feedback and helped squash bugs!
 

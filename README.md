@@ -108,12 +108,12 @@ Here are the known problems that will get worked on if I am able to.
     * Blame SJ for making gm gym so big.
 * Cassette Cliffs requires traffic blocks but the logic does not require them (fixed in next update)
 * Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
-* The text client has a minor rendering bug involving the background boxes (they dont rise or alpha properly)
+* The text client has a minor rendering bug involving the background boxes (fixed in next update)
 * The slot name parameter in the text client cannot have spaces (In AP, this is allowed).
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
-* There may be issues with core conveyor logic, since it was implemented late into development.
+* There may be issues with core conveyor logic, since it was implemented late into development (fixed in next update).
 
 
 ## Planned Features

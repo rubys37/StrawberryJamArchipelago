@@ -102,7 +102,7 @@ public class APJournal
         public static APMiscJournalPage GenerateLobbyPage(OuiJournal journal)
         {
             var table = new Table()
-                .AddColumn(new TextCell(Dialog.Clean("lobby_cats"), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
+                .AddColumn(new TextCell(Dialog.Clean("SJArchipelago_lobby_cats"), new Vector2(0f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
                 .AddColumn(new IconCell("SJArchipelago/cat", COL_STATUS_WIDTH))
                 .AddColumn(new EmptyCell(COL_GAP_WIDTH))
                 .AddColumn(new EmptyCell(COL_LOCATION_WIDTH))
@@ -168,6 +168,7 @@ public class APJournal
                     new List<LocationData>();
                 
                 var table = new Table()
+                    // TODO: Add dialog to gym names.
                     .AddColumn(new TextCell(leftGym.Name, new Vector2(1f, 0.5f), 1f, Color.Black * 0.7f, COL_LOCATION_WIDTH))
                     .AddColumn(new IconCell("SJArchipelago/dumbell", COL_STATUS_WIDTH))
                     .AddColumn(new EmptyCell(COL_GAP_WIDTH))
@@ -316,18 +317,29 @@ public class APJournal
                     continue;
                 }
 
-                if (!mapData.MainMap)
+                if (!(mapData.MainMap || 
+                    (mapData.Gym && SJArchipelagoModule.Settings.AddGymsToDifficultyJournal) ||
+                    (mapData.Heartside && SJArchipelagoModule.Settings.AddHeartsidesToDifficultyJournal)))
                 {
-                    // this skips gyms, pretty much.
                     continue;
                 }
                 
                 var row = page.table.AddRow();
 
                 var mapName = mapData.Name;
+                if (mapData.Heartside)
+                {
+                    if (MapHandler.AcquiredHearts.TryGetValue(mapData.LobbyNum, out var acquiredHearts))
+                    {
+                        var fraction = $"{acquiredHearts}/{mapData.RequiredHearts}";
+                        mapName += " (" + fraction + ")";
+                    }
+                    
+                }
+                
                 row.Add(new TextCell(mapName, new Vector2(1f, 0.5f), 0.6f, page.TextColor)).Add(null);
 
-                AreaData areaData = AreaData.Get(mapSID);
+                var areaData = AreaData.Get(mapSID);
                 var levelSet = areaData.LevelSet;
                 row.Add(new IconCellFromGui(GFX.Gui.Has(areaData.Icon) ? areaData.Icon : "areas/null", 60f, 50f)).Add(null);
                 
@@ -452,7 +464,7 @@ public class APJournal
             // Column 12: Cat (If exists)
             PageTexture = "page";
 
-            if (!MapData.DifficultyToDifficultyStr.TryGetValue(difficulty, out var difficultyStr))
+            if (!MapData.DifficultyToDialog.TryGetValue(difficulty, out var difficultyStr))
             {
                 return;
             }

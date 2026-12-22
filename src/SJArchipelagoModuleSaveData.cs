@@ -1,6 +1,4 @@
-using FMOD;
 using System.Collections.Generic;
-using System.Linq;
 using YamlDotNet.Serialization;
 
 namespace Celeste.Mod.SJArchipelago;

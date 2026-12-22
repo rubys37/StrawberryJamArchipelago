@@ -11,24 +11,24 @@ namespace Celeste.Mod.SJArchipelago.Maps;
 
 public class MapData
 {
-    public static Dictionary<long, string> DifficultyToDifficultyStr = new()
+    public static Dictionary<long, string> DifficultyToDialog = new()
     {
-        { 1, "beginner_green" },
-        { 2, "beginner_yellow" },
-        { 3, "beginner_red" },
-        { 4, "intermediate_green" },
-        { 5, "intermediate_yellow" },
-        { 6, "intermediate_red" },
-        { 7, "advanced_green" },
-        { 8, "advanced_yellow" },
-        { 9, "advanced_red" },
-        { 10, "expert_green" },
-        { 11, "expert_yellow" },
-        { 12, "expert_red" },
-        { 13, "grandmaster_green" },
-        { 14, "grandmaster_yellow" },
-        { 15, "grandmaster_red" },
-        { 16, "grandmaster_cracked_red" }
+        { 1, "SJArchipelago_beginner_green" },
+        { 2, "SJArchipelago_beginner_yellow" },
+        { 3, "SJArchipelago_beginner_red" },
+        { 4, "SJArchipelago_intermediate_green" },
+        { 5, "SJArchipelago_intermediate_yellow" },
+        { 6, "SJArchipelago_intermediate_red" },
+        { 7, "SJArchipelago_advanced_green" },
+        { 8, "SJArchipelago_advanced_yellow" },
+        { 9, "SJArchipelago_advanced_red" },
+        { 10, "SJArchipelago_expert_green" },
+        { 11, "SJArchipelago_expert_yellow" },
+        { 12, "SJArchipelago_expert_red" },
+        { 13, "SJArchipelago_grandmaster_green" },
+        { 14, "SJArchipelago_grandmaster_yellow" },
+        { 15, "SJArchipelago_grandmaster_red" },
+        { 16, "SJArchipelago_grandmaster_cracked_red" }
     };
 
     public static Dictionary<long, string> DifficultyToLevelSet = new()
@@ -56,13 +56,64 @@ public class MapData
     public string SID => (string)mapData["Map SID"];
     public string Name => (string)mapData["Stylized Map Name"];
     public long Difficulty => (long)mapData["Difficulty"];
-    public string DifficultyStr => DifficultyToDifficultyStr[Difficulty];
+    public string DifficultyStr => DifficultyToDialog[Difficulty];
     public bool Heartside => (bool)mapData["Heartside"];
     public bool Lobby => (bool)mapData["Lobby"];
     public bool Gym => (bool)mapData["Gym"];
     public bool MainMap => (bool)mapData["Main Map"];
     public string ConnectingLobby => (string)mapData["Connecting Lobby"];
-    public bool IsInLogic => Difficulty <= MapHandler.GetUnlockedDifficulty();
+
+    public int LobbyNum
+    {
+        get
+        {
+            var lobbySID = MapHandler.MapNametoSID[ConnectingLobby];
+            return MapHandler.LOBBY_SID_TO_INT_ID[lobbySID];
+        }
+    }
+
+    public long RequiredHearts
+    {
+        get
+        {
+            if (!SJArchipelagoModule.SaveData.RequiredHearts.TryGetValue(LobbyNum, out var requiredHearts))
+            {
+                return -1;
+            }
+
+            return requiredHearts;
+        }
+    }
+
+    public bool IsInLogic
+    {
+        get
+        {
+            if (MainMap)
+            {
+                return Difficulty <= MapHandler.GetUnlockedDifficulty();
+            }
+
+            if (Heartside)
+            {
+                // go my no key error checks
+                
+                if (!MapHandler.AcquiredHearts.TryGetValue(LobbyNum, out var currentHearts))
+                {
+                    return false;
+                }
+                    
+                if (currentHearts >= RequiredHearts)
+                {
+                    return true;
+                }
+
+                return false;
+            }
+
+            return false;
+        }
+    }
     
     public MapData EntranceData
     {
@@ -99,9 +150,7 @@ public class MapHandler
     private static Dictionary<string, MapData> sidToMapData;
     public static Dictionary<string, MapData> MapData => sidToMapData;
     public static Dictionary<string, string> MapNametoSID = new();
-    
-    
-    private static readonly Dictionary<string, int> LOBBY_SID_TO_INT_ID = new()
+    public static readonly Dictionary<string, int> LOBBY_SID_TO_INT_ID = new()
     {
         {"StrawberryJam2021/0-Lobbies/1-Beginner", 1},
         {"StrawberryJam2021/0-Lobbies/2-Intermediate", 2},
@@ -109,7 +158,7 @@ public class MapHandler
         {"StrawberryJam2021/0-Lobbies/4-Expert", 4},
         {"StrawberryJam2021/0-Lobbies/5-Grandmaster", 5}
     };
-    private static readonly Dictionary<string, int> HEARTSIDES_ID_TO_INT_ID = new()
+    public static readonly Dictionary<string, int> HEARTSIDES_ID_TO_INT_ID = new()
     {
         {"StrawberryJam2021/1-Beginner/ZZ-HeartSide", 1},
         {"StrawberryJam2021/2-Intermediate/ZZ-HeartSide", 2},
@@ -117,7 +166,7 @@ public class MapHandler
         {"StrawberryJam2021/4-Expert/ZZ-HeartSide", 4},
         {"StrawberryJam2021/5-Grandmaster/ZZ-HeartSide", 5}
     };
-    private static readonly Dictionary<int, string> INT_ID_TO_HEARTSIDE_SID = new()
+    public static readonly Dictionary<int, string> INT_ID_TO_HEARTSIDE_SID = new()
     {
         {1, "StrawberryJam2021/1-Beginner/ZZ-HeartSide"},
         {2, "StrawberryJam2021/2-Intermediate/ZZ-HeartSide"},
@@ -125,7 +174,28 @@ public class MapHandler
         {4, "StrawberryJam2021/4-Expert/ZZ-HeartSide"},
         {5, "StrawberryJam2021/5-Grandmaster/ZZ-HeartSide"}
     };
-    
+
+    public static Dictionary<int, int> AcquiredHearts 
+    {
+        get
+        {
+            if (SJArchipelagoModule.SaveData == null)
+            {
+                return new Dictionary<int, int>();
+            }
+            
+            var idToHearts = new Dictionary<int, int>
+            {
+                { 1, SJArchipelagoModule.SaveData.BeginnerHearts },
+                { 2, SJArchipelagoModule.SaveData.IntermediateHearts },
+                { 3, SJArchipelagoModule.SaveData.AdvancedHearts },
+                { 4, SJArchipelagoModule.SaveData.ExpertHearts },
+                { 5, SJArchipelagoModule.SaveData.GrandmasterHearts }
+            };
+            return idToHearts;
+        }
+    }
+
     private static Hook getHeartGemHook;
     
     public static void Load()
@@ -248,7 +318,7 @@ public class MapHandler
 
     public static void HeartsideUnlockHandler()
     {
-        var acquiredHeartsDict = new Dictionary<int, int>
+        var acquiredHeartsDict = new Dictionary<int, int> 
         {
             { 1, SJArchipelagoModule.SaveData.BeginnerHearts },
             { 2, SJArchipelagoModule.SaveData.IntermediateHearts },
@@ -256,6 +326,7 @@ public class MapHandler
             { 4, SJArchipelagoModule.SaveData.ExpertHearts },
             { 5, SJArchipelagoModule.SaveData.GrandmasterHearts }
         };
+        
         foreach (var item in acquiredHeartsDict)
         {
             if (!SJArchipelagoModule.SaveData.RequiredHearts.TryGetValue(item.Key, out var requiredHearts))

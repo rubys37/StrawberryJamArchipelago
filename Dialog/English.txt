@@ -2,26 +2,34 @@ SJArchipelago= Strawberry Jam Archipelago
 SJArchipelago_Hidden_locked= locked!
 SJArchipelago_Hidden_disabled= disabled!
 
-lobby_cats= Lobby Cats
-beginner_gym= Beginner Gym
-intermediate_gym= Intermediate Gym
-advanced_gym= Advanced Gym
-expert_gym= Expert Gym
-grandmaster_gym= Grandmaster Gym
+SJArchipelago_lobby_cats= Lobby Cats
+SJArchipelago_beginner_gym= Beginner Gym
+SJArchipelago_intermediate_gym= Intermediate Gym
+SJArchipelago_advanced_gym= Advanced Gym
+SJArchipelago_expert_gym= Expert Gym
+SJArchipelago_grandmaster_gym= Grandmaster Gym
 
-beginner_green= Beginner Green
-beginner_yellow= Beginner Yellow
-beginner_red= Beginner Red
-intermediate_green= Intermediate Green
-intermediate_yellow= Intermediate Yellow
-intermediate_red= Intermediate Red
-advanced_green= Advanced Green
-advanced_yellow= Advanced Yellow
-advanced_red= Advanced Red
-expert_green= Expert Green
-expert_yellow= Expert Yellow
-expert_red= Expert Red
-grandmaster_green= GM Green
-grandmaster_yellow= GM Yellow
-grandmaster_red= GM Red
-grandmaster_cracked_red= GM Cracked Red
+SJArchipelago_beginner_green= Beginner Green
+SJArchipelago_beginner_yellow= Beginner Yellow
+SJArchipelago_beginner_red= Beginner Red
+SJArchipelago_intermediate_green= Intermediate Green
+SJArchipelago_intermediate_yellow= Intermediate Yellow
+SJArchipelago_intermediate_red= Intermediate Red
+SJArchipelago_advanced_green= Advanced Green
+SJArchipelago_advanced_yellow= Advanced Yellow
+SJArchipelago_advanced_red= Advanced Red
+SJArchipelago_expert_green= Expert Green
+SJArchipelago_expert_yellow= Expert Yellow
+SJArchipelago_expert_red= Expert Red
+SJArchipelago_grandmaster_green= GM Green
+SJArchipelago_grandmaster_yellow= GM Yellow
+SJArchipelago_grandmaster_red= GM Red
+SJArchipelago_grandmaster_cracked_red= GM Cracked Red
+
+SJArchipelago_ModSettings_Bool_AddGymsToDifficultyJournal= 
+Adds gyms to the main section of the journal, allowing you to see their placement.
+Gyms continue to have their own pages if gymsanity is on.
+
+SJArchipelago_ModSettings_Bool_AddHeartsidesToDifficultyJournal= 
+Adds heartsides to the main section of the journal.
+This allows you to see the number of hearts needed/acquired and the location status.

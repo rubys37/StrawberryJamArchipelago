@@ -504,6 +504,7 @@ public static class ModEntityUpdate
         CustomHooks.Add(new Hook(typeof(NonReturnCrushBlock).GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.Public), ModNonReturnKevin.OnDashed));
         CustomHooks.Add(new Hook(typeof(UninterruptedNRCB).GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.Public), ModUnInterruptableNonReturnKevin.OnDashed));
         CustomHooks.Add(new Hook(typeof(MarioClearPipeHelper).GetMethod("CanTransportEntity", BindingFlags.Instance | BindingFlags.Public | BindingFlags.Static), ModClearPipeHelper.CanTransportEntity));
+        CustomHooks.Add(new Hook(typeof(ColorSwitch).GetMethod("Dashed", BindingFlags.Instance | BindingFlags.NonPublic), ModColorSwitch.OnDashed));
         CustomHooks.Add(new Hook(typeof(InstantTeleportTrigger).GetMethod("TeleportMaster", BindingFlags.Instance | BindingFlags.NonPublic), ModInstantTeleport.TeleportMaster));
         CustomHooks.Add(new Hook(typeof(StationBlock).GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.NonPublic), ModDashToggleBlock.OnDashed));
         CustomHooks.Add(new Hook(typeof(PlatformJelly).GetMethod("Added", BindingFlags.Instance | BindingFlags.Public), ModPlatformJellyfish.OnAdded));
@@ -887,6 +888,14 @@ public static class ModEntityUpdate
             Entity entity, MarioClearPipeHelper.Direction dir)
         {
             return HaveInteractable(Item.Pipes) && orig(entity, dir);
+        }
+    }
+
+    private static class ModColorSwitch
+    {
+        internal static DashCollisionResults OnDashed(Func<ColorSwitch, Player, Vector2, DashCollisionResults> orig, ColorSwitch self, Player player, Vector2 direction)
+        {
+            return HaveInteractable(Item.DashSwitches) ? orig(self, player, direction) : DashCollisionResults.NormalCollision;
         }
     }
 

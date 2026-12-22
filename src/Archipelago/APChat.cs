@@ -346,6 +346,7 @@ public class APChat {
             currentBaseY -= (lineHeight * 0.5f);
         }
         
+        // chat rendering
         lock (ChatMessages) {
             
             var chatTexts = ChatOpen ? ChatHistory : ChatMessages;
@@ -383,7 +384,7 @@ public class APChat {
                 {
                     bgRenderX -= maxX;
                 }
-                MDraw.Rect(bgRenderX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f);
+                MDraw.Rect(bgRenderX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f * alpha);
                 
                 for (var lineIndex = lines.Count - 1; lineIndex >= 0; lineIndex--)
                 {

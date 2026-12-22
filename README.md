@@ -1,6 +1,8 @@
 # Strawberry Jam Archipelago
 
-An archipelago implementation for the celeste mod "Strawberry Jam", featuring (optionally) all 5 lobbies!
+![Logo](ReadmeGraphics/sj_archie_promo_art.png)
+
+An [archipelago](https://archipelago.gg/) implementation for the celeste mod [Strawberry Jam](https://gamebanana.com/mods/424541), featuring (optionally) all 5 lobbies!
 
 
 ## Randomization
@@ -45,16 +47,8 @@ To start a new game: open a new save file in celeste. Run the /connect command a
 To reconnect to a game, select the save file that you played on and run /connect. It will connect using the saved connection data.
 
 
-## Tips for playing
-* Collab Lobby UI is a dependency of this mod. In collab lobby UI settings, bind a hotkey to open up the Nav Menu. Teleporting to maps works (even through map shuffle).
-* The journal has almost every location in the game listed. Locations highlighted in yellow are in logic!
-* The journal also displays what tier of maps you have unlocked.
-* To reconnect, select the save file that you previously played on and before continuing to the game, run "/c"! It'll reconnect with the connection data that is saved to the save file.
-* Use /resync if you believe you have a bugged amount of items.
-
-
 ## Text Client
-This archipelago features a text client. commands include:
+This archipelago features an in-game text client. You can open this by using the "open chat" bind anywhere in Celeste (T by default). Commands include:
 * /connect \[url:port] \[slot_name] \[password (optional)]
   * Alias: /c
   * This command should be run after selecting a save slot
@@ -70,6 +64,14 @@ This archipelago features a text client. commands include:
   * If you ever run into any problems with a bugged item count, use this command to resync all items, maps, locations, etc.
 * /clear
   * Clears chat (clientside)
+
+
+## Tips for playing
+* Collab Lobby UI is a dependency of this mod. In collab lobby UI settings, bind a hotkey to open up the Nav Menu. Teleporting to maps works (even through map shuffle).
+* The journal has almost every location in the game listed. Locations highlighted in yellow are in logic!
+* The journal also displays what tier of maps you have unlocked.
+* To reconnect, select the save file that you previously played on and before continuing to the game, run "/c"! It'll reconnect with the connection data that is saved to the save file.
+* Use /resync if you believe you have a bugged amount of items.
 
 
 ## Tracking

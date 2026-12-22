@@ -21,7 +21,8 @@ namespace Celeste.Mod.SJArchipelago.Archipelago;
 
 public class APConnData
 {
-    public const string GAME = "Strawberry Jam";
+    public const string GAME = "Celeste: Strawberry Jam";
+    public const string OLD_GAME = "Strawberry Jam";
     public string Uri;
     public string SlotName;
     public string Password;
@@ -150,7 +151,12 @@ public static class APClient
         
         if (!loginResult.Successful)
         {
-            return loginResult;
+            // TODO: remove backwards compatibility on major release.
+            loginResult = APSession.TryConnectAndLogin(APConnData.OLD_GAME, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
+            if (!loginResult.Successful)
+            {
+                return loginResult;
+            }
         }
         Logger.Log(LogLevel.Info, "SJAP", $"Connected to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
         
@@ -175,6 +181,8 @@ public static class APClient
         SJArchipelagoModule.SaveData.Gymsanity = (long) options["gym_sanity"];
         SJArchipelagoModule.SaveData.Catsanity = (long) options["cat_sanity"];
         SJArchipelagoModule.SaveData.Silversanity = (long) options["silver_sanity"];
+        SJArchipelagoModule.SaveData.Goldensanity = (long) options["golden_sanity"];
+        SJArchipelagoModule.SaveData.MapProgressionType = (long) options["map_progression"];
         SJArchipelagoModule.SaveData.CollectOnHeartsideComplete = (long) options["collect_on_heartside_complete"];
         SJArchipelagoModule.SaveData.UnrandomizedInteractables = ((JArray)slotData["unrandomized_interactables"]).ToObject<HashSet<long>>();
         SJArchipelagoModule.SaveData.MapSwapMappings = ((JObject)slotData["SID_placement_dict"]).ToObject<Dictionary<string, string>>();
@@ -192,7 +200,10 @@ public static class APClient
     private static void OnEngineUpdate(On.Monocle.Engine.orig_Update orig, Engine self, GameTime gameTime)
     {
         orig(self, gameTime);
-        
+        if (!Connected)
+        {
+            return;
+        }
         while (receivedItemIds.TryTake(out var itemID))
         {
             if (connData.CurrentItemIndex >= APSession.Items.Index)
@@ -253,8 +264,7 @@ public static class APClient
         
         On.Monocle.Engine.Update -= OnEngineUpdate;
     }
-
-
+    
     public static void Say(string msg)
     {
         if (!Connected)
@@ -273,31 +283,30 @@ public static class APClient
         ResyncItems();
         ResyncLocations();
         MapHandler.MapUnlockHandler();
+        MapHandler.HeartsideUnlockHandler();
     }
 
-    public static void ResyncLocations()
+    private static void ResyncLocations()
     {
-        var locations = APSession.Locations.AllLocationsChecked;
-        var savedLocations = new HashSet<long>(SJArchipelagoModule.SaveData.CheckedLocations);
+        var serverCheckedLocations = APSession.Locations.AllLocationsChecked;
+        var localCheckedLocations = SJArchipelagoModule.SaveData.CheckedLocations.ToHashSet();
 
-        if (savedLocations.IsProperSubsetOf(locations))
+        if (localCheckedLocations.IsProperSubsetOf(serverCheckedLocations))
         {
             // probably means that the slot was played elsewhere. resync savedata up to network locations.
-            SJArchipelagoModule.SaveData.CheckedLocations = locations.ToHashSet();
+            SJArchipelagoModule.SaveData.CheckedLocations = serverCheckedLocations.ToHashSet();
+            return;
         }
         
-        foreach (var location in locations)
+        foreach (var location in serverCheckedLocations)
         {
-            savedLocations.Remove(location);
+            localCheckedLocations.Remove(location);
         }
-
-        foreach (var missedLocation in savedLocations)
-        {
-            CompleteLocation([missedLocation]);
-        }
+        // local checked locations now does not contain any locations already on the server.
+        CompleteLocation(localCheckedLocations.ToArray());
     }
 
-    public static void ResyncItems()
+    private static void ResyncItems()
     {
         var items = APSession.Items.AllItemsReceived;
         
@@ -323,6 +332,10 @@ public static class APClient
     public static bool CheckLocationsComplete(long[] apWorldIDs)
     {
         // this specifically checks if ALL locations passed are complete. if one of them isnt, it returns false.
+        if (!Connected)
+        {
+            return false;
+        }
         var allComplete = true;
         foreach (var apWorldID in apWorldIDs)
         {
@@ -379,6 +392,10 @@ public static class APClient
                 case 1005:
                     SJArchipelagoModule.SaveData.GrandmasterHearts++;
                     MapHandler.HeartsideUnlockHandler();
+                    return;
+                case 1006:
+                    SJArchipelagoModule.SaveData.ProgressiveLobbies++;
+                    MapHandler.MapUnlockHandler();
                     return;
                 default:
                     return;

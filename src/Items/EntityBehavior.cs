@@ -318,6 +318,7 @@ class ModEntityCollision
             case Object obj when obj.GetType().FullName == "Celeste.Mod.StrawberryJam2021.Triggers.PocketUmbrellaTrigger":
                 // probably one of the last framely reflections in this mod.
                 // i will try to remove it later.
+                // TODO
                 if (HaveInteractable(Item.Umbrella))
                 {
                     return true;

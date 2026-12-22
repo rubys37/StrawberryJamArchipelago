@@ -91,7 +91,7 @@ public class MapData
         {
             if (MainMap)
             {
-                return Difficulty <= MapHandler.GetUnlockedDifficulty();
+                return Difficulty <= SJArchipelagoModule.SaveData.GetUnlockedDifficulty();
             }
 
             if (Heartside)
@@ -283,17 +283,6 @@ public class MapHandler
         var difficulty = MapData[mapData.SID].Difficulty;
         return SJArchipelagoModule.SaveData.EnabledDifficulties.IndexOf(difficulty);
     }
-
-    public static long GetUnlockedDifficulty()
-    {
-        var effectiveDifficulty = SJArchipelagoModule.SaveData.ProgressiveDifficulties;
-        var enabledDifficultiesLength = SJArchipelagoModule.SaveData.EnabledDifficulties.Count;
-        if (SJArchipelagoModule.SaveData.ProgressiveDifficulties >= enabledDifficultiesLength)
-        {
-            effectiveDifficulty = enabledDifficultiesLength - 1;
-        }
-        return SJArchipelagoModule.SaveData.EnabledDifficulties[effectiveDifficulty];
-    }
     
     public static void MapUnlockHandler()
     {
@@ -306,7 +295,7 @@ public class MapHandler
             }
             
             // Reach: SJ maps that are not heartsides
-            if (item.Value.Difficulty > GetUnlockedDifficulty())
+            if (item.Value.Difficulty > SJArchipelagoModule.SaveData.GetUnlockedDifficulty())
             {
                 continue;
             }
@@ -318,16 +307,7 @@ public class MapHandler
 
     public static void HeartsideUnlockHandler()
     {
-        var acquiredHeartsDict = new Dictionary<int, int> 
-        {
-            { 1, SJArchipelagoModule.SaveData.BeginnerHearts },
-            { 2, SJArchipelagoModule.SaveData.IntermediateHearts },
-            { 3, SJArchipelagoModule.SaveData.AdvancedHearts },
-            { 4, SJArchipelagoModule.SaveData.ExpertHearts },
-            { 5, SJArchipelagoModule.SaveData.GrandmasterHearts }
-        };
-        
-        foreach (var item in acquiredHeartsDict)
+        foreach (var item in AcquiredHearts)
         {
             if (!SJArchipelagoModule.SaveData.RequiredHearts.TryGetValue(item.Key, out var requiredHearts))
                 continue;
@@ -342,7 +322,6 @@ public class MapHandler
     {
         internal static int OnGetCollectedHeartGems(Func<HeartGemDoor, int> orig, HeartGemDoor self)
         {
-            
             var areaSid = SaveData.Instance.CurrentSession_Safe.Area.SID;
             
             if (!LOBBY_SID_TO_INT_ID.TryGetValue(areaSid, out var lobbyNumber))
@@ -359,17 +338,8 @@ public class MapHandler
             }
             
             // Reach: SJ Lobbies with enabled heartside
-            var acquiredHeartsDict = new Dictionary<int, int>
-            {
-                { 1, SJArchipelagoModule.SaveData.BeginnerHearts },
-                { 2, SJArchipelagoModule.SaveData.IntermediateHearts },
-                { 3, SJArchipelagoModule.SaveData.AdvancedHearts },
-                { 4, SJArchipelagoModule.SaveData.ExpertHearts },
-                { 5, SJArchipelagoModule.SaveData.GrandmasterHearts }
-            };
-            var acquiredHearts = acquiredHeartsDict[lobbyNumber];
+            var acquiredHearts = AcquiredHearts[lobbyNumber];
             return acquiredHearts;
-            
         }
 
         internal static void OnHeartGateCtor(On.Celeste.HeartGemDoor.orig_ctor orig, HeartGemDoor self, EntityData data, Vector2 offset)

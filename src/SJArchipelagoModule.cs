@@ -44,6 +44,8 @@ public class SJArchipelagoModule : EverestModule
         DeathlessBerriesAlwaysMod.Load();
         StrawberryCounterAlwaysMod.Load();
         APJournal.Load();
+        // DeathlessLeniency.Load();
+        // TODO: ^^
     }
 
     public override void Unload()
@@ -56,5 +58,6 @@ public class SJArchipelagoModule : EverestModule
         DeathlessBerriesAlwaysMod.Unload();
         StrawberryCounterAlwaysMod.Unload();
         APJournal.Unload();
+        //DeathlessLeniency.Unload();
     }
 }

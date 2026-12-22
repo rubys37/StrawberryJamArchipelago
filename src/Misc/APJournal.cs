@@ -469,7 +469,7 @@ public class APJournal
                 return;
             }
 
-            var unlockedIcon = difficulty <= MapHandler.GetUnlockedDifficulty() ? "SJArchipelago/check" : "SJArchipelago/x";
+            var unlockedIcon = difficulty <= SJArchipelagoModule.SaveData.GetUnlockedDifficulty() ? "SJArchipelago/check" : "SJArchipelago/x";
             var levelSet = MapData.DifficultyToLevelSet[difficulty];
             var clearIcon = MTN.Journal.Has("CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet) ? "CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet : "heartgem0";
             table = new Table()

@@ -127,7 +127,7 @@ Here are the known problems that will get worked on if I am able to.
 ## Planned Features
 In no particular order
 * Interactable entities rendering differently if currently disabled.
-* Improving the text client (colors, up arrow recomplete, scrolling, additional customization).
+* Improving the text client (colors, up arrow recomplete, scrolling, copy-paste).
 * Improving the network manager (autoreconnect, roomID checks)
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Concurrent;
+using System.Threading;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
@@ -141,24 +142,19 @@ public static class APClient
         }
     }
 
-    public static LoginResult ConnectToAPServer(APConnData cdata)
+    public static LoginResult ConnectToAPServer(APConnData cdata, bool legacy)
     {
-        Logger.Log(LogLevel.Info, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
+        Logger.Log(LogLevel.Info, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}, Legacy {legacy}.");
         
         connData = cdata;
         APSession = ArchipelagoSessionFactory.CreateSession(cdata.Uri);
-        LoginResult loginResult = APSession.TryConnectAndLogin(APConnData.GAME, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
+        var game = legacy ? APConnData.OLD_GAME : APConnData.GAME;
+        LoginResult loginResult = APSession.TryConnectAndLogin(game, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
         
         if (!loginResult.Successful)
         {
-            Logger.Log(LogLevel.Info, "SJAP", $"Initial attempt failed. Retrying with old game name for backwards compatibility.");
-
-            // TODO: remove backwards compatibility on major release.
-            loginResult = APSession.TryConnectAndLogin(APConnData.OLD_GAME, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
-            if (!loginResult.Successful)
-            {
-                return loginResult;
-            }
+            Disconnect();
+            return loginResult;
         }
         
         Logger.Log(LogLevel.Info, "SJAP", $"Connected to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");

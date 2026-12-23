@@ -419,11 +419,15 @@ public class APChat {
             Logger.Info("SJAP", $"Command with args {args} ran.");
             switch (args[0].ToLowerInvariant()) {
                 case "/connect":
-                    CMDConnect(args);
+                    CMDConnect(args, false);
                     break;
                 
                 case "/c":
-                    CMDConnect(args);
+                    CMDConnect(args, false);
+                    break;
+                
+                case "/c-old":
+                    CMDConnect(args, true);
                     break;
                 
                 case "/disconnect":
@@ -500,7 +504,7 @@ public class APChat {
     }
 
     
-    private static void CMDConnect(string[] args)
+    private static void CMDConnect(string[] args, bool legacy)
     {
         APConnData conn;
         if (APClient.Connected)
@@ -543,9 +547,10 @@ public class APChat {
             } 
             conn = new APConnData(uri, slotName, password);
         }
-        if (!APClient.ConnectToAPServer(conn).Successful)
+        if (!APClient.ConnectToAPServer(conn, legacy).Successful)
         {
             Chat("APClient: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /changeport to change the saved port.");
+            Chat("APClient: If you are attempting to connect to an older multiworld, try running /c-old [url:port] [slotname] [password]");
             return;
         }
         return;

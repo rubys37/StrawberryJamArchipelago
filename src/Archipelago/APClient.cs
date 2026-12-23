@@ -185,7 +185,6 @@ public static class APClient
         SJArchipelagoModule.SaveData.Catsanity = (long) options["cat_sanity"];
         SJArchipelagoModule.SaveData.Silversanity = (long) options["silver_sanity"];
         SJArchipelagoModule.SaveData.Goldensanity = (long) options["golden_sanity"];
-        SJArchipelagoModule.SaveData.MapProgressionType = (long) options["map_progression"];
         SJArchipelagoModule.SaveData.CollectOnHeartsideComplete = (long) options["collect_on_heartside_complete"];
         SJArchipelagoModule.SaveData.UnrandomizedInteractables = ((JArray)slotData["unrandomized_interactables"]).ToObject<HashSet<long>>();
         SJArchipelagoModule.SaveData.MapSwapMappings = ((JObject)slotData["SID_placement_dict"]).ToObject<Dictionary<string, string>>();
@@ -193,6 +192,12 @@ public static class APClient
         SJArchipelagoModule.SaveData.AllowedMapSIDs = ((JArray)slotData["allowed_maps"]).ToObject<HashSet<string>>();
         SJArchipelagoModule.SaveData.RequiredHearts = ((JObject)slotData["heartside_heart_requirements"]).ToObject<Dictionary<long, long>>();
         SJArchipelagoModule.SaveData.EnabledDifficulties = ((JArray)slotData["enabled_difficulties"]).ToObject<List<long>>();
+        
+        // avoid running into backwards compatibility issues.
+        if (options.TryGetValue("map_progression", out var value))
+        {
+            SJArchipelagoModule.SaveData.MapProgressionType = (long)value;
+        }
         
         ResyncAll();
         On.Monocle.Engine.Update += OnEngineUpdate;

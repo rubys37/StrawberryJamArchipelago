@@ -89,7 +89,7 @@ public class MapData
     {
         get
         {
-            if (MainMap)
+            if (MainMap || Gym)
             {
                 return Difficulty <= SJArchipelagoModule.SaveData.GetUnlockedDifficulty();
             }

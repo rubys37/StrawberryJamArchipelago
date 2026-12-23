@@ -115,6 +115,7 @@ Here are the known problems that will get worked on if I am able to.
   * GM Gym rendering looks a little bad but honestly WHATEVER.
     * Blame SJ for making gm gym so big.
 * Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
+* Failing a connection can sometimes result in the client believing that you are connected. If this happens, run /disconnect BEFORE doing anything else happens to fix (hopefully will be fixed in 0.6.1).
 * If collect on heartside complete is set to true, itll collect even the golden berry for the heartside.
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).

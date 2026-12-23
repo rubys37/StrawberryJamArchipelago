@@ -143,7 +143,7 @@ public static class APClient
 
     public static LoginResult ConnectToAPServer(APConnData cdata)
     {
-        Logger.Log(LogLevel.Debug, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
+        Logger.Log(LogLevel.Info, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
         
         connData = cdata;
         APSession = ArchipelagoSessionFactory.CreateSession(cdata.Uri);
@@ -151,6 +151,8 @@ public static class APClient
         
         if (!loginResult.Successful)
         {
+            Logger.Log(LogLevel.Info, "SJAP", $"Initial attempt failed. Retrying with old game name for backwards compatibility.");
+
             // TODO: remove backwards compatibility on major release.
             loginResult = APSession.TryConnectAndLogin(APConnData.OLD_GAME, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
             if (!loginResult.Successful)
@@ -158,6 +160,7 @@ public static class APClient
                 return loginResult;
             }
         }
+        
         Logger.Log(LogLevel.Info, "SJAP", $"Connected to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
         
         APSession.Socket.ErrorReceived += APSession_ErrorReceived;

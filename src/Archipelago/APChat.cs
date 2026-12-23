@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Maps;
 using Celeste.Mod.UI;
@@ -16,8 +17,6 @@ namespace Celeste.Mod.SJArchipelago.Archipelago;
 // TO BE CLEAR: I DID NOT WRITE THE BASE OF THIS CODE
 // I adopted this from rhelmot's bingoclient. There are some (a lot of) modifications to make it a bit (much) more thorough.
 // https://github.com/rhelmot/CelesteBingoClient/blob/main/BingoClient/BingoChat.cs
-
-
 
 public class APChat {
     private static List<string> ChatMessages = new List<string>();
@@ -395,7 +394,6 @@ public class APChat {
             }
         }
         
-        
         MDraw.SpriteBatch.End();
     }
 
@@ -408,11 +406,16 @@ public class APChat {
         }
     }
     
-    
+    private const string PATTERN = "[^\\s\"]+|\"[^\"]*\"";
+    private static readonly char[] TRIM_CHARS = new char[]{'"'};
+
     private static void HandleChat(string msg)
     {
-        if (msg.Length != 0 && msg[0] == '/') {
-            var args = msg.Split(' ');
+        if (msg.Length != 0 && msg[0] == '/')
+        {
+            var regex = new Regex(PATTERN);
+            var matches = regex.Matches(msg);
+            var args = matches.Select(match => match.Value.Trim(TRIM_CHARS)).ToArray();
             Logger.Info("SJAP", $"Command with args {args} ran.");
             switch (args[0].ToLowerInvariant()) {
                 case "/connect":
@@ -446,6 +449,7 @@ public class APChat {
                 case "/resync":
                     // i hope we dont need this but we do command
                     APClient.ResyncAll();
+                    Chat("APClient: Resync Successful. Reload the area to ensure the resyncing is complete.");
                     break;
                 
                 case "/clear":

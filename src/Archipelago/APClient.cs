@@ -240,6 +240,7 @@ public static class APClient
             return false;
         }
         Task.Run(APSession.Socket.DisconnectAsync);
+        On.Monocle.Engine.Update -= OnEngineUpdate;
         return true;
     }
 
@@ -327,8 +328,6 @@ public static class APClient
 
     private static void ResyncItems()
     {
-        var items = APSession.Items.AllItemsReceived;
-        
         // since this is a full resync done on connection, we overwrite the items save data.
         SJArchipelagoModule.SaveData.BeginnerHearts = 0;
         SJArchipelagoModule.SaveData.IntermediateHearts = 0;
@@ -339,10 +338,17 @@ public static class APClient
         SJArchipelagoModule.SaveData.Strawberries = 0;
         SJArchipelagoModule.SaveData.UnlockedInteractables.Clear();
         SJArchipelagoModule.SaveData.UnlockedMapSIDs.Clear();
+        
+        // we can apply every item, then empty the item queue.
+        var items = APSession.Items.AllItemsReceived;
         foreach (var item in items)
         {
-            var itemId = item.ItemId;
-            ApplyItem(itemId);
+            ApplyItem(item.ItemId);
+        }
+
+        while (APSession.Items.PeekItem() != null)
+        {
+            APSession.Items.DequeueItem();
         }
 
         connData.CurrentItemIndex = APSession.Items.Index;

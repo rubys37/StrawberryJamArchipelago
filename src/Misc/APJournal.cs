@@ -334,8 +334,14 @@ public class APJournal
                 currentPage = new APMapJournalPage(journal, difficulty);
                 pages.Add(currentPage);
                 var difficultyMapDatas = MapHandler.MapData.Values.
-                    Where(value => value.Difficulty == difficulty);
-                AddMapRows(currentPage, difficultyMapDatas.ToList());
+                    Where(value => value.Difficulty == difficulty).ToList();
+                
+                // check for prologue
+                if (difficulty == SJArchipelagoModule.SaveData.EnabledDifficulties.First())
+                {
+                    difficultyMapDatas = difficultyMapDatas.Prepend(MapHandler.MapData["StrawberryJam2021/0-Lobbies/0-Prologue"]).ToList();
+                }
+                AddMapRows(currentPage, difficultyMapDatas);
             }
             return pages;
         }
@@ -361,7 +367,8 @@ public class APJournal
 
                 if (!(mapData.MainMap || 
                     (mapData.Gym && SJArchipelagoModule.Settings.Journal.AddGymsToDifficultyJournal) ||
-                    (mapData.Heartside && SJArchipelagoModule.Settings.Journal.AddHeartsidesToDifficultyJournal)))
+                    (mapData.Heartside && SJArchipelagoModule.Settings.Journal.AddHeartsidesToDifficultyJournal) ||
+                    mapData.Difficulty == 0))
                 {
                     continue;
                 }

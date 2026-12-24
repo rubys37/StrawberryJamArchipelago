@@ -275,6 +275,7 @@ public static class APClient
         }
         SocketWarningsAlreadyShown.Add(msg);
         APChat.Chat($"APClient: The APServer encountered an error: {msg}");
+        APChat.Chat("Use /c to attempt to reconnect.");
         Logger.Log(
             LogLevel.Warn, 
             "SJAP", 

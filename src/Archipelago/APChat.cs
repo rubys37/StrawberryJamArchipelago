@@ -728,7 +728,10 @@ public class APChat {
         argsMapName.RemoveAt(0);
         var mapName = string.Join(" ", argsMapName).Trim();
         Logger.Debug("SJAP", $"/Find: Resolved Map Name {mapName}");
-        if (!MapHandler.MapNametoSID.TryGetValue(mapName, out var mapSID))
+        var mapNameSID = MapHandler.MapNametoSID.FirstOrDefault(kv => kv.Key.Equals(mapName, StringComparison.InvariantCultureIgnoreCase));
+        mapName = mapNameSID.Key;
+        var mapSID = mapNameSID.Value;
+        if (string.IsNullOrEmpty(mapSID))
         {
             Chat($"APClient: /Find Failed. Could not find map name {mapName}.");
             return;

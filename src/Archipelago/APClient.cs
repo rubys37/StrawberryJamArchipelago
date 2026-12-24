@@ -436,4 +436,24 @@ public static class APClient
         }
         APSession.SetGoalAchieved();
     }
+
+    public static List<long> GetFindingHintedPriorityLocations()
+    {
+        if (!Connected)
+        {
+            return new List<long>();
+        }
+        var hints = APSession.Hints.GetHints();
+        var locationIDs = new List<long>();
+        foreach (var hint in hints)
+        {
+            if (hint.FindingPlayer != Slot || hint.Status != HintStatus.Priority)
+            {
+                continue;
+            }
+            locationIDs.Add(hint.LocationId);
+        }
+
+        return locationIDs;
+    }
 }

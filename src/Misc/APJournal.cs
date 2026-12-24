@@ -3,10 +3,13 @@ using Monocle;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Archipelago.MultiClient.Net.Models;
 using Celeste.Mod.CollabUtils2.UI;
+using Celeste.Mod.SJArchipelago.Archipelago;
 using Celeste.Mod.SJArchipelago.Locations;
 using Celeste.Mod.SJArchipelago.Maps;
 using MonoMod;
+using Color = Microsoft.Xna.Framework.Color;
 
 // using ModInteropImportGenerator;
 
@@ -39,6 +42,7 @@ public static class CU2JournalImports
 public class APJournal
 {
     private const string MODDED_COLLAB_ID = "StrawberryJam2021";
+    private static List<long> HintedLocations;
 
     public static void Load()
     {
@@ -49,6 +53,17 @@ public class APJournal
     public static void Unload()
     {
         CU2JournalImports.RemoveJournalEditor(MODDED_COLLAB_ID);
+    }
+
+    private static bool IsHinted(LocationData locationData)
+    {
+        var hinted = false;
+        if (HintedLocations.Contains(locationData.APWorldID))
+        {
+            hinted = true;
+        }
+
+        return hinted;
     }
 
     private static void RecreateJournal(OuiJournal journal, string levelSet, bool showOnlyDiscovered)
@@ -62,7 +77,8 @@ public class APJournal
         {
             return;
         }
-        
+
+        HintedLocations = APClient.GetFindingHintedPriorityLocations();
         journal.Pages.Clear();
         journal.Pages.Add(new APCoverJournalPage(journal));
         journal.Pages.AddRange(APMapJournalPage.GenerateMapPages(journal, levelSet, showOnlyDiscovered));
@@ -109,8 +125,8 @@ public class APJournal
         private Table table;
         
         // sue me
-        private static void AddCellFromStatus(Row row, LocationStatus status, float width, string icon) => 
-            APMapJournalPage.AddMapCellFromStatus(row, status, width, icon);
+        private static void AddCellFromStatus(Row row, LocationStatus status, float width, string icon, bool hinted) => 
+            APMapJournalPage.AddMapCellFromLData(row, status, width, icon, hinted);
         
         public APMiscJournalPage(OuiJournal journal, Table pTable) : base(journal) 
         {
@@ -243,8 +259,9 @@ public class APJournal
                 var currentLocation = leftLocationsList.ElementAtOrDefault(j);
                 if (currentLocation != null)
                 {
+                    var hinted = IsHinted(currentLocation);
                     row.Add(new TextCell(currentLocation.Name, new Vector2(1f, 0.5f), subfontSize, Color.Black * 0.6f, COL_LOCATION_WIDTH));
-                    AddCellFromStatus(row, currentLocation.Status, COL_STATUS_WIDTH,icon);
+                    AddCellFromStatus(row, currentLocation.Status, COL_STATUS_WIDTH, icon, hinted);
                 }
                 else
                 {
@@ -257,7 +274,8 @@ public class APJournal
                 if (currentLocation != null)
                 {
                     row.Add(new TextCell(currentLocation.Name, new Vector2(1f, 0.5f), 0.5f, Color.Black * 0.6f, COL_LOCATION_WIDTH));
-                    AddCellFromStatus(row, currentLocation.Status, COL_STATUS_WIDTH,icon);
+                    var hinted = IsHinted(currentLocation);
+                    AddCellFromStatus(row, currentLocation.Status, COL_STATUS_WIDTH,icon, hinted);
                 }
                 else
                 {
@@ -377,26 +395,31 @@ public class APJournal
                     // i dont really know how this would be true.
                     continue;
                 }
-                
+
+                var hintedClear = IsHinted(clearLocation);
                 var heartTexture = MTN.Journal.Has("CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet) ? "CollabUtils2Hearts/" + MODDED_COLLAB_ID + "/" + levelSet : "heartgem0";
-                AddMapCellFromStatus(row, clearLocation.Status, COL_CLEAR_WIDTH, heartTexture);
+                AddMapCellFromLData(row, clearLocation.Status, COL_CLEAR_WIDTH, heartTexture, hintedClear);
                 
                 
                 // SECTION 2: STRAWBERRY HANDLING
                 var berryLocationList = locations.Where(value => value.Berry).ToList();
                 
                 var berryStatus = new LocationStatus[5];
+                var berryHintStatus = new bool[5];
                 foreach (var berryLocation in berryLocationList)
                 {
                     if (berryLocation.BerryNumber != -1)
                     {
                         berryStatus[berryLocation.BerryNumber - 1] = berryLocation.Status;
+                        berryHintStatus[berryLocation.BerryNumber - 1] = IsHinted(berryLocation);;
                     }
                 }
 
-                foreach (var status in berryStatus)
+                for (int i = 0; i < 5; i++)
                 {
-                    AddMapCellFromStatus(row, status, COL_BERRY_WIDTH, "strawberry");
+                    var status = berryStatus[i];
+                    var hintedBerry = berryHintStatus[i];
+                    AddMapCellFromLData(row, status, COL_BERRY_WIDTH, "strawberry", hintedBerry);
                 }
                 
                 
@@ -406,8 +429,13 @@ public class APJournal
                     var deathlessBerryLocation = locations.FirstOrDefault(value => value.Silver > 0 || value.Golden > 0);
                     if (deathlessBerryLocation != null)
                     {
+                        var hintedSilver = false;
+                        if (HintedLocations.Contains(deathlessBerryLocation.APWorldID))
+                        {
+                            hintedSilver = true;
+                        }
                         var icon = deathlessBerryLocation.Silver > 0 ? "CollabUtils2/silver_strawberry" : "CollabUtil2/golden_strawberry";
-                        AddMapCellFromStatus(row, deathlessBerryLocation.Status, COL_SILVER_WIDTH, icon);
+                        AddMapCellFromLData(row, deathlessBerryLocation.Status, COL_SILVER_WIDTH, icon, hintedSilver);
                     }
                     else
                     {
@@ -421,6 +449,7 @@ public class APJournal
                 {
                     var catLocationList = locations.Where(value => value.Cat > 0);
                     LocationStatus? catLocationStatus = null;
+                    var hintedCat = false;
                     foreach (var catLocation in catLocationList)
                     {
                         // i don't know what i'm doing with my sad pathetic life
@@ -428,6 +457,10 @@ public class APJournal
                         // in logic has the highest priority
                         if ((catLocationStatus is LocationStatus.OutOfLogic or LocationStatus.Checked or null) && catLocation.Status is LocationStatus.InLogic)
                         {
+                            if (HintedLocations.Contains(catLocation.APWorldID))
+                            {
+                                hintedCat = true;
+                            }
                             catLocationStatus = LocationStatus.InLogic;
                             continue;
                         }
@@ -445,13 +478,13 @@ public class APJournal
                             continue;
                         }
                     }
-                    AddMapCellFromStatus(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH, "SJArchipelago/cat");
+                    AddMapCellFromLData(row, catLocationStatus ?? LocationStatus.Unavailable, COL_CAT_WIDTH, "SJArchipelago/cat", hintedCat);
                     
                 }
             }
         }
 
-        public static void AddMapCellFromStatus(Row row, LocationStatus status, float width, string icon="SJArchipelago/dot_green")
+        public static void AddMapCellFromLData(Row row, LocationStatus status, float width, string icon = "SJArchipelago/dot_green", bool hinted = false)
         {
             switch (status)
             {
@@ -463,6 +496,10 @@ public class APJournal
                     if (!SJArchipelagoModule.Settings.Journal.ShowInLogicLocationsAsYellow)
                     {
                         inLogicIcon = "dot";
+                    }
+                    else if (hinted && SJArchipelagoModule.Settings.Journal.ShowHintedInLogicLocationsAsBlue)
+                    {
+                        inLogicIcon = "SJArchipelago/dot_blue";
                     }
                     row.Add(new IconCell(inLogicIcon, width));
                     break;

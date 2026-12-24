@@ -4,10 +4,17 @@ namespace Celeste.Mod.SJArchipelago;
 
 public class SJArchipelagoModuleSettings : EverestModuleSettings
 {
-    [SettingSubText("SJArchipelago_ModSettings_Bool_AddGymsToDifficultyJournal")]
-    public bool AddGymsToDifficultyJournal { get; set; } = true;
-    [SettingSubText("SJArchipelago_ModSettings_Bool_AddHeartsidesToDifficultyJournal")]
-    public bool AddHeartsidesToDifficultyJournal { get; set; } = true;
+    [SettingSubMenu]
+    public class JournalMenu
+    {
+        public bool ShowInLogicLocationsAsYellow { get; set; } = true;
+        [SettingSubText("SJArchipelago_ModSettings_Bool_AddGymsToDifficultyJournal")]
+        public bool AddGymsToDifficultyJournal { get; set; } = true;
+        [SettingSubText("SJArchipelago_ModSettings_Bool_AddHeartsidesToDifficultyJournal")]
+        public bool AddHeartsidesToDifficultyJournal { get; set; } = true;
+    }
+
+    public JournalMenu Journal { get; set; } = new();
     
     [SettingSubMenu]
     public class ChatUIMenu

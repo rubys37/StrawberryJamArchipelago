@@ -6,6 +6,7 @@ using System.Linq;
 using Celeste.Mod.CollabUtils2.UI;
 using Celeste.Mod.SJArchipelago.Locations;
 using Celeste.Mod.SJArchipelago.Maps;
+using MonoMod;
 
 // using ModInteropImportGenerator;
 
@@ -62,9 +63,8 @@ public class APJournal
             return;
         }
         
-        var cover = journal.Pages[0];
         journal.Pages.Clear();
-        journal.Pages.Add(cover);
+        journal.Pages.Add(new APCoverJournalPage(journal));
         journal.Pages.AddRange(APMapJournalPage.GenerateMapPages(journal, levelSet, showOnlyDiscovered));
         if (SJArchipelagoModule.SaveData.Catsanity > 0)
         {
@@ -74,6 +74,30 @@ public class APJournal
         if (SJArchipelagoModule.SaveData.Gymsanity > 0)
         {
             journal.Pages.AddRange(APMiscJournalPage.GenerateGymPages(journal));
+        }
+        
+        // call this, or else collab utils doesnt call it and i would like this to be rendered when the journal opens.
+        journal.Pages[0].Redraw(journal.CurrentPageBuffer);
+    }
+
+    public class APCoverJournalPage(OuiJournal journal) : OuiJournalCover(journal)
+    {
+        [MonoModLinkTo("Celeste.OuiJournalPage", "System.Void Redraw(Monocle.VirtualRenderTarget)")]
+        private void BaseRedraw(VirtualRenderTarget buffer)
+        {
+            // this essentially skips the normal journal cover page loading
+            // this stops the text from rendering on the cover page.
+            base.Redraw(buffer);
+        }
+        
+        public override void Redraw(VirtualRenderTarget buffer)
+        {
+            BaseRedraw(buffer);
+
+            var logo = new MTexture(VirtualContent.CreateTexture("Graphics/Atlases/Textures/SJArchipelago/sj_archie_logo_fancy"));
+            Draw.SpriteBatch.Begin();
+            logo.DrawCentered(new Vector2(805f, 470f), Color.White, 1f, 0.005f);
+            Draw.SpriteBatch.End();
         }
     }
 
@@ -318,8 +342,8 @@ public class APJournal
                 }
 
                 if (!(mapData.MainMap || 
-                    (mapData.Gym && SJArchipelagoModule.Settings.AddGymsToDifficultyJournal) ||
-                    (mapData.Heartside && SJArchipelagoModule.Settings.AddHeartsidesToDifficultyJournal)))
+                    (mapData.Gym && SJArchipelagoModule.Settings.Journal.AddGymsToDifficultyJournal) ||
+                    (mapData.Heartside && SJArchipelagoModule.Settings.Journal.AddHeartsidesToDifficultyJournal)))
                 {
                     continue;
                 }
@@ -435,7 +459,12 @@ public class APJournal
                     row.Add(new IconCell("dot"));
                     break;
                 case LocationStatus.InLogic:
-                    row.Add(new IconCell("SJArchipelago/dot_orange", width));
+                    var inLogicIcon = "SJArchipelago/dot_orange";
+                    if (!SJArchipelagoModule.Settings.Journal.ShowInLogicLocationsAsYellow)
+                    {
+                        inLogicIcon = "dot";
+                    }
+                    row.Add(new IconCell(inLogicIcon, width));
                     break;
                 case LocationStatus.Checked:
                     row.Add(new IconCell(icon, width));

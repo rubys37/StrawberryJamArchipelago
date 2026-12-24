@@ -43,7 +43,7 @@ Your mods folder is in your steam install. by default, it is located at:\
 * There are 2 ways to download the alternate version.
   * You can download it the same way you download normal strawberry jam: by pressing the download button next to SJ in everest and selecting the release: "strawberryjammappack_cured.zip", as well as "strawberryjamaudiob_cured.zip". 
   * You can also download it by launching SJ Archipelago and selecting "install missing dependencies" when the mod fails to load.
-4. If you have the original version of Strawberry Jam downloaded, make sure that is disabled.
+4. If you have the original version of Strawberry Jam downloaded, make sure that is disabled when launching.
 
 
 ## Generation
@@ -84,9 +84,14 @@ This archipelago features an in-game text client. You can open this by using the
 
 ## Tracking
 There are 2 ways to track locations that are in logic/collected.
-1. The Journal - The journal will highlight locations that are in logic as yellow, assuming you can reach the map.
+1. The Journal - The journal shows every available location in your multiworld. It will highlight locations that are in logic as yellow (This will be a setting in future updates).
 2. Universal Tracker - This implementation features universal tracker support!
-It even supports tracking without a YAML, so your YAML does not even need to be in your players folder for tracker to work! It will successfully track through entrance randomization.
+It even supports tracking without a YAML (YAML-Less), so your YAML does not even need to be in your players folder for tracker to work! It will successfully track through entrance randomization.
+
+
+## In Game Settings
+* ChatUI has many settings including fontsize, fade time, chat width, and text alignment.
+* There are 2 settings to add heartsides/gyms to the difficulty section of the journal.
 
 
 ## APWorld
@@ -101,7 +106,7 @@ Most options are explained in detail in the options creator, but I will explain 
 * "Exclude Maps" lets you exclude maps that you don't want to play from having location checks.
 * "Map Progression" is explained in the progression section near the top of this page.
 * "Vanilla Items Starting Percentage" lets you select a certain percentage of vanilla entities that you would like to start with. 100% starts you with all vanilla items unlocked. This setting was added to make sphere 1 more open if the player wishes. I highly advise that if you are playing in a larger multiworld, to set this setting at least above 50%, maybe higher.
-* "Collect On Heartside Complete" collects all items in the lobby when completing that lobby's heartside.
+* "Collect On Heartside Complete" completes all locations in the lobby when completing that lobby's heartside.
 * "Randomize Required Hearts" being set to off sets the lobby's hearts at the lobby's map clears. If map randomization is on, then the maps that connect to beginner lobby have beginner hearts, for example.
 * "Catsanity", "Silversanity", and "Goldensanity" let you specify which difficulty of cats/silvers/goldens you want to include.
 
@@ -115,7 +120,6 @@ Here are the known problems that will get worked on if I am able to.
   * GM Gym rendering looks a little bad but honestly WHATEVER.
     * Blame SJ for making gm gym so big.
 * Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
-* Failing a connection can sometimes result in the client believing that you are connected. If this happens, run /disconnect BEFORE doing anything else happens to fix (hopefully will be fixed in 0.6.1).
 * If collect on heartside complete is set to true, itll collect even the golden berry for the heartside.
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).

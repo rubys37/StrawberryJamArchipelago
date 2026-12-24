@@ -684,7 +684,7 @@ public class APChat {
         var conn = APConnData.FromJson(SJArchipelagoModule.SaveData.ConnectionData);
         var uriParts = conn.Uri.Split(":");
         var url = uriParts[0];
-        if (!int.TryParse(args[1], out var port) || port > short.MaxValue || port < 0)
+        if (!int.TryParse(args[1], out var port) || port > ushort.MaxValue || port < 0)
         {
             Chat("APClient: ChangePort Failed: The port you entered is not a valid port.");
             return;

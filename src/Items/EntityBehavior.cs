@@ -56,10 +56,12 @@ public class EntityBehavior
     // loop blocks are private and i need a reference to its type to get methodinfo for hooks
     // this is why this exists.
     public static Assembly SJAssembly;
+    public static Assembly CanyonAssembly;
 
     public static void Load()
     {
         SJAssembly = typeof(StrawberryJam2021Module).Assembly;
+        CanyonAssembly = typeof(CanyonHelper.CanyonModule).Assembly;
         ModEntityCollision.Load();
         ModEntityUpdate.Load();
     }
@@ -453,6 +455,7 @@ public static class ModEntityUpdate
 {
     private static List<Hook> CustomHooks = new();
     internal static Type SJLoopBlock;
+    internal static Type CanyonHelperToggleSwapBlock;
     
     private static bool HaveInteractable(Item item) => EntityBehavior.HaveInteractable(item);
     
@@ -493,13 +496,14 @@ public static class ModEntityUpdate
     {
         // belos taught me that to be great, we have to make sacrifices
         SJLoopBlock = EntityBehavior.SJAssembly.GetType("Celeste.Mod.StrawberryJam2021.Entities.LoopBlock");
+        CanyonHelperToggleSwapBlock = EntityBehavior.CanyonAssembly.GetType("Celeste.Mod.CanyonHelper.ToggleSwapBlock");
         CustomHooks.Add(new Hook(SJLoopBlock.GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.NonPublic), ModCerealBlock.OnDashed));
         CustomHooks.Add(new Hook(SJLoopBlock.GetMethod("Update", BindingFlags.Instance | BindingFlags.Public), ModCerealBlock.Update));
-        
+        CustomHooks.Add(new Hook(CanyonHelperToggleSwapBlock.GetMethod("OnPlayerDashed", BindingFlags.Instance | BindingFlags.NonPublic), ModChToggleSwapBlock.OnPlayerDashed));
         CustomHooks.Add(new Hook(typeof(DashZipMover).GetMethod("Sequence", BindingFlags.Instance | BindingFlags.NonPublic), ModDashTrafficBlock.Sequence));
         CustomHooks.Add(new Hook(typeof(CassetteSwapBlock).GetMethod("OnDash", BindingFlags.Instance | BindingFlags.NonPublic), ModCassetteSwapBlock.OnDash));
         CustomHooks.Add(new Hook(typeof(ToggleSwapBlock).GetMethod("OnPlayerDashed", BindingFlags.Instance | BindingFlags.NonPublic), ModSJToggleSwapBlock.OnPlayerDashed));
-        CustomHooks.Add(new Hook(typeof(FrostHelper.ToggleSwapBlock).GetMethod("OnDash", BindingFlags.Instance | BindingFlags.NonPublic), ModFHToggleSwapBlock.OnDash));
+        CustomHooks.Add(new Hook(typeof(FrostHelper.ToggleSwapBlock).GetMethod("OnDash", BindingFlags.Instance | BindingFlags.NonPublic), ModFhToggleSwapBlock.OnDash));
         CustomHooks.Add(new Hook(typeof(ConnectedMoveBlock).GetMethod("MoveCheck", BindingFlags.Instance | BindingFlags.NonPublic), ModConnectedMoveBlock.MoveCheck));
         CustomHooks.Add(new Hook(typeof(VitMoveBlock).GetMethod("MoveCheck", BindingFlags.Instance | BindingFlags.NonPublic), ModVitMoveBlock.MoveCheck));
         CustomHooks.Add(new Hook(typeof(NonReturnCrushBlock).GetMethod("OnDashed", BindingFlags.Instance | BindingFlags.Public), ModNonReturnKevin.OnDashed));
@@ -919,7 +923,7 @@ public static class ModEntityUpdate
         }
     }
 
-    private static class ModFHToggleSwapBlock
+    private static class ModFhToggleSwapBlock
     {
         internal static void OnDash(Action<FrostHelper.ToggleSwapBlock, Vector2> orig,
             FrostHelper.ToggleSwapBlock self, Vector2 v)
@@ -935,6 +939,17 @@ public static class ModEntityUpdate
     {
         internal static void OnPlayerDashed(Action<ToggleSwapBlock, Vector2> orig,
             ToggleSwapBlock self, Vector2 v)
+        {
+            if (HaveInteractable(Item.SwapBlocks))
+            {
+                orig(self, v);
+            }
+        }
+    }
+
+    private static class ModChToggleSwapBlock
+    {
+        internal static void OnPlayerDashed(Action<Solid, Vector2> orig, Solid self, Vector2 v)
         {
             if (HaveInteractable(Item.SwapBlocks))
             {

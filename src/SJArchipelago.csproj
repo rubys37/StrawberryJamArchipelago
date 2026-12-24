@@ -38,6 +38,7 @@
         <Reference Include="../lib/mods/BGswitch.dll" />
         <Reference Include="../lib/mods/BounceHelper.dll" />
         <Reference Include="../lib/mods/BrokemiaHelper.dll" />
+        <Reference Include="../lib/mods/CanyonHelper.dll" />
         <Reference Include="../lib/mods/CavernHelper.dll" />
         <Reference Include="../lib/mods/CherryHelper.dll" />
         <Reference Include="../lib/mods/CollabUtils2.dll" />

@@ -115,17 +115,17 @@ Most options are explained in detail in the options creator, but I will explain 
 This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!\
 Here are the known problems that will get worked on if I am able to.
 * Journal:
-  * Beginner Lobby Heartside Cat may display as in logic when it is not in logic on the journal.
+  * Beginner Lobby Heartside Cat may display as in logic in the journal when it is not in logic.
+    * You do not need to debug early to the heartside cat, as the APWorld does not consider it in logic, even if the journal does.
   * The journal may have logic errors.
   * GM Gym rendering looks a little bad but honestly WHATEVER.
     * Blame SJ for making gm gym so big.
-* Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
-* If collect on heartside complete is set to true, itll collect even the golden berry for the heartside.
+* The crab lobby cat may have issues when trying to unlock the block that the cat is behind. If this happens, use the debug map to teleport in.
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
+* If collect on heartside complete is set to true, itll collect even the golden berry for the heartside.
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
-* The crab lobby cat may have issues when trying to unlock the block that the cat is behind. If this happens, use the debug map to teleport in.
-
+* Speedrun Tool savestates may cause crashes, especially when interacting with anything requiring network interaction. Usually, it is fine.
 
 
 ## Planned Features

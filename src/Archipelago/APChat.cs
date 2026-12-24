@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Archipelago.MultiClient.Net;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Maps;
 using Celeste.Mod.UI;
@@ -32,6 +34,8 @@ public class APChat {
     private static float UnderscoreCounter;
     private static bool InhibitOne;
     private static int ConsumeEscape = 0;
+
+    private static bool AwaitingInput = false;
 
     public static void Load()
     {
@@ -148,17 +152,42 @@ public class APChat {
 
         Underscore = false;
         UnderscoreCounter = 0f;
-        if (ch == '\r' || ch == '\n') {
-            if (Buffer != "") {
-                HandleChat(Buffer);
-                Buffer = "";
+        switch (ch)
+        {
+            case '\r':
+            case '\n':
+            {
+                if (Buffer == "") return;
+                if (AwaitingInput)
+                {
+                    AwaitingInput = false;
+                }
+                else
+                {
+                    HandleChat(Buffer);
+                    Buffer = "";
+                }
+
+                break;
             }
-        } else if (ch == '\b') {
-            if (Buffer.Length > 0) {
-                Buffer = Buffer.Substring(0, Buffer.Length - 1);
+            case '\b':
+            {
+                if (Buffer.Length > 0) 
+                {
+                    Buffer = Buffer.Substring(0, Buffer.Length - 1);
+                }
+
+                break;
             }
-        } else if (!char.IsControl(ch)) {
-            Buffer += ch;
+            default:
+            {
+                if (!char.IsControl(ch)) 
+                {
+                    Buffer += ch;
+                }
+
+                break;
+            }
         }
     }
     
@@ -396,7 +425,6 @@ public class APChat {
         
         MDraw.SpriteBatch.End();
     }
-
     
     public static void Chat(string text) {
         lock (ChatMessages) {
@@ -404,6 +432,62 @@ public class APChat {
             ChatMessages.Add(text);
             ChatTimers.Add(0f);
         }
+    }
+
+
+    private static string CreateLineOf(string lineStr)
+    {
+        var maxWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
+        var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
+        var line = "";
+        while (ActiveFont.Measure(line).X * scale <= maxWidth)
+        {
+            line += lineStr;
+        }
+
+        line = line.Substring(lineStr.Length + 1);
+        return line;
+    }
+    
+    private static readonly List<string> AFFIRMATIVE_ANSWERS = new List<string> { "yes", "Yes", "y", "Y", "\"yes\"", "\"Yes\"" };
+    public static IEnumerator WarnRoomIDConflict(LoginResult loginResult, string roomID)
+    {
+
+        Chat(CreateLineOf("=") +
+            "APServer: WARNING: The saved Room ID conflicts with the server Room ID. " +
+             "This could mean that you are trying to connect to a different room than the one you connected previously connected to on this save file. " +
+             "Are you sure you want to connect? Type \"yes\" if you are certain. Type anything else if you are unsure (aborts the connection).");
+        AwaitingInput = true;
+        var initialSaveSlot = SaveData.LoadedModSaveDataIndex;
+        while (AwaitingInput)
+        {
+            if (initialSaveSlot != SaveData.LoadedModSaveDataIndex)
+            {
+                Logger.Warn("SJAP", "This user tried to change the connection while actively connecting. Aborting the connection.");
+                Chat("APClient: WARNING: Detected a change in save data. Aborting the connection.");
+                APClient.Disconnect();
+                AwaitingInput = false;
+                yield break;
+            }
+
+            yield return null;
+        }
+
+        var decision = Buffer;
+        Buffer = "";
+        if (AFFIRMATIVE_ANSWERS.Contains(decision))
+        {
+            Logger.Info("SJAP", "User indicated that they want to continue the connection. Attempting to continue the connection.");
+            Chat("APClient: Completing Connection.");
+            APClient.SetupSession((LoginSuccessful)loginResult, roomID);
+        }
+        else
+        {
+            Logger.Info("SJAP", "User indicated that they want to abort the connection. Will not continue.");
+            Chat("APClient: Connection Aborted");
+            APClient.Disconnect();
+        }
+        
     }
     
     private const string PATTERN = "[^\\s\"]+|\"[^\"]*\"";
@@ -452,8 +536,12 @@ public class APChat {
                 
                 case "/resync":
                     // i hope we dont need this but we do command
-                    APClient.ResyncAll();
-                    Chat("APClient: Resync Successful. Reload the area to ensure the resyncing is complete.");
+                    if (APClient.ResyncAll())
+                    {
+                        Chat("APClient: Resync Successful. Reload the area to ensure the resyncing is complete.");
+                        break;
+                    }
+                    Chat("APClient: Resync Unsuccessful. You probably exited the save that you were playing.");
                     break;
                 
                 case "/clear":
@@ -463,6 +551,10 @@ public class APChat {
                         ChatMessages.Clear();
                         ChatTimers.Clear();
                     }
+                    break;
+                
+                case "/help":
+                    Chat("APClient: Valid commands are: /connect (/c, /c-old), /disconnect (/dc), /changeport, /find, /status, /resync, /clear, /help.");
                     break;
 
 #if DEBUG                
@@ -488,7 +580,7 @@ public class APChat {
 #endif
 
                 default:
-                    Chat("APClient: Bad command. Valid commands are: /connect (/c), /disconnect (/dc), /changeport, /find, /status, /resync, /clear.");
+                    Chat("APClient: Bad command. Valid commands are: /connect (/c, /c-old), /disconnect (/dc), /changeport, /find, /status, /resync, /clear, /help.");
                     break;
             }
         } else {
@@ -550,7 +642,7 @@ public class APChat {
         if (!APClient.ConnectToAPServer(conn, legacy).Successful)
         {
             Chat("APClient: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /changeport to change the saved port.");
-            Chat("APClient: If you are attempting to connect to an older multiworld, try running /c-old [url:port] [slotname] [password]");
+            Chat("APClient: If you are attempting to connect to an older multiworld (pre v0.6.0), try running /c-old [url:port] [slotname] [password]");
             return;
         }
         return;

@@ -156,18 +156,32 @@ public static class APClient
             Disconnect();
             return loginResult;
         }
+        Logger.Log(LogLevel.Info, "SJAP", $"Created connection to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
+
+        // this is either null if the saved connection data is null, or it is the old room seed of the old connected slot.
+        var savedRoomID = connData.RoomId;
+        var remoteRoomID = APSession.RoomState.Seed;
+        if (savedRoomID != null &&
+            remoteRoomID != null &&
+            (savedRoomID != remoteRoomID))
+        {
+            // the saved seed does not match the current room seed. warn the user.
+            Logger.Warn("SJAP", $"CONFLICT detected in saved room ID {savedRoomID} and remote room ID {remoteRoomID}. Warning the user.");
+            Engine.Scene.Add(new Entity{new Coroutine(APChat.WarnRoomIDConflict(loginResult, remoteRoomID))});
+            return loginResult;
+            // note that the above coroutine runs SetupSession if the user wants to connect.
+        }
         
-        Logger.Log(LogLevel.Info, "SJAP", $"Connected to APServer with connection data {cdata.Uri}, {cdata.SlotName}.");
-        
-        APSession.Socket.ErrorReceived += APSession_ErrorReceived;
-        APSession.Socket.SocketClosed += OnDisconnect;
-        APSession.MessageLog.OnMessageReceived += OnMessageReceivedFromAP;
         SetupSession((LoginSuccessful)loginResult, APSession.RoomState.Seed);
         return loginResult;
     }
 
-    private static void SetupSession(LoginSuccessful loginResult, string roomId)
+    public static void SetupSession(LoginSuccessful loginResult, string roomId)
     {
+        APSession.Socket.ErrorReceived += APSession_ErrorReceived;
+        APSession.Socket.SocketClosed += OnDisconnect;
+        APSession.MessageLog.OnMessageReceived += OnMessageReceivedFromAP;
+        
         var slotData = loginResult.SlotData;
         
         connData.SetupSessionData(slotData, roomId, APSession.Items.Index);
@@ -278,16 +292,17 @@ public static class APClient
         APSession.Say(msg);
     }
 
-    public static void ResyncAll()
+    public static bool ResyncAll()
     {
         if (!Connected)
         {
-            return;
+            return false;
         }
         ResyncItems();
         ResyncLocations();
         MapHandler.MapUnlockHandler();
         MapHandler.HeartsideUnlockHandler();
+        return true;
     }
 
     private static void ResyncLocations()

@@ -262,11 +262,10 @@ public static class APClient
 
     private static void OnMessageReceivedFromAP(LogMessage msg)
     {
-        APChat.Chat(msg.ToString());
+        APChat.ChatFromAPMessage(msg);
     }
 
     private static HashSet<string> SocketWarningsAlreadyShown = new();
-    
     private static void APSession_ErrorReceived(Exception e, string msg)
     {
         if (SocketWarningsAlreadyShown.Contains(msg))
@@ -274,8 +273,8 @@ public static class APClient
             return;
         }
         SocketWarningsAlreadyShown.Add(msg);
-        APChat.Chat($"APClient: The APServer encountered an error: {msg}");
-        APChat.Chat("Use /c to attempt to reconnect.");
+        var displayMsg = string.Format(Dialog.Get("SJArchipelago_Chat_APServer_APServerError"), msg);
+        APChat.ChatAnnotated(displayMsg);
         Logger.Log(
             LogLevel.Warn, 
             "SJAP", 

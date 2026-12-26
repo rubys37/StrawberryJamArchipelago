@@ -26,6 +26,7 @@ SJArchipelago_grandmaster_yellow= GM Yellow
 SJArchipelago_grandmaster_red= GM Red
 SJArchipelago_grandmaster_cracked_red= GM Cracked Red
 
+
 SJArchipelago_ModSettings_Bool_AddGymsToDifficultyJournal= 
 Adds gyms to the main section of the journal, allowing you to see their placement.
 Gyms continue to have their own pages if gymsanity is on.
@@ -33,3 +34,118 @@ Gyms continue to have their own pages if gymsanity is on.
 SJArchipelago_ModSettings_Bool_AddHeartsidesToDifficultyJournal= 
 Adds heartsides to the main section of the journal.
 This allows you to see the number of hearts needed/acquired and the location status.
+
+
+
+SJArchipelago_Chat_APServer_APServerError=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))The APServer encountered an error: {0}. Use /c (or /c-old) to attempt to reconnect.((COLOR_ERROR!END))
+
+
+SJArchipelago_Chat_RoomIDConflictWarning=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: The saved Room ID conflicts with the server Room ID. This could mean that you are trying to connect to a different room than the one you connected previously connected to on this save file. Are you sure you want to connect? Type "yes" if you are certain. Type "no" if you are unsure (aborts the connection).((COLOR_WARN!END))
+
+SJArchipelago_Chat_SaveDataChangeWhileConnectingWarning=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Detected a change in save data. Aborting the connection.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_CompletingConnection=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Completing Connection.
+
+SJArchipelago_Chat_AbortingConnection=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Connection Aborted
+
+
+SJArchipelago_Chat_ResyncSuccessful=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Resync Successful. Reload the area to ensure the resyncing is complete.
+
+SJArchipelago_Chat_ResyncUnsuccessful=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Resync Unsuccessful. You are probably not connected.((COLOR_ERROR!END))
+
+
+
+SJArchipelago_Chat_Help=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Valid commands are: /connect (/c, /c-old), /disconnect (/dc), /changeport, /find, /status, /resync, /clear, /help
+
+SJArchipelago_Chat_BadCommand=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Bad command. Valid commands are: /connect (/c, /c-old), /disconnect (/dc), /changeport, /find, /status, /resync, /clear, /help((COLOR_ERROR!END))
+
+SJArchipelago_Chat_CannotSendNotConnected=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: You are not connected! Please use /connect while selecting a save file to connect.((COLOR_WARN!END))
+
+
+
+SJArchipelago_Chat_Connect_AlreadyConnected=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: You're already connected! Use /disconnect to redo the connection.((COLOR_WARN!END))
+
+SJArchipelago_Chat_Connect_NoSaveData=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Connection Failed. Please connect after selecting a save file.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Connect_SyntaxError=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Connection Failed. The command syntax is /connect (url:port) (slotname) (password(optional))((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Connect_NoSavedConnection1=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Connection Failed. The saved connection data does not exist. Please type in a full connection.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Connect_NoSavedConnection2=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))The command syntax is /connect (url:port) (slotname) (password(optional))((COLOR_WARN!END))
+
+SJArchipelago_Chat_Connect_FailedConnection1=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /changeport (new port) to change the saved port.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Connect_FailedConnection2=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))If you are attempting to connect to an older multiworld (pre v0.6.0), try running /c-old (url:port) (slotname) (password(optional))((COLOR_WARN!END))
+
+
+
+SJArchipelago_Chat_Disconnect_Successful=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Disconnected from APServer.
+
+SJArchipelago_Chat_Disconnect_Unsuccessful=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))You are not connected((COLOR_WARN!END)).
+
+
+
+SJArchipelago_Chat_ChangePort_ErrorConnected=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: ChangePort Failed: You cannot change your port while you are connected.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_ChangePort_ErrorSyntax=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: ChangePort Failed: Invalid Parameters. The syntax is /changeport (port)((COLOR_ERROR!END))
+
+SJArchipelago_Chat_ChangePort_ErrorNoSaveData=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: ChangePort Failed. Please connect after selecting a SJ AP save file.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_ChangePort_ErrorNoSavedConnectionData=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: ChangePort Failed: No connection data found. Please connect after selecting an SJ AP save file.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_ChangePort_ErrorInvalidPort=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: ChangePort Failed: The port you entered is not a valid port.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_ChangePort_Success=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Saved new port {0}
+
+
+
+SJArchipelago_Chat_Status_Connected=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Connected to multiworld with Uri: {0}, Slot Name: {1}, UUID: {2}
+                   
+SJArchipelago_Chat_Status_NotConnected=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) You are not connected.
+
+
+
+SJArchipelago_Chat_Find_ErrorNoSaveData=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Find Failed. Please try again after selecting a SJ AP save file.((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Find_ErrorSyntax=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Find Failed. The command syntax is /find (Map Name)((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Find_ErrorNoMapNameFound=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Find Failed. Could not find map name "{0}".((COLOR_ERROR!END))
+
+SJArchipelago_Chat_Find_Disabled=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) {0} is disabled.
+
+SJArchipelago_Chat_Find_Unrandomized=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) {0} is unrandomized (default location).
+
+SJArchipelago_Chat_Find_Randomized=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) {0} is at {1} entrance.

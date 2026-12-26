@@ -117,7 +117,6 @@ Here are the known problems that will get worked on if I am able to.
 * Journal:
   * Beginner Lobby Heartside Cat may display as in logic in the journal when it is not in logic.
     * You do not need to debug early to the heartside cat, as the APWorld does not consider it in logic, even if the journal does.
-  * The journal may have logic errors.
   * GM Gym rendering looks a little bad but honestly WHATEVER.
     * Blame SJ for making gm gym so big.
 * The crab lobby cat may have issues when trying to unlock the block that the cat is behind. If this happens, use the debug map to teleport in.
@@ -131,8 +130,8 @@ Here are the known problems that will get worked on if I am able to.
 ## Planned Features
 In no particular order
 * Interactable entities rendering differently if currently disabled.
-* Improving the text client (colors, up arrow recomplete, scrolling, copy-paste).
-* Improving the network manager (autoreconnect, roomID checks)
+* Improving the text client (up arrow recomplete, scrolling, copy-paste (ive attempted but was not successful)).
+* Improving the network manager (autoreconnect).
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.
 * Adding progressive silver forgiveness to make silvers more forgiving.
@@ -141,7 +140,7 @@ In no particular order
 * Changing the rendering of hearts if a different lobby difficulty's heart is placed at a map clear.
 * Adding in more logic difficulties.
 * Translations?
-* Lobby bench maps - showing map icons instead of jam jars to eliminate the need for debug mode?
+* Lobby bench maps improvements (showing sticker for a certain map at a certain place)?
 * Poptracker integration, especially into universal tracker?
 * Proper silly maps for the disabled and locked maps.
 * Roomsanity?????? (god please no dont make me)

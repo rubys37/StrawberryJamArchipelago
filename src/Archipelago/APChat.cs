@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Models;
+using Archipelago.MultiClient.Net.MessageLog.Messages;
+using Archipelago.MultiClient.Net.MessageLog.Parts;
 using Celeste.Mod.SJArchipelago.Items;
 using Celeste.Mod.SJArchipelago.Maps;
 using Celeste.Mod.UI;
@@ -13,17 +16,180 @@ using Microsoft.Xna.Framework.Input;
 using Monocle;
 using MDraw = Monocle.Draw;
 using MonoMod.Cil;
+using APColor = Archipelago.MultiClient.Net.Models.Color;
+using Color = Microsoft.Xna.Framework.Color;
 
 namespace Celeste.Mod.SJArchipelago.Archipelago;
 
 // TO BE CLEAR: I DID NOT WRITE THE BASE OF THIS CODE
 // I adopted this from rhelmot's bingoclient. There are some (a lot of) modifications to make it a bit (much) more thorough.
+// I wrote these disclaimers when I had not modified it extensively. Now, I have.
+// There are still some parts in here that are just her code, but most of this is mine at this point aaaaagh.
 // https://github.com/rhelmot/CelesteBingoClient/blob/main/BingoClient/BingoChat.cs
 
+
+public class ChatMessage
+{
+    public List<ChatMessagePart> MessageParts;
+    public float Timer;
+    private bool isSplit;
+    private List<List<int>> lineIndexes;
+    public List<List<ChatMessagePart>> Lines => GetLines();
+    // these are some improvements you can make by caching the lines, but im tired
+    // TODO
+    private int oldWidth;
+    
+    public ChatMessage(List<ChatMessagePart> chatMessageParts)
+    {
+        MessageParts = chatMessageParts;
+        Timer = 0f;
+    }
+    
+    public class ChatMessagePart
+    {
+        public string MessageFragment;
+        public Color PartColor;
+        
+        public int Length => MessageFragment.Length;
+        
+        public ChatMessagePart(string fragment, Color? color = null)
+        {
+            MessageFragment = fragment;
+            PartColor = color ?? Color.White;
+        }
+        
+        public static ChatMessagePart FromAPMessagePart(MessagePart part)
+        {
+            var fragment = part.Text;
+            var color = APColorToXNAColor(part.Color);
+            return new ChatMessagePart(fragment, color);
+        }
+
+        public ChatMessagePart[] Split(int index)
+        {
+            if (index >= MessageFragment.Length)
+            {
+                return new ChatMessagePart[] { this };
+            }
+            var messageFragment1 = MessageFragment.Substring(0, index);
+            var messageFragment2 = MessageFragment.Substring(index);
+            return new ChatMessagePart[] { new ChatMessagePart(messageFragment1, PartColor), new ChatMessagePart(messageFragment2, PartColor) };
+        }
+
+        private static Color APColorToXNAColor(APColor color)
+        {
+            return new Color(color.R, color.G, color.B);
+        }
+    }
+
+    public void Split()
+    {
+        var maxLineWidth = (int)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
+        if (isSplit && maxLineWidth == oldWidth)
+        {
+            return;
+        }
+
+        oldWidth = maxLineWidth;
+        
+        // so. we can find the indices of main text to split at.
+        // then we iterate through the text parts. when the current message parts addition to the
+        // overall number of indices would exceed the index, stop, we found the part to split in.
+        // split at the current index. remove the old message part and add the new message parts in.
+        // add a newline before the final message index added.
+        // remove the split index, repeat until all indices have been iterated through.
+        var fullText = ToString();
+        var splitIndices = APChat.FindLineSubstrings(fullText);
+        lineIndexes = new List<List<int>>();
+        var startLineIndex = 0;
+        while (splitIndices.Count != 0)
+        {
+            // i would rather write the bee movie script word by word on paper than write this function.
+            // and i know that 5 hours from now im going to have to debug it.
+            // why do i do these things for free.
+            // hi me from 5 hours ago. it worked flawlessly first try. you should be proud tbh.
+            // nevermind.
+            
+            var splitInPart = 0;
+            var indexToSplit = splitIndices[0];
+            while (indexToSplit - MessageParts[splitInPart].Length > 0)
+            {
+                indexToSplit -= MessageParts[splitInPart].Length;
+                splitInPart++;
+            }
+            var splitParts = MessageParts[splitInPart].Split(indexToSplit);
+            MessageParts.RemoveAt(splitInPart);
+            MessageParts.InsertRange(splitInPart, splitParts);
+
+            var lineIndices = Enumerable.Range(startLineIndex, splitInPart + 1 - startLineIndex).ToList();
+            lineIndexes.Add(lineIndices);
+            startLineIndex = splitInPart + 1;
+            splitIndices.RemoveAt(0);
+        }
+
+        var finalLineIndices = Enumerable.Range(startLineIndex, MessageParts.Count - startLineIndex).ToList();
+        lineIndexes.Add(finalLineIndices);
+        isSplit = true;
+        // GET ME OUT OF HERE
+    }
+
+    public List<ChatMessagePart> GetLine(int index)
+    {
+        Split();
+        if (index >= lineIndexes.Count)
+        {
+            throw new IndexOutOfRangeException($"Line index {index} does not exist.");
+        }
+
+        var line = new List<ChatMessagePart>();
+        foreach (var chatMessageIndex in lineIndexes[index])
+        {
+            line.Add(MessageParts[chatMessageIndex]);
+        }
+
+        return line;
+    }
+
+    public string GetLineIndexString(int index)
+    {
+        var line = GetLine(index);
+        return string.Join("", line.Select(part => part.MessageFragment));
+    }
+
+    public List<List<ChatMessagePart>> GetLines()
+    {
+        Split();
+        var lines = new List<List<ChatMessagePart>>();
+        for (int i = 0; i < lineIndexes.Count; i++)
+        {
+            lines.Add(GetLine(i));
+        }
+
+        return lines;
+    }
+
+    public static ChatMessage FromAPMessage(LogMessage msg)
+    {
+        var parts = msg.Parts.Select(ChatMessagePart.FromAPMessagePart).ToList();
+        return new ChatMessage(parts);
+    }
+    
+    public static ChatMessage FromString(string msg)
+    {
+        var parts = new List<ChatMessagePart> { new ChatMessagePart(msg) };
+        return new ChatMessage(parts);
+    }
+
+    public override string ToString()
+    {
+        var messageStrings = MessageParts.Select(part => part.MessageFragment);
+        return string.Join("", messageStrings);
+    }
+}
+
 public class APChat {
-    private static List<string> ChatMessages = new List<string>();
-    private static List<string> ChatHistory = new List<string>();
-    private static List<float> ChatTimers = new List<float>();
+    private static List<ChatMessage> ChatMessages = new List<ChatMessage>();
+    private static List<ChatMessage> ChatHistory = new List<ChatMessage>();
 
     private static int[] LINE_HEIGHTS = [20, 27, 32, 40];
     private static int[] MARGINS = [2, 2, 3, 3];
@@ -47,13 +213,13 @@ public class APChat {
     {
         IL.Monocle.Engine.Update -= HookUpdateEarly;
         On.Monocle.Engine.RenderCore -= Render;
-
     }
     
     private static void HookUpdateEarly(ILContext il) 
     {
         var cursor = new ILCursor(il);
-        if (!cursor.TryGotoNext(MoveType.After, insn => insn.MatchCall(typeof(MInput), "Update"))) {
+        if (!cursor.TryGotoNext(MoveType.After, insn => insn.MatchCall(typeof(MInput), "Update"))) 
+        {
             throw new Exception("Could not find patch point");
         }
 
@@ -61,29 +227,37 @@ public class APChat {
     }
 
     private static bool gameSawNothing;
-    private static void Update() {
+    private static void Update() 
+    {
         if (gameSawNothing) {
             UneatInput();
         }
 
-        if (ChatOpen) {
+        if (ChatOpen) 
+        {
             EatInput();
         }
         gameSawNothing = ChatOpen;
         
-        lock (ChatMessages) {
-            for (int i = 0; i < ChatTimers.Count; i++) {
-                ChatTimers[i] += Engine.RawDeltaTime;
-                if (ChatTimers[i] > SJArchipelagoModule.Settings.ChatUI.FadeTime) {
-                    ChatTimers.RemoveAt(i);
-                    ChatMessages.RemoveAt(i);
-                    i--;
+        lock (ChatMessages)
+        {
+            for (int currentIndex = 0; currentIndex < ChatMessages.Count; currentIndex++)
+            {
+                var currentMessage = ChatMessages[currentIndex];
+                currentMessage.Timer += Engine.RawDeltaTime;
+                if (!(currentMessage.Timer > SJArchipelagoModule.Settings.ChatUI.FadeTime))
+                {
+                    continue;
                 }
+                ChatMessages.RemoveAt(currentIndex);
+                currentIndex--;
             }
         }
 
-        if (ChatOpen) {
-            if (MInput.Keyboard.Released(Keys.Escape)) {
+        if (ChatOpen) 
+        {
+            if (MInput.Keyboard.Released(Keys.Escape)) 
+            {
                 InhibitOne = true;
                 Engine.Scene.OnEndOfFrame += () => {
                     TextInput.OnInput -= OnInput;
@@ -92,10 +266,13 @@ public class APChat {
                 };
                 ConsumeEscape = 2;
             }
-        } else {
+        } 
+        else 
+        {
             if (SJArchipelagoModule.Settings.OpenChat.Pressed &&
                 !Engine.Commands.Open &&
-                !IsInappropriateTimeForMenu()) {
+                !IsInappropriateTimeForMenu()) 
+            {
                 TextInput.OnInput += OnInput;
                 ChatOpen = true;
                 InhibitOne = true;
@@ -104,7 +281,8 @@ public class APChat {
         }
 
         UnderscoreCounter += Engine.RawDeltaTime;
-        while (UnderscoreCounter >= 0.5f) {
+        while (UnderscoreCounter >= 0.5f) 
+        {
           UnderscoreCounter -= 0.5f;
           Underscore = !Underscore;
         }
@@ -125,7 +303,8 @@ public class APChat {
         // but keep a copy so we can get accurate pressed/released data for ourselves
         personalKeyboard = MInput.Keyboard.CurrentState;
         personalMouse = MInput.Mouse.CurrentState;
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < 4; i++) 
+        {
             personalGamepads[i] = MInput.GamePads[i].CurrentState;
         }
         MInput.UpdateNull();
@@ -135,28 +314,31 @@ public class APChat {
     {
         MInput.Keyboard.PreviousState = personalKeyboard;
         MInput.Mouse.PreviousState = personalMouse;
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < 4; i++) 
+        {
             MInput.GamePads[i].PreviousState = personalGamepads[i];
         }
     }
 
-    private static void OnInput(char ch) {
-        if (InhibitOne) {
+    private static void OnInput(char ch) 
+    {
+        if (InhibitOne) 
+        {
             InhibitOne = false;
             return;
         }
 
-        if (!ChatOpen) {
+        if (!ChatOpen) 
+        {
             return;
         }
-
+        
         Underscore = false;
         UnderscoreCounter = 0f;
         switch (ch)
         {
             case '\r':
             case '\n':
-            {
                 if (Buffer == "") return;
                 if (AwaitingInput)
                 {
@@ -169,23 +351,21 @@ public class APChat {
                 }
 
                 break;
-            }
+                
             case '\b':
-            {
                 if (Buffer.Length > 0) 
                 {
                     Buffer = Buffer.Substring(0, Buffer.Length - 1);
                 }
 
                 break;
-            }
+            
             default:
             {
                 if (!char.IsControl(ch)) 
                 {
                     Buffer += ch;
                 }
-
                 break;
             }
         }
@@ -193,28 +373,44 @@ public class APChat {
     
     private static bool IsInappropriateTimeForMenu() {
         return (Engine.Scene is Overworld ow && (ow.Current is OuiModOptions || ow.Current is OuiFileNaming)) ||
+               (Engine.Scene is Level lv && (lv.Paused && !lv.PauseMainMenuOpen)) ||
                Engine.Scene.Entities.FindFirst<ButtonConfigUI>() != null ||
                Engine.Scene.Entities.FindFirst<KeyboardConfigUI>() != null ||
                ChatOpen;
     }
 
-    private static List<string> SplitTextToLines(string text, bool trimEnd)
+    private static List<string> SplitTextToLines(string text)
     {
-        text = trimEnd ? text.Trim() : text.TrimStart();
-        
+        var lineSubstrings = FindLineSubstrings(text);
+        var lines = new List<string>();
+        foreach (var substringIndex in lineSubstrings)
+        {
+            lines.Add(text.Substring(0, substringIndex));
+            text = text.Substring(substringIndex);
+        }
+        lines.Add(text);
+        return lines;
+    }
+
+    internal static List<int> FindLineSubstrings(string text)
+    {
         var maxLineWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
-        var splitText = new List<string>();
+        var splitIndices = new List<int>();
+        var totalIndex = 0;
         
         do
         {
             var indexToSplit = SplitSingleLineOffText(text, maxLineWidth, scale);
-            splitText.Add(text.Substring(0, indexToSplit));
-            text = text.Substring(indexToSplit, text.Length - indexToSplit);
-            text = trimEnd ? text.Trim() : text.TrimStart();
-        } while (text.Length != 0);
-
-        return splitText;
+            splitIndices.Add(indexToSplit + totalIndex);
+            totalIndex += indexToSplit;
+            text = text.Substring(indexToSplit);
+        } 
+        while (text.Length != 0);
+        
+        // the last index is the end of the line. you dont need that if youre just working with the split indices.
+        splitIndices.RemoveAt(splitIndices.Count - 1);
+        return splitIndices;
     }
 
     private static int SplitSingleLineOffText(string text, float maxLineWidth, float scale)
@@ -244,7 +440,7 @@ public class APChat {
 
             if (previousLength != 0)
             {
-                return previousLength;
+                return previousLength + 1;
             }
             // we've got a problem, this entire word is too large for linewidth to handle and there are no spaces to split at.
             // we will just search for the first index where the line isnt too wide and split there instead.
@@ -255,8 +451,9 @@ public class APChat {
                 testLineWidth = ActiveFont.Measure(testLine).X * scale;
                 index += 1;
             } while (testLineWidth <= maxLineWidth);
-
-            return index - 1;
+            
+            // the reason to return index - 2 is just so that it doesnt take up the entire line. this generally looks better.
+            return index - 2;
         }
         return -1;
     }
@@ -326,7 +523,8 @@ public class APChat {
             var uch = Underscore ? "_" : "";
             var prompt = "> " + Buffer;
             var indentWidth = ActiveFont.Measure("> ").X * scale;
-            var promptLines = SplitTextToLines(prompt, false);
+            var promptLines = SplitTextToLines(prompt);
+            
             var promptWidth = 0f;
             float promptX;
             if ((int)SJArchipelagoModule.Settings.ChatUI.ChatPosition == 0)
@@ -377,31 +575,30 @@ public class APChat {
         // chat rendering
         lock (ChatMessages) {
             
-            var chatTexts = ChatOpen ? ChatHistory : ChatMessages;
-            var chatTimers = ChatOpen ? null : ChatTimers;
+            var activeChatMessages = ChatOpen ? ChatHistory : ChatMessages;
             
-            // iterate from newest to oldest, so rendering from bottom up
-            for (int i = chatTexts.Count - 1; i >= 0 && currentBaseY > 0; i--) {
+            // iterate from newest to oldest, so rendering must happen from bottom up
+            for (int i = activeChatMessages.Count - 1; i >= 0 && currentBaseY > 0; i--) {
                 if (nLines >= 5 && !ChatOpen) {
-                    ChatTimers[i] = Math.Max(ChatTimers[i], SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f);
+                    ChatMessages[i].Timer = Math.Max(ChatMessages[i].Timer, SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f);
                 }
-                var timer = chatTimers?[i] ?? (SJArchipelagoModule.Settings.ChatUI.FadeTime / 2f);
-                var text = chatTexts[i];
+                var timer = ChatOpen ? (SJArchipelagoModule.Settings.ChatUI.FadeTime / 2f) : ChatMessages[i].Timer;
+                var currentChatMessage = activeChatMessages[i];
+                
                 // alpha rises from 0 between 0-0.25s, fades from fadetime-0.5s to fadetime
                 var alpha = timer < 0.25f ? timer * 4f : timer > (SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f) ? (SJArchipelagoModule.Settings.ChatUI.FadeTime - timer) * 2 : 1f;
                 var rise = timer < 0.25f ? timer * 4f : 1f;
 
                 var baseX = GetBaseX(maxWidth);
                 var justify = SJArchipelagoModule.Settings.ChatUI.TextAlign == 0 ? new Vector2(0f, rise) : new Vector2(1f, rise);
-                var lines = new List<string>();
-                
-                lines.AddRange(SplitTextToLines(text, true));
+                // var lines = new List<MessagePart>();
                 
                 var maxX = 0f;
                 var maxY = 0f;
-                foreach (var line in lines)
+                
+                for (var j = 0; j < currentChatMessage.Lines.Count; j++)
                 {
-                    var lineMeasure = ActiveFont.Measure(line) * scale;
+                    var lineMeasure = ActiveFont.Measure(currentChatMessage.GetLineIndexString(j).Trim()) * scale;
                     maxX = Math.Max(lineMeasure.X, maxX);
                     maxY += lineHeight;
                 }
@@ -414,9 +611,29 @@ public class APChat {
                 }
                 MDraw.Rect(bgRenderX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f * alpha);
                 
-                for (var lineIndex = lines.Count - 1; lineIndex >= 0; lineIndex--)
+                for (var lineIndex = currentChatMessage.Lines.Count - 1; lineIndex >= 0; lineIndex--)
                 {
-                    ActiveFont.Draw(lines[lineIndex], new Vector2(baseX, currentBaseY), justify, Vector2.One * scale, Color.White * alpha);
+                    var cursor = 0f;
+                    var currentLine = currentChatMessage.GetLine(lineIndex);
+                    var currentPartIndex = 0;
+                    foreach (var messagePart in currentLine)
+                    {
+                        // i love unreadable things
+                        var messageText = 
+                            currentPartIndex == 0 ? 
+                                messagePart.MessageFragment.TrimStart() : 
+                            currentPartIndex == currentLine.Count -1 ? messagePart.MessageFragment.TrimEnd() :
+                                    messagePart.MessageFragment;
+                        
+                        ActiveFont.Draw(
+                            messageText, 
+                            new Vector2(baseX + cursor, currentBaseY), 
+                            justify, 
+                            Vector2.One * scale, 
+                            messagePart.PartColor * alpha);
+                        cursor += ActiveFont.Measure(messagePart.MessageFragment).X * scale;
+                        currentPartIndex++;
+                    }
                     currentBaseY -= lineHeight * (lineIndex == 0 ? 1.25f : 1f) * rise;
                     nLines++;
                 }
@@ -426,14 +643,69 @@ public class APChat {
         MDraw.SpriteBatch.End();
     }
     
-    public static void Chat(string text) {
+    public static void Chat(ChatMessage chatMessage) {
         lock (ChatMessages) {
-            ChatHistory.Add(text);
-            ChatMessages.Add(text);
-            ChatTimers.Add(0f);
+            ChatHistory.Add(chatMessage);
+            ChatMessages.Add(chatMessage);
         }
     }
 
+    public static void ChatSimple(string text)
+    {
+        var chatMessage = ChatMessage.FromString(text);
+        Chat(chatMessage);
+    }
+    
+    // attempts to capture a color group in the format ((COLOR_XXXXX!START)) MESSAGE HERE ((COLOR_XXXXX!END))
+    private static string COLOR_PATTERN = "\\(\\((COLOR_[^!]*?)\\!START\\)\\)(.*?)\\(\\((\\1)\\!END\\)\\)";
+    private static readonly Regex COLOR_PATTERN_REGEX = new Regex(COLOR_PATTERN);
+    private static readonly Dictionary<string, Color> TAG_TO_COLOR = new Dictionary<string, Color>()
+    {
+        { "COLOR_APCLIENT", Color.LightBlue },
+        { "COLOR_WARN", Color.Bisque },
+        { "COLOR_ERROR", Color.LightCoral}
+    };
+    public static void ChatAnnotated(string text)
+    {
+        var chatMessage = new ChatMessage(new List<ChatMessage.ChatMessagePart>());
+        while (!string.IsNullOrEmpty(text))
+        {
+            var colorTag = COLOR_PATTERN_REGEX.Match(text);
+            if (!colorTag.Success)
+            {
+                chatMessage.MessageParts.Add(new ChatMessage.ChatMessagePart(text));
+                break;
+            }
+
+            if (colorTag.Index != 0)
+            {
+                var lengthToNextTag = colorTag.Index;
+                chatMessage.MessageParts.Add(new ChatMessage.ChatMessagePart(text.Substring(0, lengthToNextTag)));
+                text = text.Substring(lengthToNextTag);
+                continue; 
+            }
+
+            var colorID = colorTag.Groups[1].Value;
+            
+            if (colorTag.Groups[3].Value != colorID)
+            {
+                // if this hits, it means that i messed up.
+                throw new FormatException($"The color coded text {colorTag.Value} has no associated close.");
+            }
+            
+            var subText = colorTag.Groups[2].Value;
+            var color = TAG_TO_COLOR.GetValueOrDefault(colorID, Color.White);
+            chatMessage.MessageParts.Add(new ChatMessage.ChatMessagePart(subText, color));
+            text = text.Substring(colorTag.Length);
+        }
+        Chat(chatMessage);
+    }
+
+    public static void ChatFromAPMessage(LogMessage apMessage)
+    {
+        var message = ChatMessage.FromAPMessage(apMessage);
+        Chat(message);
+    }
 
     private static string CreateLineOf(string lineStr)
     {
@@ -452,19 +724,16 @@ public class APChat {
     private static readonly List<string> AFFIRMATIVE_ANSWERS = new List<string> { "yes", "Yes", "y", "Y", "\"yes\"", "\"Yes\"" };
     public static IEnumerator WarnRoomIDConflict(LoginResult loginResult, string roomID)
     {
-
-        Chat(CreateLineOf("=") +
-            "APServer: WARNING: The saved Room ID conflicts with the server Room ID. " +
-             "This could mean that you are trying to connect to a different room than the one you connected previously connected to on this save file. " +
-             "Are you sure you want to connect? Type \"yes\" if you are certain. Type anything else if you are unsure (aborts the connection).");
+        ChatSimple(CreateLineOf("="));
+        ChatAnnotated(Dialog.Get("SJArchipelago_Chat_RoomIDConflictWarning"));
         AwaitingInput = true;
         var initialSaveSlot = SaveData.LoadedModSaveDataIndex;
         while (AwaitingInput)
         {
             if (initialSaveSlot != SaveData.LoadedModSaveDataIndex)
             {
-                Logger.Warn("SJAP", "This user tried to change the connection while actively connecting. Aborting the connection.");
-                Chat("APClient: WARNING: Detected a change in save data. Aborting the connection.");
+                Logger.Warn("SJAP", "This user tried to change the save data while actively connecting. Aborting the connection.");
+                ChatAnnotated(Dialog.Get("SJArchipelago_Chat_SaveDataChangeWhileConnectingWarning"));
                 APClient.Disconnect();
                 AwaitingInput = false;
                 yield break;
@@ -478,27 +747,27 @@ public class APChat {
         if (AFFIRMATIVE_ANSWERS.Contains(decision))
         {
             Logger.Info("SJAP", "User indicated that they want to continue the connection. Attempting to continue the connection.");
-            Chat("APClient: Completing Connection.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_CompletingConnection"));
             APClient.SetupSession((LoginSuccessful)loginResult, roomID);
         }
         else
         {
             Logger.Info("SJAP", "User indicated that they want to abort the connection. Will not continue.");
-            Chat("APClient: Connection Aborted");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_AbortingConnection"));
             APClient.Disconnect();
         }
         
     }
     
-    private const string PATTERN = "[^\\s\"]+|\"[^\"]*\"";
+    private const string ARG_PATTERN = "[^\\s\"]+|\"[^\"]*\"";
+    private static readonly Regex ARG_REGEX = new Regex(ARG_PATTERN);
     private static readonly char[] TRIM_CHARS = new char[]{'"'};
 
     private static void HandleChat(string msg)
     {
         if (msg.Length != 0 && msg[0] == '/')
         {
-            var regex = new Regex(PATTERN);
-            var matches = regex.Matches(msg);
+            var matches = ARG_REGEX.Matches(msg);
             var args = matches.Select(match => match.Value.Trim(TRIM_CHARS)).ToArray();
             Logger.Info("SJAP", $"Command with args {args} ran.");
             switch (args[0].ToLowerInvariant()) {
@@ -538,10 +807,10 @@ public class APChat {
                     // i hope we dont need this but we do command
                     if (APClient.ResyncAll())
                     {
-                        Chat("APClient: Resync Successful. Reload the area to ensure the resyncing is complete.");
+                        ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ResyncSuccessful"));
                         break;
                     }
-                    Chat("APClient: Resync Unsuccessful. You probably exited the save that you were playing.");
+                    ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ResyncUnsuccessful"));
                     break;
                 
                 case "/clear":
@@ -549,12 +818,11 @@ public class APChat {
                     {
                         ChatHistory.Clear();
                         ChatMessages.Clear();
-                        ChatTimers.Clear();
                     }
                     break;
                 
                 case "/help":
-                    Chat("APClient: Valid commands are: /connect (/c, /c-old), /disconnect (/dc), /changeport, /find, /status, /resync, /clear, /help.");
+                    ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Help"));
                     break;
 
 #if DEBUG                
@@ -579,18 +847,18 @@ public class APChat {
                     break;
 #endif
 
-                default:
-                    Chat("APClient: Bad command. Valid commands are: /connect (/c, /c-old), /disconnect (/dc), /changeport, /find, /status, /resync, /clear, /help.");
+                default: 
+                    ChatAnnotated(Dialog.Get("SJArchipelago_Chat_BadCommand"));
                     break;
             }
         } else {
             if (APClient.Connected)
             {
-                APClient.Say(msg);
+                APClient.Say(msg.Trim());
             }
             else
             {
-                Chat("APClient: You are not connected! Please use /connect while selecting a save file to connect.");
+                ChatAnnotated(Dialog.Get("SJArchipelago_Chat_CannotSendNotConnected"));
             }
         }
     }
@@ -601,26 +869,26 @@ public class APChat {
         APConnData conn;
         if (APClient.Connected)
         {
-            Chat("APClient: You're already connected! Use /disconnect to redo the connection.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_AlreadyConnected"));
             return;
         }
         
         if (SJArchipelagoModule.SaveData == null)
         {
-            Chat("APClient: Connection Failed. Please connect after selecting a save file.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_NoSaveData"));
             return;
         }
 
         if (args.Length != 4 && args.Length != 3 && args.Length != 1)
         {
-            Chat("APClient: Connection Failed. The command syntax is /connect [url:port] [slot name] [password(optional)]");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_SyntaxError"));
             return;
         }
         
         if (SJArchipelagoModule.SaveData.ConnectionData == null && args.Length is not (3 or 4))
         {
-            Chat("APClient: Connection Failed. The saved connection data does not exist. Please type in a full connection.");
-            Chat("APClient: The command syntax is /connect [url:port] [slot name] [password(optional)]");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_NoSavedConnection1"));
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_NoSavedConnection2"));
             return;
         }
 
@@ -641,8 +909,8 @@ public class APChat {
         }
         if (!APClient.ConnectToAPServer(conn, legacy).Successful)
         {
-            Chat("APClient: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /changeport to change the saved port.");
-            Chat("APClient: If you are attempting to connect to an older multiworld (pre v0.6.0), try running /c-old [url:port] [slotname] [password]");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_FailedConnection1"));
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_FailedConnection2"));
             return;
         }
         return;
@@ -651,34 +919,35 @@ public class APChat {
     private static void CMDDisconnect(string[] args)
     {
         var result = APClient.Disconnect();
-        var chat = result ? "APClient: Disconnected from APServer." : "APClient: You are not connected.";
-        Chat(chat);
+        var chat = result ? 
+            Dialog.Get("SJArchipelago_Chat_Disconnect_Successful") : 
+            Dialog.Get("SJArchipelago_Chat_Disconnect_Unsuccessful");
+        ChatAnnotated(chat);
     }
-
     
     private static void CMDChangePort(string[] args)
     {
         if (APClient.Connected)
         {
-            Chat("APClient: ChangePort Failed: You cannot change your port while you are connected.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ChangePort_ErrorConnected"));
             return;
         }
         
         if (args.Length != 2)
         {
-            Chat("APClient: ChangePort Failed: Invalid Parameters. The syntax is /changeport [port]");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ChangePort_ErrorSyntax"));
             return;
         }
         
         if (SJArchipelagoModule.SaveData == null)
         {
-            Chat("APClient: ChangePort Failed. Please connect after selecting a SJ AP save file.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ChangePort_ErrorNoSaveData"));
             return;
         }
 
         if (SJArchipelagoModule.SaveData.ConnectionData == null)
         {
-            Chat("APClient: ChangePort Failed: No connection data found.. Please connect after selecting an SJ AP save file.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ChangePort_ErrorNoSavedConnectionData"));
             return;
         }
         var conn = APConnData.FromJson(SJArchipelagoModule.SaveData.ConnectionData);
@@ -686,11 +955,11 @@ public class APChat {
         var url = uriParts[0];
         if (!int.TryParse(args[1], out var port) || port > ushort.MaxValue || port < 0)
         {
-            Chat("APClient: ChangePort Failed: The port you entered is not a valid port.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_ChangePort_ErrorInvalidPort"));
             return;
         }
         conn.Uri = url + ":" + port;
-        Chat($"APClient: Saved new port {port}");
+        ChatAnnotated(string.Format(Dialog.Get("SJArchipelago_Chat_ChangePort_Success"), port));
     }
 
     private static void CMDStatus(string[] args)
@@ -698,29 +967,32 @@ public class APChat {
         string chat;
         if (APClient.Connected)
         {
-            chat = $"Connected to multiworld with Uri: {APClient.Uri}, " +
-                   $"Slot Name: {APClient.SlotName}, " +
-                   $"UUID: {APClient.UUID}";
+            chat = string.Format(
+                Dialog.Get("SJArchipelago_Chat_Status_Connected"), 
+                APClient.Uri,
+                APClient.SlotName,
+                APClient.UUID);
         }
         else
         {
-            chat = "APClient: You are not connected.";
+            chat = Dialog.Get("SJArchipelago_Chat_Status_NotConnected");
         }
         
-        Chat(chat);
+        ChatAnnotated(chat);
     }
 
     private static void CMDFind(string[] args)
     {
+        string chat;
         if (SJArchipelagoModule.SaveData == null)
         {
-            Chat("APClient: /find Failed. Please try again after selecting a SJ AP save file.");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Find_ErrorNoSaveData"));
             return;
         }
 
         if (args.Length <= 1)
         {
-            Chat("APClient: /find Failed. The command syntax is /find [Exact Map Name]");
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Find_ErrorSyntax"));
             return;
         }
         
@@ -733,30 +1005,35 @@ public class APChat {
         var mapSID = mapNameSID.Value;
         if (string.IsNullOrEmpty(mapSID))
         {
-            Chat($"APClient: /Find Failed. Could not find map name {mapName}.");
+            chat = string.Format(Dialog.Get("SJArchipelago_Chat_Find_ErrorNoMapNameFound"), mapName);
+            ChatAnnotated(chat);
             return;
         }
         
         if (!SJArchipelagoModule.SaveData.AllowedMapSIDs.Contains(mapSID))
         {
-            Chat($"APClient: Map {mapName} is disabled.");
+            chat = Dialog.Get("SJArchipelago_Chat_Find_Disabled");
+            chat = string.Format(chat, mapName);
+            ChatAnnotated(chat);
             return;
         }
 
         var mapEntranceSID = SJArchipelagoModule.SaveData.MapSwapMappings.FirstOrDefault(x => x.Value == mapSID).Key;
-        long requiredProgressiveDifficulties;
-        if (string.IsNullOrEmpty(mapEntranceSID))
+        if (SJArchipelagoModule.SaveData.MapProgressionType == 0)
         {
-            requiredProgressiveDifficulties = MapHandler.GetNeededProgressiveDifficultiesFor(MapHandler.MapData[mapSID]);
-            Chat($"APClient: {mapName} is unrandomized. " +
-                 $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
+            if (string.IsNullOrEmpty(mapEntranceSID))
+            { 
+                chat = Dialog.Get("SJArchipelago_Chat_Find_Unrandomized");
+                chat = string.Format(chat, mapName);
+                ChatAnnotated(chat);
+                return;
+            }
+            var entranceMap = MapHandler.MapData[mapEntranceSID];
+            chat = Dialog.Get("SJArchipelago_Chat_Find_Randomized");
+            chat = string.Format(chat, mapName, entranceMap.Name);
             return;
         }
-        var entranceMap = MapHandler.MapData[mapEntranceSID];
-        requiredProgressiveDifficulties = MapHandler.GetNeededProgressiveDifficultiesFor(entranceMap);
-        Chat($"APClient: {mapName} is at {entranceMap.Name}. " +
-             $"Requires {requiredProgressiveDifficulties} progressive difficulties (you have {SJArchipelagoModule.SaveData.ProgressiveDifficulties}).");
-
+        
     }
 }
 

@@ -718,7 +718,7 @@ public class APChat {
             line += lineStr;
         }
 
-        line = line.Substring(lineStr.Length + 1);
+        line = line.Substring(lineStr.Length + 2);
         return line;
     }
     

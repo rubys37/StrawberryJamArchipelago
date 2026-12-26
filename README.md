@@ -84,14 +84,18 @@ This archipelago features an in-game text client. You can open this by using the
 
 ## Tracking
 There are 2 ways to track locations that are in logic/collected.
-1. The Journal - The journal shows every available location in your multiworld. It will highlight locations that are in logic as yellow (This will be a setting in future updates).
+1. The Journal - The journal shows every available location in your multiworld.
+  * Gray - Out of logic
+  * Yellow - In Logic
+  * Purple - In Logic, contains a priority hinted item.
+  * Icon - Checked
 2. Universal Tracker - This implementation features universal tracker support!
 It even supports tracking without a YAML (YAML-Less), so your YAML does not even need to be in your players folder for tracker to work! It will successfully track through entrance randomization.
 
 
 ## In Game Settings
 * ChatUI has many settings including fontsize, fade time, chat width, and text alignment.
-* There are 2 settings to add heartsides/gyms to the difficulty section of the journal.
+* There are settings that modify how the journal is shown to you!
 
 
 ## APWorld
@@ -114,11 +118,6 @@ Most options are explained in detail in the options creator, but I will explain 
 ## Known Issues
 This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!\
 Here are the known problems that will get worked on if I am able to.
-* Journal:
-  * Beginner Lobby Heartside Cat may display as in logic in the journal when it is not in logic.
-    * You do not need to debug early to the heartside cat, as the APWorld does not consider it in logic, even if the journal does.
-  * GM Gym rendering looks a little bad but honestly WHATEVER.
-    * Blame SJ for making gm gym so big.
 * The crab lobby cat may have issues when trying to unlock the block that the cat is behind. If this happens, use the debug map to teleport in.
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
@@ -131,7 +130,7 @@ Here are the known problems that will get worked on if I am able to.
 In no particular order
 * Interactable entities rendering differently if currently disabled.
 * Improving the text client (up arrow recomplete, scrolling, copy-paste (ive attempted but was not successful)).
-* Improving the network manager (autoreconnect).
+* Adding autoreconnect to the network manager
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.
 * Adding progressive silver forgiveness to make silvers more forgiving.

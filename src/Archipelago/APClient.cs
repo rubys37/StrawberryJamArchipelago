@@ -24,6 +24,7 @@ public class APConnData
 {
     public const string GAME = "Celeste: Strawberry Jam";
     public const string OLD_GAME = "Strawberry Jam";
+    public static readonly Version VERSION = new Version(0, 6, 7);
     public string Uri;
     public string SlotName;
     public string Password;
@@ -149,7 +150,14 @@ public static class APClient
         connData = cdata;
         APSession = ArchipelagoSessionFactory.CreateSession(cdata.Uri);
         var game = legacy ? APConnData.OLD_GAME : APConnData.GAME;
-        LoginResult loginResult = APSession.TryConnectAndLogin(game, cdata.SlotName, ItemsHandlingFlags.AllItems, password: cdata.Password, requestSlotData: true);
+        LoginResult loginResult = APSession.TryConnectAndLogin(
+            game, 
+            cdata.SlotName, 
+            ItemsHandlingFlags.AllItems, 
+            version: APConnData.VERSION,
+            password: cdata.Password, 
+            requestSlotData: true
+            );
         
         if (!loginResult.Successful)
         {

@@ -88,11 +88,11 @@ SJArchipelago_Chat_Connect_NoSavedConnection1=
 SJArchipelago_Chat_Connect_NoSavedConnection2=
 ((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))The command syntax is /connect (url:port) (slotname) (password(optional))((COLOR_WARN!END))
 
-SJArchipelago_Chat_Connect_FailedConnection1=
-((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Bad Connect. Parameters are invalid. This could mean the port changed or the server is down. You can run /changeport (new port) to change the saved port.((COLOR_ERROR!END))
+SJArchipelago_Chat_Connect_FailedConnectionInitial=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Connection failed. The server sent the following error: {0}((COLOR_ERROR!END))
 
-SJArchipelago_Chat_Connect_FailedConnection2=
-((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))If you are attempting to connect to an older multiworld (pre v0.6.0), try running /c-old (url:port) (slotname) (password(optional))((COLOR_WARN!END))
+SJArchipelago_Chat_Connect_FailedConnectionInvalidGame=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))The error codes indicate that you may be trying to connect to an older world. Try running /connect-old (or /c-old) (url:port) (slotname) (password(optional))((COLOR_WARN!END))
 
 
 

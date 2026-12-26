@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Models;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 using Archipelago.MultiClient.Net.MessageLog.Parts;
@@ -907,10 +908,20 @@ public class APChat {
             } 
             conn = new APConnData(uri, slotName, password);
         }
-        if (!APClient.ConnectToAPServer(conn, legacy).Successful)
+
+        var connResult = APClient.ConnectToAPServer(conn, legacy);
+        if (!connResult.Successful)
         {
-            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_FailedConnection1"));
-            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_FailedConnection2"));
+            var connFailure = (LoginFailure)connResult;
+            var initialDialog = Dialog.Get("SJArchipelago_Chat_Connect_FailedConnectionInitial");
+            initialDialog = string.Format(initialDialog, string.Join(", ", connFailure.Errors));
+            ChatAnnotated(initialDialog);
+
+            if (connFailure.ErrorCodes.Contains(ConnectionRefusedError.InvalidGame))
+            {
+                ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_FailedConnectionInvalidGame"));
+            }
+            
             return;
         }
         return;

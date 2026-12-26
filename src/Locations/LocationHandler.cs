@@ -59,6 +59,12 @@ public class LocationData
 
             if (IsInLogic)
             {
+                // genuinely, this is the stupidest bugfix ever, but i need people to stop complaining about it while im away, so WHATEVER.
+                // TODO: fix this genuine stupidity.
+                if (APWorldID == 1002 && !MapHandler.MapData["StrawberryJam2021/1-Beginner/ZZ-HeartSide"].IsInLogic)
+                {
+                    return LocationStatus.OutOfLogic;
+                }
                 return LocationStatus.InLogic;
             }
             

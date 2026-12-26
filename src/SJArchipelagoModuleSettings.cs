@@ -8,7 +8,7 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
     public class JournalMenu
     {
         public bool ShowInLogicLocationsAsYellow { get; set; } = true;
-        public bool ShowHintedInLogicLocationsAsBlue { get; set; } = true;
+        public bool ShowHintedInLogicLocationsAsPurple { get; set; } = true;
         [SettingSubText("SJArchipelago_ModSettings_Bool_AddGymsToDifficultyJournal")]
         public bool AddGymsToDifficultyJournal { get; set; } = true;
         [SettingSubText("SJArchipelago_ModSettings_Bool_AddHeartsidesToDifficultyJournal")]

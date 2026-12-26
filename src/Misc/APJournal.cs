@@ -504,7 +504,7 @@ public class APJournal
                     {
                         inLogicIcon = "dot";
                     }
-                    else if (hinted && SJArchipelagoModule.Settings.Journal.ShowHintedInLogicLocationsAsBlue)
+                    else if (hinted && SJArchipelagoModule.Settings.Journal.ShowHintedInLogicLocationsAsPurple)
                     {
                         inLogicIcon = "SJArchipelago/dot_blue";
                     }

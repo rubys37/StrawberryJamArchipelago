@@ -20,6 +20,12 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
     [SettingSubMenu]
     public class ChatUIMenu
     {
+        public enum APMessageVisibilityEnum
+        {
+            Slot,
+            All
+        }
+        
         public enum ChatWidthEnum
         {
             Tiny = 480,
@@ -48,6 +54,10 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
             Left,
             Right
         }
+
+        [SettingSubText("SJArchipelago_ModSettings_Enum_APMessageVisibility")]
+        public APMessageVisibilityEnum APMessageVisibility { get; set; } = APMessageVisibilityEnum.All;
+
         [SettingRange(min: 2, max: 20)] 
         public int FadeTime { get; set; } = 5;
         public FontSizeEnum FontSize { get; set; } = FontSizeEnum.Medium;

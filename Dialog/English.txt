@@ -35,14 +35,23 @@ SJArchipelago_ModSettings_Bool_AddHeartsidesToDifficultyJournal=
 Adds heartsides to the main section of the journal.
 This allows you to see the number of hearts needed/acquired and the location status.
 
-
+SJArchipelago_ModSettings_Enum_APMessageVisibility=
+Select what types of AP messages you would like to receive.
+All shows every AP message. 
+Slot shows AP messages only related to your slot.
 
 SJArchipelago_Chat_APServer_APServerError=
 ((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))The APServer encountered an error: {0} Use /c (or /c-old) to attempt to reconnect.((COLOR_ERROR!END))
 
+SJArchipelago_Chat_APServer_CannotMoveSaveFilesWhileConnected=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: You cannot switch save files while connected. Disconnecting you from the server.((COLOR_ERROR!END))
+
 
 SJArchipelago_Chat_RoomIDConflictWarning=
 ((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: The saved Room ID conflicts with the server Room ID. This could mean that you are trying to connect to a different room than the one you connected previously connected to on this save file. Are you sure you want to connect? Type "yes" if you are certain. Type "no" if you are unsure (aborts the connection).((COLOR_WARN!END))
+
+SJArchipelago_Chat_RoomIDConflictSceneChange=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: The conflict handler is being removed. Aborting the connection.((COLOR_WARN!END))
 
 SJArchipelago_Chat_SaveDataChangeWhileConnectingWarning=
 ((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))ERROR: Detected a change in save data. Aborting the connection.((COLOR_ERROR!END))
@@ -72,6 +81,9 @@ SJArchipelago_Chat_CannotSendNotConnected=
 ((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: You are not connected! Please use /connect while selecting a save file to connect.((COLOR_WARN!END))
 
 
+
+SJArchipelago_Chat_Connect_From_Stored_Data=
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) Attempting connection with stored save data. Uri: "{0}", Slot Name: "{1}"
 
 SJArchipelago_Chat_Connect_AlreadyConnected=
 ((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_WARN!START))WARNING: You're already connected! Use /disconnect to redo the connection.((COLOR_WARN!END))

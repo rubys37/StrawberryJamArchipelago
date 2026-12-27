@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using Mono.Collections.Generic;
 using Monocle;
 using Newtonsoft.Json.Linq;
+using YamlDotNet.Core.Tokens;
 
 
 namespace Celeste.Mod.SJArchipelago.Archipelago;
@@ -32,8 +33,6 @@ public class APConnData
     public string RoomId;
     public int CurrentItemIndex;
     public Dictionary<string, object> SlotData;
-    
-    
     
     public APConnData(string uri, string slotName, string password)
     {
@@ -65,6 +64,8 @@ public static class APClient
     private static ArchipelagoSession APSession;
     private static APConnData connData;
     
+    private static APChat.WarnEntity WarnEntity;
+    private static int CurrentSaveSlot;
     public static bool Connected
     {
         get
@@ -145,8 +146,15 @@ public static class APClient
 
     public static LoginResult ConnectToAPServer(APConnData cdata, bool legacy)
     {
-        Logger.Log(LogLevel.Info, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}, Legacy {legacy}.");
+        if (SJArchipelagoModule.SaveData == null)
+        {
+            Logger.Log(LogLevel.Warn, "SJAP", $"Attempt to connect failed because the save data was null.");
+            APChat.ChatAnnotated(Dialog.Get("SJArchipelago_Chat_Connect_NoSaveData"));
+            return new LoginFailure("Could not initiate connection due to null save data.");
+        }
         
+        Logger.Log(LogLevel.Info, "SJAP", $"Attempting to connect to APServer with connection data {cdata.Uri}, {cdata.SlotName}, Legacy {legacy}.");
+        CurrentSaveSlot = SaveData.LoadedModSaveDataIndex;
         connData = cdata;
         APSession = ArchipelagoSessionFactory.CreateSession(cdata.Uri);
         var game = legacy ? APConnData.OLD_GAME : APConnData.GAME;
@@ -175,13 +183,22 @@ public static class APClient
         {
             // the saved seed does not match the current room seed. warn the user.
             Logger.Warn("SJAP", $"CONFLICT detected in saved room ID {savedRoomID} and remote room ID {remoteRoomID}. Warning the user.");
-            Engine.Scene.Add(new Entity{new Coroutine(APChat.WarnRoomIDConflict(loginResult, remoteRoomID))});
+
+            var coroutineEntity = new APChat.WarnEntity { new Coroutine(APChat.WarnRoomIDConflict(loginResult, remoteRoomID, RemoveCoroutine)) };
+            WarnEntity = coroutineEntity;
+            Engine.Scene.Add(WarnEntity);
+            
             return loginResult;
             // note that the above coroutine runs SetupSession if the user wants to connect.
         }
         
         SetupSession((LoginSuccessful)loginResult, APSession.RoomState.Seed);
         return loginResult;
+    }
+
+    private static void RemoveCoroutine()
+    {
+        WarnEntity?.RemoveSelf();
     }
 
     public static void SetupSession(LoginSuccessful loginResult, string roomId)
@@ -230,6 +247,15 @@ public static class APClient
         {
             return;
         }
+
+        if (SaveData.LoadedModSaveDataIndex != CurrentSaveSlot)
+        {
+            Logger.Error("SJAP", "The user attempted to switch save files while connected. Forcing a disconnect.");
+            APChat.ChatAnnotated(Dialog.Get("SJArchipelago_Chat_APServer_CannotMoveSaveFilesWhileConnected"));
+            Disconnect();
+            RemoveCoroutine();
+        }
+        
         while (receivedItemIds.TryTake(out var itemID))
         {
             if (connData.CurrentItemIndex >= APSession.Items.Index)
@@ -343,6 +369,7 @@ public static class APClient
         SJArchipelagoModule.SaveData.ExpertHearts = 0;
         SJArchipelagoModule.SaveData.GrandmasterHearts = 0;
         SJArchipelagoModule.SaveData.ProgressiveDifficulties = 0;
+        SJArchipelagoModule.SaveData.ProgressiveLobbies = 0;
         SJArchipelagoModule.SaveData.Strawberries = 0;
         SJArchipelagoModule.SaveData.UnlockedInteractables.Clear();
         SJArchipelagoModule.SaveData.UnlockedMapSIDs.Clear();

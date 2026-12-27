@@ -119,10 +119,10 @@ Most options are explained in detail in the options creator, but I will explain 
 This is my first project in c# and first game mod, so there are probably numerous problems, especially since this project has not received a lot of playtesting. Please report bugs to me, ill try to fix them promise :3!!!!\
 Here are the known problems that will get worked on if I am able to.
 * The crab lobby cat may have issues when trying to unlock the block that the cat is behind. If this happens, use the debug map to teleport in.
-* The In Game Journal may experience lag when opening (due to a network call)
+* The In-Game Journal may experience lag when opening (due to a network call)
+* When attempting to connect to a world, the game temporarily freezes. This is due to a synchronous on the main thread, which may be replaced with a threaded call at some point.
 * Some entities may require you to reload them if you unlocked the entity while in the same map/room as them.
-* The text clients prompt fails to split exactly as intended.
-* The text client does not render background rise.
+* The text client does not render rising-in text correctly, as it does not apply rise to message backgrounds.
 * Loading a lobby without being connected to the APServer places maps at vanilla locations rather than at randomized locations (if they are randomized). You can fix this by connecting and using f5 to reload the lobby (or restarting chapter).
 * If collect on heartside complete is set to true, itll collect even the golden berry for the heartside.
 * Universal Tracker's /explain command is not aware of map randomization (Use /get_logical_path if you want map rando aware location logic).
@@ -132,7 +132,7 @@ Here are the known problems that will get worked on if I am able to.
 ## Planned Features
 In no particular order
 * Interactable entities rendering differently if currently disabled.
-* Improving the text client (up arrow recomplete, scrolling, copy-paste (ive attempted but was not successful)).
+* Improving the text client (up arrow recomplete, scrolling).
 * Adding autoreconnect to the network manager
 * Hiding save files that are not SJ AP save files.
 * Adding cat noises for when you receive a cat noise.
@@ -146,6 +146,7 @@ In no particular order
 * Poptracker integration, especially into universal tracker?
 * Proper silly maps for the disabled and locked maps.
 * Roomsanity?????? (god please no dont make me)
+* (Potentially) cosmetic randomization
 
 
 ## Suggestions & Issues

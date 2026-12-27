@@ -33,17 +33,20 @@ public class ChatMessage
 {
     public List<ChatMessagePart> MessageParts;
     public float Timer;
+    public bool Visible;
     private bool isSplit;
     private List<List<int>> lineIndexes;
     public List<List<ChatMessagePart>> Lines => GetLines();
     // these are some improvements you can make by caching the lines, but im tired
     // TODO
     private int oldWidth;
+    private int oldFontSize;
     
     public ChatMessage(List<ChatMessagePart> chatMessageParts)
     {
         MessageParts = chatMessageParts;
         Timer = 0f;
+        Visible = true;
     }
     
     public class ChatMessagePart
@@ -86,11 +89,13 @@ public class ChatMessage
     public void Split()
     {
         var maxLineWidth = (int)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
-        if (isSplit && maxLineWidth == oldWidth)
+        var fontSize = (int)SJArchipelagoModule.Settings.ChatUI.FontSize;
+        if (isSplit && maxLineWidth == oldWidth && fontSize == oldFontSize)
         {
             return;
         }
 
+        oldFontSize = fontSize;
         oldWidth = maxLineWidth;
         
         // so. we can find the indices of main text to split at.
@@ -192,7 +197,7 @@ public class APChat {
     private static List<ChatMessage> ChatMessages = new List<ChatMessage>();
     private static List<ChatMessage> ChatHistory = new List<ChatMessage>();
 
-    private static int[] LINE_HEIGHTS = [20, 27, 32, 40];
+    private static int[] LINE_HEIGHTS = [20, 28, 33, 40];
     private static int[] MARGINS = [2, 2, 3, 3];
     
     public static bool ChatOpen;
@@ -203,6 +208,7 @@ public class APChat {
     private static int ConsumeEscape = 0;
 
     private static bool AwaitingInput = false;
+    private static bool WarnCoroutineActive = false;
 
     public static void Load()
     {
@@ -242,7 +248,7 @@ public class APChat {
         
         lock (ChatMessages)
         {
-            for (int currentIndex = 0; currentIndex < ChatMessages.Count; currentIndex++)
+            for (var currentIndex = 0; currentIndex < ChatMessages.Count; currentIndex++)
             {
                 var currentMessage = ChatMessages[currentIndex];
                 currentMessage.Timer += Engine.RawDeltaTime;
@@ -354,12 +360,26 @@ public class APChat {
                 break;
                 
             case '\b':
-                if (Buffer.Length > 0) 
+                if (Buffer.Length > 0)
                 {
-                    Buffer = Buffer.Substring(0, Buffer.Length - 1);
-                }
+                    var deleteTo = Buffer.Length - 1;
+                    if (personalKeyboard.IsKeyDown(Keys.LeftControl))
+                    {
+                        var indexOfSpace = Buffer.LastIndexOf(' ');
+                        if (indexOfSpace == -1)
+                        {
+                            indexOfSpace = 0;
+                        }
 
+                        deleteTo = indexOfSpace;
+                    }
+                    Buffer = Buffer[..deleteTo];
+                }
                 break;
+            
+            case (char)22:
+                Buffer += TextInput.GetClipboardText();
+                return;
             
             default:
             {
@@ -431,9 +451,8 @@ public class APChat {
         var indexSpace = text.IndexOf(' ', startIndex);
         while (indexSpace != -1)
         {
-            
             // explicitly, this does not include the space.
-            var subtext = text[..indexSpace];
+            var subtext = text[startIndex..indexSpace];
             var subtextWidth = ActiveFont.Measure(subtext).X * scale;
             if (subtextWidth <= maxLineWidth)
             {
@@ -592,6 +611,10 @@ public class APChat {
                 }
                 var timer = ChatOpen ? (SJArchipelagoModule.Settings.ChatUI.FadeTime / 2f) : ChatMessages[i].Timer;
                 var currentChatMessage = activeChatMessages[i];
+                if (!currentChatMessage.Visible)
+                {
+                    continue;
+                }
                 
                 // alpha rises from 0 between 0-0.25s, fades from fadetime-0.5s to fadetime
                 var alpha = timer < 0.25f ? timer * 4f : timer > (SJArchipelagoModule.Settings.ChatUI.FadeTime - 0.5f) ? (SJArchipelagoModule.Settings.ChatUI.FadeTime - timer) * 2 : 1f;
@@ -630,9 +653,7 @@ public class APChat {
                     var currentPartIndex = 0;
                     foreach (var messagePart in currentLine)
                     {
-                        // i love unreadable things
-                        var messageText = 
-                            currentPartIndex == currentLine.Count -1 ? messagePart.MessageFragment.TrimEnd() : messagePart.MessageFragment;
+                        var messageText = currentPartIndex == currentLine.Count -1 ? messagePart.MessageFragment.TrimEnd() : messagePart.MessageFragment;
                         
                         ActiveFont.Draw(
                             messageText, 
@@ -713,12 +734,34 @@ public class APChat {
     public static void ChatFromAPMessage(LogMessage apMessage)
     {
         var message = ChatMessage.FromAPMessage(apMessage);
+        if (SJArchipelagoModule.Settings.ChatUI.APMessageVisibility == SJArchipelagoModuleSettings.ChatUIMenu.APMessageVisibilityEnum.Slot)
+        {
+            switch (apMessage)
+            {
+                case ItemSendLogMessage msg:
+                    if (!msg.IsReceiverTheActivePlayer && !msg.IsSenderTheActivePlayer)
+                    {
+                        message.Visible = false;
+                    }
+                    
+                    break;
+                
+                case PlayerSpecificLogMessage msg:
+                    if (!msg.IsActivePlayer)
+                    {
+                        message.Visible = false;
+                    }
+
+                    break;
+            }
+        }
+        
         Chat(message);
     }
 
     private static string CreateLineOf(string lineStr)
     {
-        var maxWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth;
+        var maxWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
         var line = "";
         while (ActiveFont.Measure(line).X * scale <= maxWidth)
@@ -726,13 +769,49 @@ public class APChat {
             line += lineStr;
         }
 
-        line = line.Substring(lineStr.Length + 2);
+        line = line[2..];
         return line;
     }
     
     private static readonly List<string> AFFIRMATIVE_ANSWERS = new List<string> { "yes", "Yes", "y", "Y", "\"yes\"", "\"Yes\"" };
-    public static IEnumerator WarnRoomIDConflict(LoginResult loginResult, string roomID)
+
+    public class WarnEntity : Entity
     {
+        public WarnEntity() : base()
+        {
+            Tag = (int)Tags.Global | (int)Tags.Persistent;
+        }
+
+        public override void Removed(Scene scene)
+        {
+            base.Removed(scene);
+            if (!WarnCoroutineActive)
+            {
+                return;
+            }
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_RoomIDConflictSceneChange"));
+            APClient.Disconnect();
+            AwaitingInput = false;
+            WarnCoroutineActive = false;
+        }
+        
+        public override void SceneEnd(Scene scene)
+        {
+            base.SceneEnd(scene);
+            if (!WarnCoroutineActive)
+            {
+                return;
+            }
+            ChatAnnotated(Dialog.Get("SJArchipelago_Chat_RoomIDConflictSceneChange"));
+            APClient.Disconnect();
+            AwaitingInput = false;
+            WarnCoroutineActive = false;
+        }
+    }
+    public static IEnumerator WarnRoomIDConflict(LoginResult loginResult, string roomID, Action callback)
+    {
+        WarnCoroutineActive = true;
+        
         ChatSimple(CreateLineOf("="));
         ChatAnnotated(Dialog.Get("SJArchipelago_Chat_RoomIDConflictWarning"));
         AwaitingInput = true;
@@ -741,7 +820,7 @@ public class APChat {
         {
             if (initialSaveSlot != SaveData.LoadedModSaveDataIndex)
             {
-                Logger.Warn("SJAP", "This user tried to change the save data while actively connecting. Aborting the connection.");
+                Logger.Error("SJAP", "This user tried to change the save data while actively connecting. Aborting the connection.");
                 ChatAnnotated(Dialog.Get("SJArchipelago_Chat_SaveDataChangeWhileConnectingWarning"));
                 APClient.Disconnect();
                 AwaitingInput = false;
@@ -765,7 +844,9 @@ public class APChat {
             ChatAnnotated(Dialog.Get("SJArchipelago_Chat_AbortingConnection"));
             APClient.Disconnect();
         }
-        
+
+        WarnCoroutineActive = false;
+        callback();
     }
     
     private const string ARG_PATTERN = "[^\\s\"]+|\"[^\"]*\"";
@@ -904,7 +985,11 @@ public class APChat {
         if (args.Length == 1)
         {
             conn = APConnData.FromJson(SJArchipelagoModule.SaveData.ConnectionData);
+            var attemptConnStr = Dialog.Get("SJArchipelago_Chat_Connect_From_Stored_Data");
+            attemptConnStr = string.Format(attemptConnStr, conn.Uri, conn.SlotName);
+            ChatAnnotated(attemptConnStr);
         }
+        
         else
         {
             var uri = args[1];

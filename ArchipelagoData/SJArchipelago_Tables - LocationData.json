@@ -1685,6 +1685,7 @@
          "Springs",
          "Double Dash Crystals",
          "Jellyfish",
+         "Pufferfish",
          "Bowl Puffers",
          "Single Jump Crystals"
       ]
@@ -2657,7 +2658,6 @@
       "Logic": [
          "Dash Crystals",
          "Double Dash Crystals",
-         "Blue Springs",
          "Strawberry Seeds"
       ]
    },
@@ -7976,7 +7976,23 @@
          "Badeline Orbs",
          "Feathers",
          "Dream Dash Crystals",
-         "Pink Clouds"
+         "Pink Clouds",
+         "Blue Clouds",
+         "Dash Crystal Shards",
+         "Blue Time Crystals",
+         "Move Blocks",
+         "Pipes",
+         "Theo Crystals",
+         "Roses",
+         "Core Blocks",
+         "Core Switches",
+         "Single Jump Crystals",
+         "Triple Jump Crystals",
+         "Dash Switches",
+         "Blue Bubbles",
+         "Blue Springs",
+         "Kevins",
+         "Cassette Blocks"
       ]
    },
    "StrawberryJam2021/0-Lobbies/2-Intermediate=^.^=01:58": {

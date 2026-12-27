@@ -3,6 +3,7 @@ using Monocle;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Archipelago.MultiClient.Net.Models;
 using Celeste.Mod.CollabUtils2.UI;
 using Celeste.Mod.SJArchipelago.Archipelago;
@@ -77,8 +78,14 @@ public class APJournal
         {
             return;
         }
-
-        HintedLocations = APClient.GetFindingHintedPriorityLocations();
+        // presumably this may fix things with a crash here.
+        // this blocks the thread but outsources the async call to another thread which helps avoid deadlocks.
+        // this is the reason the journal lags when opening.
+        // also, i want to point out that there is likely a better way to do this. 
+        // maybe on level load instead to just add to load time? im honestly not sure.
+        // i can think about it more
+        // TODO
+        HintedLocations = Task.Run(async () => await APClient.GetFindingHintedPriorityLocations()).GetAwaiter().GetResult();
         journal.Pages.Clear();
         journal.Pages.Add(new APCoverJournalPage(journal));
         journal.Pages.AddRange(APMapJournalPage.GenerateMapPages(journal, levelSet, showOnlyDiscovered));

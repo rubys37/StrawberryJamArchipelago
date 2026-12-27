@@ -1,5 +1,5 @@
 - Name: StrawberryJamArchipelago
-  Version: 0.7.0
+  Version: 0.7.1
   DLL: bin/SJArchipelago.dll
   Dependencies:
     - Name: EverestCore

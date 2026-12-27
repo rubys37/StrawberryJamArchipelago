@@ -38,7 +38,7 @@ This allows you to see the number of hearts needed/acquired and the location sta
 
 
 SJArchipelago_Chat_APServer_APServerError=
-((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))The APServer encountered an error: {0}. Use /c (or /c-old) to attempt to reconnect.((COLOR_ERROR!END))
+((COLOR_APCLIENT!START))APClient:((COLOR_APCLIENT!END)) ((COLOR_ERROR!START))The APServer encountered an error: {0} Use /c (or /c-old) to attempt to reconnect.((COLOR_ERROR!END))
 
 
 SJArchipelago_Chat_RoomIDConflictWarning=

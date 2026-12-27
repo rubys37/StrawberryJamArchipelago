@@ -72,8 +72,8 @@ public class ChatMessage
             {
                 return new ChatMessagePart[] { this };
             }
-            var messageFragment1 = MessageFragment.Substring(0, index);
-            var messageFragment2 = MessageFragment.Substring(index);
+            var messageFragment1 = MessageFragment[..index];
+            var messageFragment2 = MessageFragment[index..];
             return new ChatMessagePart[] { new ChatMessagePart(messageFragment1, PartColor), new ChatMessagePart(messageFragment2, PartColor) };
         }
 
@@ -380,83 +380,89 @@ public class APChat {
                ChatOpen;
     }
 
-    private static List<string> SplitTextToLines(string text)
+    private static List<string> SplitPromptTextToLines(string text)
     {
-        var lineSubstrings = FindLineSubstrings(text);
+        // takes in prompt text. strips "> " off the front. does line splitting. adds back and returns.
+        var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
+        var customWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f - ActiveFont.Measure("> ").X * scale;
+        text = text[2..];
+        var lineSubstrings = FindLineSubstrings(text, customMaxWidth: customWidth);
         var lines = new List<string>();
+        var oldSubstringIndex = 0;
         foreach (var substringIndex in lineSubstrings)
         {
-            lines.Add(text.Substring(0, substringIndex));
-            text = text.Substring(substringIndex);
+            lines.Add(text[oldSubstringIndex..substringIndex]);
+            oldSubstringIndex = substringIndex;
         }
-        lines.Add(text);
+        lines.Add(text[oldSubstringIndex..]);
+        lines[0] = "> " + lines[0];
         return lines;
     }
 
-    internal static List<int> FindLineSubstrings(string text)
+    internal static List<int> FindLineSubstrings(string text, int startIndex = 0, float customMaxWidth = 0f)
     {
-        var maxLineWidth = (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f;
+        var maxLineWidth = customMaxWidth != 0f ? customMaxWidth : (float)SJArchipelagoModule.Settings.ChatUI.ChatWidth - 40f;
         var scale = SJArchipelagoModule.Settings.ChatUI.FontScale;
         var splitIndices = new List<int>();
-        var totalIndex = 0;
-        
-        do
+        var indexToSplit = SplitSingleLineOffText(text, maxLineWidth, scale, startIndex);
+        while (indexToSplit != -1)
         {
-            var indexToSplit = SplitSingleLineOffText(text, maxLineWidth, scale);
-            splitIndices.Add(indexToSplit + totalIndex);
-            totalIndex += indexToSplit;
-            text = text.Substring(indexToSplit);
+            splitIndices.Add(indexToSplit);
+            startIndex = indexToSplit;
+            indexToSplit = SplitSingleLineOffText(text, maxLineWidth, scale, startIndex);
         } 
-        while (text.Length != 0);
-        
-        // the last index is the end of the line. you dont need that if youre just working with the split indices.
-        splitIndices.RemoveAt(splitIndices.Count - 1);
+        // bang
         return splitIndices;
     }
 
-    private static int SplitSingleLineOffText(string text, float maxLineWidth, float scale)
+    private static int SplitSingleLineOffText(string text, float maxLineWidth, float scale, int startIndex)
     {
-        if (ActiveFont.Measure(text).X * scale <= maxLineWidth)
+        // i feel like it's important to document exactly what this is intended to do.
+        // it tries to split off the first section of text that does not exceed maxLineWidth in size.
+        // it does this by trying to split at spaces. if it gets the index of the space, it will return the
+        // zero based index of the charactaer after the space. the returned index is intended to be the initial index of the remaining str.
+        // if it cannot find a space, it will return the index of the last index before maxWidth is exceeded.
+        if (ActiveFont.Measure(text[startIndex..].TrimEnd()).X * scale <= maxLineWidth)
         {
-            return text.Length;
+            return -1;
         }
-        var testSplitText = text.Split(" ").ToList();
-        var testLine = "";
-        foreach (var word in testSplitText)
+
+        var previousIndex = -1;
+        var indexSpace = text.IndexOf(' ', startIndex);
+        while (indexSpace != -1)
         {
-            var previousLength = testLine.Length;
-            if (previousLength == 0)
+            
+            // explicitly, this does not include the space.
+            var subtext = text[..indexSpace];
+            var subtextWidth = ActiveFont.Measure(subtext).X * scale;
+            if (subtextWidth <= maxLineWidth)
             {
-                testLine = word;
-            }
-            else
-            {
-                testLine += (" " + word);
-            }
-            var testLineWidth = ActiveFont.Measure(testLine).X * scale;
-            if (testLineWidth <= maxLineWidth)
-            {
+                // index of the next character after the space.
+                previousIndex = indexSpace + 1;
+                // we need to do +2 for this. one to point to next char, one to make sure its inclusive.
+                indexSpace = text.IndexOf(' ', indexSpace + 1);
                 continue;
             }
 
-            if (previousLength != 0)
-            {
-                return previousLength + 1;
-            }
-            // we've got a problem, this entire word is too large for linewidth to handle and there are no spaces to split at.
-            // we will just search for the first index where the line isnt too wide and split there instead.
-            var index = 1;
-            do
-            {
-                testLine = text.Substring(0, index);
-                testLineWidth = ActiveFont.Measure(testLine).X * scale;
-                index += 1;
-            } while (testLineWidth <= maxLineWidth);
-            
-            // the reason to return index - 2 is just so that it doesnt take up the entire line. this generally looks better.
-            return index - 2;
+            break;
         }
-        return -1;
+        
+        if (previousIndex == -1)
+        {
+            // in this case, we have to manual split.
+            var index = startIndex;
+            var subtextWidth = 0f;
+            while (subtextWidth <= maxLineWidth)
+            {
+                index++;
+                var subtext = text[startIndex..index];
+                subtextWidth = ActiveFont.Measure(subtext).X * scale;
+            }
+            // remember, index is uninclousive, so we force it inclusive by subtracting 1.
+            return index - 1 >= 0 ? index - 1 : index;
+        }
+        
+        return previousIndex;
     }
 
     private static float GetBaseX(float maxWidth)
@@ -524,7 +530,7 @@ public class APChat {
             var uch = Underscore ? "_" : "";
             var prompt = "> " + Buffer;
             var indentWidth = ActiveFont.Measure("> ").X * scale;
-            var promptLines = SplitTextToLines(prompt);
+            var promptLines = SplitPromptTextToLines(prompt);
             
             var promptWidth = 0f;
             float promptX;
@@ -546,6 +552,7 @@ public class APChat {
             for (var lineIndex = promptLines.Count - 1; lineIndex >= 0; lineIndex--)
             {
                 var line = promptLines[lineIndex];
+                var promptLineWidth = ActiveFont.Measure(line).X * scale;
                 
                 // i lost the plot i actually have no idea what is happening.
                 if (promptLines.Count != 1 && lineIndex != 0)
@@ -563,7 +570,7 @@ public class APChat {
 
                 if (lineIndex == promptLines.Count - 1)
                 {
-                    var underscoreX = promptLines.Count != 1 ? promptX + promptWidth + indentWidth : promptX + promptWidth;
+                    var underscoreX = promptLines.Count != 1 ? promptX + promptLineWidth + indentWidth : promptX + promptLineWidth;
                     ActiveFont.DrawOutline(uch, new Vector2(underscoreX, currentBaseY), new Vector2(0f, 1f), Vector2.One * scale, Color.White, 2f, Color.Black);
                 }
 
@@ -599,7 +606,7 @@ public class APChat {
                 
                 for (var j = 0; j < currentChatMessage.Lines.Count; j++)
                 {
-                    var lineMeasure = ActiveFont.Measure(currentChatMessage.GetLineIndexString(j).Trim()) * scale;
+                    var lineMeasure = ActiveFont.Measure(currentChatMessage.GetLineIndexString(j).TrimEnd()) * scale;
                     maxX = Math.Max(lineMeasure.X, maxX);
                     maxY += lineHeight;
                 }
@@ -610,7 +617,11 @@ public class APChat {
                 {
                     bgRenderX -= maxX;
                 }
-                MDraw.Rect(bgRenderX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * 0.8f * alpha);
+
+                var transparency = SJArchipelagoModule.Settings.ChatUI.BackgroundTransparency == 10 ? 1f : SJArchipelagoModule.Settings.ChatUI.BackgroundTransparency * 0.1f;
+                
+                // TODO: fix the rectangle not rising bug
+                MDraw.Rect(bgRenderX - margin, currentBaseY - maxY - margin, maxX + margin * 2, maxY + margin * 2, Color.Black * transparency * alpha);
                 
                 for (var lineIndex = currentChatMessage.Lines.Count - 1; lineIndex >= 0; lineIndex--)
                 {
@@ -621,10 +632,7 @@ public class APChat {
                     {
                         // i love unreadable things
                         var messageText = 
-                            currentPartIndex == 0 ? 
-                                messagePart.MessageFragment.TrimStart() : 
-                            currentPartIndex == currentLine.Count -1 ? messagePart.MessageFragment.TrimEnd() :
-                                    messagePart.MessageFragment;
+                            currentPartIndex == currentLine.Count -1 ? messagePart.MessageFragment.TrimEnd() : messagePart.MessageFragment;
                         
                         ActiveFont.Draw(
                             messageText, 
@@ -970,6 +978,7 @@ public class APChat {
             return;
         }
         conn.Uri = url + ":" + port;
+        SJArchipelagoModule.SaveData.ConnectionData = conn.ToString();
         ChatAnnotated(string.Format(Dialog.Get("SJArchipelago_Chat_ChangePort_Success"), port));
     }
 
@@ -1042,6 +1051,7 @@ public class APChat {
             var entranceMap = MapHandler.MapData[mapEntranceSID];
             chat = Dialog.Get("SJArchipelago_Chat_Find_Randomized");
             chat = string.Format(chat, mapName, entranceMap.Name);
+            ChatAnnotated(chat);
             return;
         }
         

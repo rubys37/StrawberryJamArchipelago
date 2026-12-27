@@ -51,6 +51,8 @@ public class SJArchipelagoModuleSettings : EverestModuleSettings
         [SettingRange(min: 2, max: 20)] 
         public int FadeTime { get; set; } = 5;
         public FontSizeEnum FontSize { get; set; } = FontSizeEnum.Medium;
+        [SettingRange(min: 0, max: 10)]
+        public int BackgroundTransparency { get; set; } = 8;
         public ChatWidthEnum ChatWidth { get; set; } = ChatWidthEnum.Medium;
         public ChatPositionEnum ChatPosition { get; set; } = ChatPositionEnum.Left;
         public TextAlignEnum TextAlign { get; set; } = TextAlignEnum.Left;

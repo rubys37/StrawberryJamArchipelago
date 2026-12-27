@@ -451,13 +451,13 @@ public static class APClient
         APSession.SetGoalAchieved();
     }
 
-    public static List<long> GetFindingHintedPriorityLocations()
+    public static async Task<List<long>> GetFindingHintedPriorityLocations()
     {
         if (!Connected)
         {
             return new List<long>();
         }
-        var hints = APSession.Hints.GetHints();
+        var hints = await APSession.Hints.GetHintsAsync();
         var locationIDs = new List<long>();
         foreach (var hint in hints)
         {

@@ -180,6 +180,7 @@ public static class APClient
         if (savedRoomID != null &&
             remoteRoomID != null &&
             (savedRoomID != remoteRoomID))
+            
         {
             // the saved seed does not match the current room seed. warn the user.
             Logger.Warn("SJAP", $"CONFLICT detected in saved room ID {savedRoomID} and remote room ID {remoteRoomID}. Warning the user.");

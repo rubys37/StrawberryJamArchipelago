@@ -34,16 +34,21 @@ For example: The entrance to Forest Path may lead to Pinball Purgatory (if both 
 
 ## Installation
 Please keep in mind that this archipelago is in beta. You may encounter various bugs/crashes.
+### Download via Olympus
+1. Make sure olympus/everest are installed.
+2. Navigate to "Download Mods" in olympus, search Strawberry Jam Archipelago and download
+3. Disable the uncured version of Strawberry Jam and enable [the cured version of Strawberry Jam](https://github.com/rubys37/StrawberryJamArchipelago/blob/main/README.md#a-note-on-licensing).
+### Manual Download
 1. Download the latest SJArchipelago.zip file in [releases](https://github.com/rubys37/StrawberryJamArchipelago/releases). 
-2. Put the zip file directly into your mods folder (no unzipping the zip :3).
+2. Put the zip file directly into your mods folder in Celeste (no unzipping the zip :3).
 Your mods folder is in your steam install. by default, it is located at:\
 "C:\Program Files (x86)\Steam\steamapps\common\Celeste\Mods"
-3. Enable the mod using everest, turn on [the cured version of strawberry jam](https://github.com/rubys37/StrawberryJamArchipelago/blob/main/README.md#a-note-on-licensing)!
+3. Enable the mod using olympus, turn on [the cured version of Strawberry Jam](https://github.com/rubys37/StrawberryJamArchipelago/blob/main/README.md#a-note-on-licensing)!
 * Note that the cured version of Strawberry Jam is a dependency of this mod. You will need to install it to play this mod.
-* There are 2 ways to download the alternate version.
+* There are 2 ways to download the alternate version of SJ.
   * You can download it the same way you download normal strawberry jam: by pressing the download button next to SJ in everest and selecting the release: "strawberryjammappack_cured.zip", as well as "strawberryjamaudiob_cured.zip". 
   * You can also download it by launching SJ Archipelago and selecting "install missing dependencies" when the mod fails to load.
-4. If you have the original version of Strawberry Jam downloaded, make sure that is disabled when launching.
+* If you have the original version of Strawberry Jam downloaded, make sure that is disabled when launching. Otherwise, you will run into crashes.
 
 
 ## Generation

@@ -36,7 +36,7 @@ For example: The entrance to Forest Path may lead to Pinball Purgatory (if both 
 Please keep in mind that this archipelago is in beta. You may encounter various bugs/crashes.
 ### Download via Olympus
 1. Make sure olympus/everest are installed.
-2. Navigate to "Download Mods" in olympus, search Strawberry Jam Archipelago and download
+2. Navigate to "Download Mods" in olympus, search Strawberry Jam Archipelago and download the latest version.
 3. Disable the uncured version of Strawberry Jam and enable [the cured version of Strawberry Jam](https://github.com/rubys37/StrawberryJamArchipelago/blob/main/README.md#a-note-on-licensing).
 ### Manual Download
 1. Download the latest SJArchipelago.zip file in [releases](https://github.com/rubys37/StrawberryJamArchipelago/releases). 
